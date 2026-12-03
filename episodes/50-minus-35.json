@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "title": "當「50 減 35」變成無意義的字串",
+    "channel": "認知除錯",
+    "brand": "地山教育｜認知除錯",
+    "duration": "48s",
+    "date": "2026-12-03",
+    "accent": "#38bdf8"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "shortTitle": "1. 地瓜球攤秒答 20",
+      "duration": 6000,
+      "glowTop": "#38bdf8",
+      "glowBottom": "#34d399",
+      "tag": "真實觀察｜地瓜球攤",
+      "tagColor": "",
+      "title": "幼稚園小女孩<span class=\"hl-green\">秒答找 20 塊</span><br>卻根本沒在算數學？",
+      "voiceover": "前幾天買地瓜球，前面爸爸問幼稚園女兒：小包 30 塊，付 50 塊要找多少？小女孩居然秒答 20！連我都嚇一跳。",
+      "blocks": [
+        {
+          "type": "mac_chat",
+          "windowTitle": "sweet_potato_ball.log",
+          "rows": [
+            {
+              "label": "👨 爸爸考算數",
+              "text": "「小包 <span class=\"hl-cyan\">30 塊</span>，給老闆 <span class=\"hl-cyan\">50 塊</span>，要找多少？」",
+              "style": "normal",
+              "delay": 0.35
+            },
+            {
+              "label": "👧 女兒（不假思索）",
+              "text": "「找 20 塊！」",
+              "style": "answer",
+              "countTo": 20,
+              "delay": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "shortTitle": "2. 漲到 35 塊就亂猜",
+      "duration": 7000,
+      "glowTop": "#fb7185",
+      "glowBottom": "#fbbf24",
+      "tag": "變數一改，立刻露餡",
+      "tagColor": "red",
+      "title": "價錢一改成 <span class=\"hl-red\">35 塊</span><br>她竟然還是答 20",
+      "voiceover": "爸爸順勢加碼：那漲價變 35 塊呢？她居然還是秒答 20！爸爸只好拆步驟引導，結果小女孩開始亂喊數字，一路蒙中 5 跟 15，爸爸就滿意地覺得她懂了。",
+      "blocks": [
+        {
+          "type": "mac_chat",
+          "windowTitle": "price_changed_35.err",
+          "rows": [
+            {
+              "label": "👨 爸爸加碼",
+              "text": "「漲價變 <span class=\"hl-red\">35 塊</span> 了，一樣付 50，找多少？」",
+              "style": "normal",
+              "delay": 0.3
+            },
+            {
+              "label": "👧 女兒",
+              "text": "「還是 20！」",
+              "style": "wrong",
+              "badgeText": "✕",
+              "delay": 0.8
+            }
+          ],
+          "guessBox": {
+            "subtitle": "爸爸追問 35 比 30 多多少…",
+            "title": "啟動隨機喊數字模式",
+            "sequence": [
+              "2",
+              "9",
+              "4",
+              "8",
+              "3",
+              "7",
+              "5 ✓"
+            ],
+            "intervalMs": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "shortTitle": "3. 整數 vs 文字台詞",
+      "duration": 7500,
+      "glowTop": "#38bdf8",
+      "glowBottom": "#a78bfa",
+      "tag": "真相｜大腦資料型別錯位",
+      "tagColor": "",
+      "title": "大人算的是<span class=\"hl-cyan\">數字</span><br>小孩背的只是<span class=\"hl-amber\">台詞</span>",
+      "voiceover": "用寫程式來比喻就秒懂：爸爸腦中跑的是能加減的「整數」，但小女孩腦中存的，只是常聽老闆說的「文字台詞」：收 30、付 50、找 20。",
+      "blocks": [
+        {
+          "type": "terminal",
+          "windowTitle": "brain_type_check.sh",
+          "lines": [
+            {
+              "text": "// 爸爸的大腦（有大小概念）",
+              "color": "#94a3b8"
+            },
+            {
+              "text": "dad_type = Integer (整數)",
+              "color": "#38bdf8"
+            },
+            {
+              "text": "50 - 35  ==>  15  ✓",
+              "color": "#34d399"
+            },
+            {
+              "text": " ",
+              "color": "#94a3b8"
+            },
+            {
+              "text": "// 小女孩的大腦（只背過語音）",
+              "color": "#94a3b8"
+            },
+            {
+              "text": "kid_type = String (純文字台詞)",
+              "color": "#fbbf24"
+            },
+            {
+              "text": "\"買30、付50、找20\"  // 無法運算",
+              "color": "#fb7185"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "shortTitle": "4. 為什麼會看臉色亂猜",
+      "duration": 7500,
+      "glowTop": "#fbbf24",
+      "glowBottom": "#fb7185",
+      "tag": "假性學會的誕生",
+      "tagColor": "amber",
+      "title": "台詞一對不上<br>就剩<span class=\"hl-amber\">看臉色猜題</span>",
+      "voiceover": "30 一變成 35，台詞對不上了，她腦中根本沒有運算工具，只能狂吐數字、緊盯大人表情，直到對方喊答對為止——這就是最典型的「假性學會」。",
+      "blocks": [
+        {
+          "type": "terminal",
+          "windowTitle": "runtime_error.log",
+          "lines": [
+            {
+              "text": "> input: price = 35",
+              "color": "#38bdf8"
+            },
+            {
+              "text": "> ERROR: 找不到對應台詞！",
+              "color": "#fb7185"
+            },
+            {
+              "text": "> 啟動 [看大人臉色亂猜模式]...",
+              "color": "#fbbf24"
+            },
+            {
+              "text": "> 試吐數字 -> 觀察表情 -> 喊出 5",
+              "color": "#cbd5e1"
+            },
+            {
+              "text": "> 收到稱讚：「答對了！」",
+              "color": "#34d399"
+            },
+            {
+              "text": "> 結果：大人以為教會，孩子依舊不懂",
+              "color": "#fb7185"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "shortTitle": "5. 國高中書桌每天重演",
+      "duration": 7000,
+      "glowTop": "#a78bfa",
+      "glowBottom": "#38bdf8",
+      "tag": "不只發生在幼稚園",
+      "tagColor": "",
+      "title": "國高中生看懂詳解<br>考題一變就<span class=\"hl-red\">整題當機</span>",
+      "voiceover": "這件事其實每天都在國高中書桌重演。很多孩子只是把數學公式背成「更長的台詞」，平時照套路寫得順，考場題目微調一下，就跟 30 變 35 一樣直接當機。",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "style": "info",
+              "badge": "<span class=\"hl-cyan\">01</span>",
+              "title": "死背口訣與公式套路",
+              "desc": "只是把「30、50、20」升級成更長的一串「學科台詞」。",
+              "delay": 0.25
+            },
+            {
+              "style": "bad",
+              "badge": "<span class=\"hl-red\">02</span>",
+              "title": "靠提示湊出正解就翻頁",
+              "desc": "師長誤以為聽懂了，其實底層根本沒接上真實意義。",
+              "delay": 0.75
+            },
+            {
+              "style": "bad",
+              "badge": "<span class=\"hl-amber\">03</span>",
+              "title": "素養變形題一出現",
+              "desc": "就像 30 變成 35，台詞失效，整個人瞬間卡死。",
+              "delay": 1.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "shortTitle": "6. 正確做法：先按暫停",
+      "duration": 7500,
+      "glowTop": "#34d399",
+      "glowBottom": "#38bdf8",
+      "tag": "怎麼真正破解？",
+      "tagColor": "green",
+      "title": "別急著湊出答案<br>先退回<span class=\"hl-green\">具體現實</span>",
+      "voiceover": "遇到孩子開始亂猜，千萬別再引導他把 5 跟 15 湊出來，也別急著多刷兩百題。立刻按暫停，拿出實體硬幣數一次，把抽象數字真正接回現實數量，算術才算開始。",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "style": "bad",
+              "badge": "<span class=\"hl-red\">✕</span>",
+              "title": "傳統做法：追著答案跑",
+              "desc": "反覆給口頭提示，逼出「5」和「15」就當教完，或塞更多刷題量。",
+              "delay": 0.25
+            },
+            {
+              "style": "good",
+              "badge": "<span class=\"hl-green\">✓</span>",
+              "title": "認知引導：歷程除錯",
+              "desc": "1. 立刻攔截「亂猜模式」<br>2. 拿出 5 枚十元硬幣親手數<br>3. 數字接上真實數量，才繼續往下算",
+              "delay": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "shortTitle": "7. 結尾金句與互動",
+      "duration": 6000,
+      "glowTop": "#38bdf8",
+      "glowBottom": "#34d399",
+      "tag": "給家長與老師的提醒",
+      "tagColor": "green",
+      "title": "別把「<span class=\"hl-amber\">猜中答案</span>」<br>當成「<span class=\"hl-green\">已經學會</span>」",
+      "voiceover": "下次教小孩卡關時，先蹲下來看清他眼中的世界。你的孩子遇過「題目一改就不會」的狀況嗎？留言跟我說。",
+      "blocks": [
+        {
+          "type": "terminal",
+          "windowTitle": "takeaway.sh",
+          "lines": [
+            {
+              "text": "> stop_guessing_mode()",
+              "color": "#fbbf24"
+            },
+            {
+              "text": "> ground_symbols_to_reality()",
+              "color": "#38bdf8"
+            },
+            {
+              "text": "> 先對齊起點，知識才進得去 ✓",
+              "color": "#34d399"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "style": "info",
+              "badge": "💬",
+              "title": "你遇過「題目一變就不會」嗎？",
+              "desc": "在留言區分享最讓你頭痛的卡關瞬間 👇",
+              "delay": 1.8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
