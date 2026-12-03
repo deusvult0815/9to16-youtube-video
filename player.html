@@ -1,6 +1,4 @@
-import json
-
-player_html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -46,7 +44,7 @@ player_html = r'''<!DOCTYPE html>
       padding: 14px 20px;
     }
 
-    /* ================= 錄影舞台區（預設 9:16） ================= */
+    /* ================= 錄影舞台區 ================= */
     .stage-wrapper {
       position: relative;
       height: min(94vh, 860px);
@@ -93,12 +91,7 @@ player_html = r'''<!DOCTYPE html>
 
     .glow-top { top: -90px; left: -60px; background: var(--accent-cyan); }
     .glow-bottom { bottom: -100px; right: -70px; background: var(--accent-purple); }
-
-    body.ratio-16x9 .stage-glow {
-      width: 460px;
-      height: 460px;
-      opacity: 0.24;
-    }
+    body.ratio-16x9 .stage-glow { width: 460px; height: 460px; opacity: 0.24; }
 
     .progress-bar-container {
       position: absolute;
@@ -109,13 +102,7 @@ player_html = r'''<!DOCTYPE html>
       gap: 5px;
       z-index: 20;
     }
-
-    body.ratio-16x9 .progress-bar-container {
-      top: 18px;
-      left: 28px;
-      right: 28px;
-      gap: 8px;
-    }
+    body.ratio-16x9 .progress-bar-container { top: 18px; left: 28px; right: 28px; gap: 8px; }
 
     .progress-seg {
       flex: 1;
@@ -124,52 +111,31 @@ player_html = r'''<!DOCTYPE html>
       border-radius: 99px;
       overflow: hidden;
     }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #ffffff;
-      border-radius: 99px;
-      transition: width 0.1s linear;
-    }
-
+    .progress-fill { height: 100%; width: 0%; background: #ffffff; border-radius: 99px; transition: width 0.1s linear; }
     .progress-seg.done .progress-fill { width: 100%; }
 
-    /* ================= 主內容舞台（9:16 單欄 vs 16:9 左右雙欄） ================= */
+    /* ================= 主內容舞台 ================= */
     .scene-container {
       position: absolute;
-      inset: 38px 20px 96px 20px;
+      inset: 38px 22px 108px 22px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
+      gap: 16px;
       z-index: 10;
     }
 
-    .scene-head-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .scene-body-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .scene-head-col { display: flex; flex-direction: column; gap: 14px; }
+    .scene-body-col { display: flex; flex-direction: column; gap: 12px; }
 
     body.ratio-16x9 .scene-container {
-      inset: 44px 48px 66px 48px;
+      inset: 48px 52px 72px 52px;
       display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
+      grid-template-columns: 0.86fr 1.14fr;
       align-items: center;
-      gap: 40px;
+      gap: 44px;
     }
-
-    body.ratio-16x9 .scene-head-col {
-      gap: 18px;
-      padding-right: 8px;
-    }
+    body.ratio-16x9 .scene-head-col { gap: 18px; padding-right: 8px; }
 
     .scene-tag {
       display: inline-flex;
@@ -178,7 +144,7 @@ player_html = r'''<!DOCTYPE html>
       align-self: flex-start;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
       background: rgba(56, 189, 248, 0.14);
@@ -188,15 +154,14 @@ player_html = r'''<!DOCTYPE html>
       transform: translateY(-10px);
       animation: fadeSlideDown 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     }
-
     body.ratio-16x9 .scene-tag { font-size: 14px; padding: 6px 15px; }
     .scene-tag.red { background: rgba(251, 113, 133, 0.14); color: var(--accent-red); border-color: rgba(251, 113, 133, 0.35); }
     .scene-tag.green { background: rgba(52, 211, 153, 0.14); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.35); }
     .scene-tag.amber { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.35); }
 
     .scene-title {
-      font-size: clamp(22px, 3.1vh, 29px);
-      line-height: 1.28;
+      font-size: clamp(23px, 3.2vh, 30px);
+      line-height: 1.3;
       font-weight: 900;
       letter-spacing: -0.01em;
       text-wrap: balance;
@@ -204,21 +169,13 @@ player_html = r'''<!DOCTYPE html>
       transform: translateY(14px);
       animation: fadeSlideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards;
     }
-
-    body.ratio-16x9 .scene-title {
-      font-size: clamp(28px, 3.5vw, 42px);
-      line-height: 1.28;
-    }
+    body.ratio-16x9 .scene-title { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.28; }
 
     .head-accent-line { display: none; }
     body.ratio-16x9 .head-accent-line {
-      display: block;
-      width: 56px;
-      height: 4px;
-      border-radius: 99px;
+      display: block; width: 56px; height: 4px; border-radius: 99px;
       background: linear-gradient(90deg, var(--accent-cyan), transparent);
-      opacity: 0;
-      animation: fadeSlideUp 0.5s ease 0.22s forwards;
+      opacity: 0; animation: fadeSlideUp 0.5s ease 0.22s forwards;
     }
 
     .hl-cyan { color: var(--accent-cyan); }
@@ -226,7 +183,7 @@ player_html = r'''<!DOCTYPE html>
     .hl-green { color: var(--accent-green); }
     .hl-amber { color: var(--accent-amber); }
 
-    /* ================= macOS 視窗與基礎積木 ================= */
+    /* ================= 共用視窗容器 ================= */
     .mac-window {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -234,119 +191,54 @@ player_html = r'''<!DOCTYPE html>
       overflow: hidden;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       opacity: 0;
-      transform: translateY(18px) scale(0.96);
-      animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+      transform: translateY(20px) scale(0.96);
+      animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
     }
-
     .mac-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 14px;
-      background: rgba(255, 255, 255, 0.04);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
-
     .mac-dots { display: flex; gap: 6px; }
-    .mac-dot { width: 8.5px; height: 8.5px; border-radius: 50%; }
+    .mac-dot { width: 9px; height: 9px; border-radius: 50%; }
     .mac-dot.r { background: #ff5f56; }
     .mac-dot.y { background: #ffbd2e; }
     .mac-dot.g { background: #27c93f; }
     .mac-title { font-family: var(--font-mono); font-size: 11px; color: var(--text-sub); }
-    .mac-body { padding: 14px 16px; }
-    .mac-body.svg-pad { padding: 10px 12px 12px; background: #0c111b; }
-
+    .mac-body { padding: 15px; }
     body.ratio-16x9 .mac-body { padding: 18px 20px; }
-    body.ratio-16x9 .mac-body.svg-pad { padding: 14px 16px; }
 
-    .svg-stage-box {
-      width: 100%;
-      display: block;
-    }
-    .svg-stage-box svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      overflow: visible;
-    }
-
-    .svg-caption {
-      margin-top: 8px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: #cbd5e1;
-      text-align: center;
-      font-weight: 700;
-      transition: color 0.3s ease, background 0.3s ease;
-    }
-    body.ratio-16x9 .svg-caption { font-size: 13.5px; }
-
-    /* mac_chat */
-    .chat-row {
-      display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px;
-      opacity: 0; transform: translateY(10px); animation: fadeSlideUp 0.4s ease forwards;
-    }
+    /* ================= 原有 4 種積木樣式 ================= */
+    .chat-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; opacity: 0; transform: translateY(10px); animation: fadeSlideUp 0.4s ease forwards; }
     .chat-row:last-child { margin-bottom: 0; }
-    .chat-label { font-size: 11px; font-weight: 700; color: var(--text-sub); }
-    .chat-bubble {
-      padding: 10px 13px; border-radius: 11px; font-size: 14px; line-height: 1.42;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    body.ratio-16x9 .chat-bubble { font-size: 15.5px; padding: 12px 15px; }
-    .chat-bubble.answer {
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); font-weight: 800;
-    }
-    .chat-bubble.wrong {
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.45); font-weight: 800;
-    }
-    .big-num { font-family: var(--font-mono); font-size: 24px; font-weight: 900; }
+    .chat-label { font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
+    .chat-bubble { padding: 11px 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.45; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); }
+    body.ratio-16x9 .chat-bubble { font-size: 16px; padding: 13px 16px; }
+    .chat-bubble.answer { display: flex; align-items: center; justify-content: space-between; background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); font-weight: 800; }
+    .chat-bubble.wrong { display: flex; align-items: center; justify-content: space-between; background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.45); font-weight: 800; }
+    .big-num { font-family: var(--font-mono); font-size: 26px; font-weight: 900; }
+    body.ratio-16x9 .big-num { font-size: 30px; }
 
-    .guess-box {
-      margin-top: 10px; padding: 11px; border-radius: 11px;
-      background: rgba(0, 0, 0, 0.35); border: 1px dashed rgba(251, 191, 36, 0.45);
-      display: flex; align-items: center; justify-content: space-between;
-      opacity: 0; animation: fadeSlideUp 0.4s ease 1.0s forwards;
-    }
-    .guess-num { font-family: var(--font-mono); font-size: 24px; font-weight: 900; color: var(--accent-amber); min-width: 56px; text-align: right; }
+    .guess-box { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px dashed rgba(251, 191, 36, 0.45); display: flex; align-items: center; justify-content: space-between; opacity: 0; animation: fadeSlideUp 0.4s ease 1.0s forwards; }
+    .guess-num { font-family: var(--font-mono); font-size: 25px; font-weight: 900; color: var(--accent-amber); min-width: 56px; text-align: right; }
 
-    /* terminal */
-    .terminal-box {
-      background: #070a10; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
-      overflow: hidden; font-family: var(--font-mono); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
-      opacity: 0; transform: translateY(16px); animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
-    }
-    .terminal-body {
-      padding: 13px 15px; font-size: 13px; line-height: 1.62; min-height: 92px;
-      white-space: pre-wrap; word-break: break-word;
-    }
-    body.ratio-16x9 .terminal-body { padding: 17px 20px; font-size: 15px; line-height: 1.72; min-height: 140px; }
-    .term-line { margin-bottom: 5px; }
-    .term-cursor {
-      display: inline-block; width: 8px; height: 14px; background: var(--accent-cyan);
-      vertical-align: -2px; margin-left: 3px; animation: blink 0.7s infinite;
-    }
+    .terminal-box { background: #070a10; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; overflow: hidden; font-family: var(--font-mono); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateY(16px); animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
+    .terminal-body { padding: 14px 16px; font-size: 13px; line-height: 1.65; min-height: 100px; white-space: pre-wrap; word-break: break-word; }
+    body.ratio-16x9 .terminal-body { padding: 18px 20px; font-size: 15px; line-height: 1.75; min-height: 145px; }
+    .term-line { margin-bottom: 6px; }
+    .term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--accent-cyan); vertical-align: -2px; margin-left: 3px; animation: blink 0.7s infinite; }
 
-    /* cards */
-    .split-cards { display: flex; flex-direction: column; gap: 10px; }
-    .mini-card {
-      padding: 12px 14px; border-radius: 13px; background: var(--card-bg); border: 1px solid var(--card-border);
-      opacity: 0; transform: translateX(-16px); animation: slideInRight 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    }
-    body.ratio-16x9 .mini-card { padding: 14px 17px; }
+    .split-cards { display: flex; flex-direction: column; gap: 11px; }
+    .mini-card { padding: 13px 15px; border-radius: 14px; background: var(--card-bg); border: 1px solid var(--card-border); opacity: 0; transform: translateX(-16px); animation: slideInRight 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    body.ratio-16x9 .mini-card { padding: 15px 18px; }
     .mini-card.bad { border-left: 4px solid var(--accent-red); background: linear-gradient(90deg, rgba(251, 113, 133, 0.12), rgba(19, 25, 38, 0.95)); }
     .mini-card.good { border-left: 4px solid var(--accent-green); background: linear-gradient(90deg, rgba(52, 211, 153, 0.12), rgba(19, 25, 38, 0.95)); }
     .mini-card.info { border-left: 4px solid var(--accent-cyan); }
-    .mini-card-head { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-    .mini-card-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.48; }
-    body.ratio-16x9 .mini-card-head { font-size: 15.5px; }
-    body.ratio-16x9 .mini-card-desc { font-size: 14px; }
+    .mini-card-head { font-size: 14px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .mini-card-desc { font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    body.ratio-16x9 .mini-card-head { font-size: 16px; }
+    body.ratio-16x9 .mini-card-desc { font-size: 14.5px; }
 
-    /* stat_bars */
     .stat-row { margin-bottom: 12px; }
     .stat-row:last-child { margin-bottom: 0; }
     .stat-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
@@ -355,48 +247,80 @@ player_html = r'''<!DOCTYPE html>
     body.ratio-16x9 .stat-track { height: 12px; }
     .stat-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-    /* flow_steps SVG 節點動畫 */
-    .flow-node-g {
-      opacity: 0.22;
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .flow-node-g.lit {
-      opacity: 1;
-    }
-    .flow-arrow-path {
-      stroke-dasharray: 44;
-      stroke-dashoffset: 44;
-      transition: stroke-dashoffset 0.45s ease, stroke 0.35s ease;
-    }
-    .flow-arrow-path.lit {
-      stroke-dashoffset: 0;
-    }
+    /* ================= 新增 5 種 SVG 動態積木＋客製插槽樣式 ================= */
+    .svg-stage-box svg { width: 100%; height: auto; display: block; }
 
-    /* 底部品牌與動態波形 */
+    .svg-caption {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.45;
+      transition: color 0.35s ease;
+    }
+    body.ratio-16x9 .svg-caption { font-size: 13.5px; }
+
+    /* flow_steps 節點與箭頭 */
+    .flow-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .flow-node {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      opacity: 0.28;
+      transform: scale(0.97);
+      transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .flow-node.lit { opacity: 1; transform: scale(1); }
+    .flow-node.lit.info { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); box-shadow: 0 0 20px rgba(56, 189, 248, 0.18); }
+    .flow-node.lit.warn { border-color: var(--accent-amber); background: rgba(251, 191, 36, 0.14); box-shadow: 0 0 20px rgba(251, 191, 36, 0.18); }
+    .flow-node.lit.bad  { border-color: var(--accent-red); background: rgba(251, 113, 133, 0.16); box-shadow: 0 0 20px rgba(251, 113, 133, 0.22); }
+    .flow-node.lit.good { border-color: var(--accent-green); background: rgba(52, 211, 153, 0.14); box-shadow: 0 0 20px rgba(52, 211, 153, 0.18); }
+    .flow-node-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .flow-node-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    body.ratio-16x9 .flow-node-title { font-size: 15.5px; }
+    body.ratio-16x9 .flow-node-sub { font-size: 13px; }
+
+    .flow-arrow-svg { width: 24px; height: 22px; overflow: visible; }
+    .flow-arrow-line {
+      stroke: rgba(255, 255, 255, 0.2);
+      stroke-width: 2.5;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.4s ease, stroke 0.3s ease;
+    }
+    .flow-arrow-svg.lit .flow-arrow-line { stroke-dashoffset: 0; stroke: var(--accent-cyan); }
+    .flow-arrow-svg.lit.bad .flow-arrow-line { stroke: var(--accent-red); }
+    .flow-arrow-svg.lit.good .flow-arrow-line { stroke: var(--accent-green); }
+    .flow-arrow-svg.lit.warn .flow-arrow-line { stroke: var(--accent-amber); }
+
+    /* ring_gauge 網格 */
+    .ring-grid { display: flex; align-items: center; justify-content: space-around; gap: 12px; flex-wrap: wrap; padding: 6px 0; }
+    .ring-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .ring-label { font-size: 12.5px; font-weight: 700; color: #cbd5e1; text-align: center; }
+
+    /* ================= 底部品牌與動態波形 ================= */
     .stage-footer {
-      position: absolute; bottom: 22px; left: 20px; right: 20px;
+      position: absolute; bottom: 24px; left: 22px; right: 22px;
       display: flex; align-items: center; justify-content: space-between; z-index: 15;
     }
-    body.ratio-16x9 .stage-footer { bottom: 20px; left: 48px; right: 48px; }
+    body.ratio-16x9 .stage-footer { bottom: 22px; left: 52px; right: 52px; }
     .brand-pill { font-size: 11.5px; font-weight: 700; color: rgba(255, 255, 255, 0.55); letter-spacing: 0.06em; }
     body.ratio-16x9 .brand-pill { font-size: 13px; }
-    .waveform { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
+    .waveform { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
     .wave-bar { width: 3px; background: var(--accent-cyan); border-radius: 99px; opacity: 0.75; animation: wavePulse 0.9s ease-in-out infinite alternate; }
     .stage-wrapper.paused .wave-bar { animation-play-state: paused; height: 4px !important; }
 
-    /* 安全區紅框 */
+    /* ================= 安全區紅框 ================= */
     .safe-zone-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 30; display: none; }
     .safe-zone-overlay.active { display: block; }
-    .sz-right {
-      position: absolute; right: 0; top: 42%; bottom: 16%; width: 68px;
-      background: rgba(239, 68, 68, 0.22); border-left: 1.5px dashed rgba(239, 68, 68, 0.8);
-      display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fecaca; writing-mode: vertical-rl;
-    }
-    .sz-bottom {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 16%;
-      background: rgba(239, 68, 68, 0.22); border-top: 1.5px dashed rgba(239, 68, 68, 0.8);
-      display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fecaca;
-    }
+    .sz-right { position: absolute; right: 0; top: 42%; bottom: 16%; width: 68px; background: rgba(239, 68, 68, 0.22); border-left: 1.5px dashed rgba(239, 68, 68, 0.8); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fecaca; writing-mode: vertical-rl; }
+    .sz-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background: rgba(239, 68, 68, 0.22); border-top: 1.5px dashed rgba(239, 68, 68, 0.8); display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fecaca; }
     body.ratio-16x9 .sz-right { display: none; }
     body.ratio-16x9 .sz-bottom { height: 12%; }
 
@@ -419,11 +343,7 @@ player_html = r'''<!DOCTYPE html>
     .badge-time { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); }
 
     .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .btn {
-      padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.05); color: #f8fafc; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; transition: all 0.18s ease; font-family: var(--font-sans);
-    }
+    .btn { padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); color: #f8fafc; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.18s ease; font-family: var(--font-sans); }
     .btn:hover { background: rgba(255, 255, 255, 0.12); }
     .btn.primary { background: var(--accent-cyan); color: #04101c; border-color: var(--accent-cyan); }
     .btn.active-toggle { background: rgba(52, 211, 153, 0.2); border-color: var(--accent-green); color: var(--accent-green); }
@@ -434,11 +354,7 @@ player_html = r'''<!DOCTYPE html>
     .script-text { font-size: 14px; line-height: 1.6; color: #e2e8f0; }
 
     .scene-list { display: flex; flex-direction: column; gap: 5px; overflow-y: auto; flex: 1; }
-    .scene-item {
-      padding: 7px 10px; border-radius: 8px; font-size: 12px; color: var(--text-sub);
-      background: rgba(255, 255, 255, 0.03); cursor: pointer; display: flex; justify-content: space-between;
-      border: 1px solid transparent; flex-shrink: 0;
-    }
+    .scene-item { padding: 7px 10px; border-radius: 8px; font-size: 12px; color: var(--text-sub); background: rgba(255, 255, 255, 0.03); cursor: pointer; display: flex; justify-content: space-between; border: 1px solid transparent; flex-shrink: 0; }
     .scene-item.active { color: #ffffff; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); font-weight: 700; }
 
     .shortcut-hint { font-size: 11px; color: var(--text-sub); line-height: 1.65; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 8px; }
@@ -454,7 +370,7 @@ player_html = r'''<!DOCTYPE html>
     @keyframes popIn { to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes slideInRight { to { opacity: 1; transform: translateX(0); } }
     @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-    @keyframes wavePulse { 0% { height: 4px; } 100% { height: 18px; } }
+    @keyframes wavePulse { 0% { height: 4px; } 100% { height: 20px; } }
 
     @media (max-width: 820px) {
       body, body.ratio-16x9 { flex-direction: column; overflow-y: auto; height: auto; }
@@ -491,7 +407,6 @@ player_html = r'''<!DOCTYPE html>
         <a class="back-link" href="./index.html">← 返回頻道目錄</a>
         <span class="badge-time" id="timeIndicator">00s / 00s</span>
       </div>
-
       <div class="btn-group">
         <button class="btn ratio-btn" id="btnRatioToggle">📱 目前：Shorts 9:16（點此切換 16:9 橫式）</button>
         <button class="btn primary" id="btnPlayPause">▶ 開始自動播放</button>
@@ -534,9 +449,10 @@ player_html = r'''<!DOCTYPE html>
     let sceneElapsed = 0;
     let lastTimestamp = null;
     let rafId = null;
-    let activeTimers = [];
+
+    let activeIntervals = [];
     let activeTimeouts = [];
-    let visualRafIds = [];
+    let activeBlockRafs = [];
 
     const stageWrapper = document.getElementById("stageWrapper");
     const sceneContainer = document.getElementById("sceneContainer");
@@ -576,6 +492,15 @@ player_html = r'''<!DOCTYPE html>
       return el;
     }
 
+    function clearActiveAnimations() {
+      activeIntervals.forEach(id => clearInterval(id));
+      activeTimeouts.forEach(id => clearTimeout(id));
+      activeBlockRafs.forEach(id => cancelAnimationFrame(id));
+      activeIntervals = [];
+      activeTimeouts = [];
+      activeBlockRafs = [];
+    }
+
     function applyRatio(ratio) {
       currentRatio = ratio === "16x9" ? "16x9" : "9x16";
       const isWide = currentRatio === "16x9";
@@ -586,60 +511,39 @@ player_html = r'''<!DOCTYPE html>
       safeZoneBottomText.textContent = isWide
         ? "YouTube 底部進度條與 CC 字幕安全區"
         : "Shorts / Reels 底部文案與字幕區";
-
       const url = new URL(window.location.href);
       url.searchParams.set("ratio", currentRatio);
       window.history.replaceState({}, "", url.toString());
     }
 
-    function toggleRatio() {
-      applyRatio(currentRatio === "9x16" ? "16x9" : "9x16");
-    }
+    function toggleRatio() { applyRatio(currentRatio === "9x16" ? "16x9" : "9x16"); }
 
-    function clearActiveAnimations() {
-      activeTimers.forEach(t => clearInterval(t));
-      activeTimers = [];
-      activeTimeouts.forEach(t => clearTimeout(t));
-      activeTimeouts = [];
-      visualRafIds.forEach(id => cancelAnimationFrame(id));
-      visualRafIds = [];
-    }
-
-    function wrapMacWindow(title, innerHtml, extraBodyClass = "") {
+    function wrapMacWindow(title, innerHtml) {
       return `
         <div class="mac-window">
           <div class="mac-header">
             <div class="mac-dots"><span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span></div>
-            <div class="mac-title">${title || "visual.svg"}</div>
+            <div class="mac-title">${title || "visual.sys"}</div>
           </div>
-          <div class="mac-body ${extraBodyClass}">${innerHtml}</div>
+          <div class="mac-body">${innerHtml}</div>
         </div>
       `;
     }
 
-    /* =====================================================================
-       【積木渲染器】支援原本 4 種基礎積木 ＋ 5 種 SVG 動態積木 ＋ 1 個客製 SVG 插槽
-       ===================================================================== */
+    /* ================= 10 種積木 HTML 渲染 ================= */
     function renderBlock(block, blockIdx) {
-      /* 1. mac_chat */
+      // 1. mac_chat
       if (block.type === "mac_chat") {
         const rowsHtml = (block.rows || []).map((r, i) => {
           const delay = r.delay ?? (0.3 + i * 0.55);
           const bubbleCls = r.style === "answer" ? "answer" : r.style === "wrong" ? "wrong" : "";
           let rightPart = "";
-          if (r.countTo !== undefined) {
-            rightPart = `<span class="big-num hl-green" data-count-to="${r.countTo}">0</span>`;
-          } else if (r.badgeText) {
-            const colorCls = r.style === "wrong" ? "hl-red" : "hl-green";
-            rightPart = `<span class="big-num ${colorCls}">${r.badgeText}</span>`;
-          }
+          if (r.countTo !== undefined) rightPart = `<span class="big-num hl-green" data-count-to="${r.countTo}">0</span>`;
+          else if (r.badgeText) rightPart = `<span class="big-num ${r.style === "wrong" ? "hl-red" : "hl-green"}">${r.badgeText}</span>`;
           return `
             <div class="chat-row" style="animation-delay:${delay}s">
               <div class="chat-label">${r.label || ""}</div>
-              <div class="chat-bubble ${bubbleCls}">
-                <span>${r.text || ""}</span>
-                ${rightPart}
-              </div>
+              <div class="chat-bubble ${bubbleCls}"><span>${r.text || ""}</span>${rightPart}</div>
             </div>
           `;
         }).join("");
@@ -659,7 +563,7 @@ player_html = r'''<!DOCTYPE html>
         return wrapMacWindow(block.windowTitle || "window.log", rowsHtml + guessHtml);
       }
 
-      /* 2. terminal */
+      // 2. terminal
       if (block.type === "terminal") {
         return `
           <div class="terminal-box">
@@ -672,7 +576,7 @@ player_html = r'''<!DOCTYPE html>
         `;
       }
 
-      /* 3. cards */
+      // 3. cards
       if (block.type === "cards") {
         const itemsHtml = (block.items || []).map((item, i) => {
           const delay = item.delay ?? (0.25 + i * 0.45);
@@ -686,7 +590,7 @@ player_html = r'''<!DOCTYPE html>
         return `<div class="split-cards">${itemsHtml}</div>`;
       }
 
-      /* 4. stat_bars */
+      // 4. stat_bars
       if (block.type === "stat_bars") {
         const barsHtml = (block.bars || []).map(b => `
           <div class="stat-row">
@@ -697,175 +601,450 @@ player_html = r'''<!DOCTYPE html>
         return wrapMacWindow(block.windowTitle || "metrics.sys", barsHtml);
       }
 
-      /* 5. [NEW] energy_split（紅藍能量推擠＋氣泡漂浮＋心跳脈動） */
+      // 5. energy_split（雙色能量推擠＋氣泡漂浮）
       if (block.type === "energy_split") {
-        const leftCol = block.leftColor || "#ef4444";
-        const rightCol = block.rightColor || "#38bdf8";
-        const svg = `
-          <div class="svg-stage-box">
-            <svg id="energySvg-${blockIdx}" viewBox="0 0 460 225">
-              <defs>
-                <clipPath id="clipL-${blockIdx}"><rect id="clipRectL-${blockIdx}" x="10" y="42" width="380" height="170" rx="12"/></clipPath>
-                <clipPath id="clipR-${blockIdx}"><rect id="clipRectR-${blockIdx}" x="396" y="42" width="54" height="170" rx="12"/></clipPath>
-              </defs>
-              <g id="pulseGroup-${blockIdx}">
-                <circle id="pulseDot-${blockIdx}" cx="18" cy="18" r="4.5" fill="#fb923c"/>
-                <text x="30" y="22" fill="#fdba74" font-size="11.5" font-weight="700">${block.pulseText || "大腦即時可用頻寬模擬"}</text>
-              </g>
-              <text x="12" y="37" fill="#fca5a5" font-size="11" font-weight="800">${block.leftLabel || "負面雜訊"}</text>
-              <text x="448" y="37" text-anchor="end" fill="#7dd3fc" font-size="11" font-weight="800">${block.rightLabel || "專注執行"}</text>
-              <rect x="8" y="40" width="444" height="174" rx="14" fill="#070b12" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-              <rect id="barL-${blockIdx}" x="10" y="42" width="380" height="170" rx="12" fill="${leftCol}" opacity="0.82"/>
-              <rect id="barR-${blockIdx}" x="396" y="42" width="54" height="170" rx="12" fill="${rightCol}" opacity="0.86"/>
-              <g id="bubblesL-${blockIdx}" clip-path="url(#clipL-${blockIdx})"></g>
-              <g id="bubblesR-${blockIdx}" clip-path="url(#clipR-${blockIdx})"></g>
-            </svg>
-          </div>
-          <div class="svg-caption" id="energyCap-${blockIdx}">${block.captionBefore || ""}</div>
-        `;
-        return wrapMacWindow(block.windowTitle || "energy_capacity.sim", svg, "svg-pad");
+        const capHtml = block.caption ? `<div class="svg-caption" id="energyCap-${blockIdx}">${block.caption}</div>` : "";
+        return wrapMacWindow(
+          block.windowTitle || "energy_split.svg",
+          `<div class="svg-stage-box"><svg id="energySvg-${blockIdx}" viewBox="0 0 520 198"></svg></div>${capHtml}`
+        );
       }
 
-      /* 6. [NEW] dot_dilution（單顆巨紅球展開成點陣稀釋動畫） */
+      // 6. dot_dilution（單點展開稀釋點陣）
       if (block.type === "dot_dilution") {
-        const svg = `
-          <div class="svg-stage-box">
-            <svg id="diluteSvg-${blockIdx}" viewBox="0 0 460 205">
-              <text x="12" y="20" fill="#94a3b8" font-size="11.5" font-weight="700" id="diluteCountLbl-${blockIdx}">總量：1 ${block.unitText || "次"}</text>
-              <text x="448" y="20" text-anchor="end" fill="#fb7185" font-size="12" font-weight="900" font-family="monospace" id="dilutePctLbl-${blockIdx}">失誤佔比 100%</text>
-              <rect x="8" y="30" width="444" height="166" rx="12" fill="#070b12" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
-              <g id="diluteLayer-${blockIdx}"></g>
-            </svg>
-          </div>
-          <div class="svg-caption" id="diluteCap-${blockIdx}">${block.captionBefore || ""}</div>
-        `;
-        return wrapMacWindow(block.windowTitle || "scale_dilution.sim", svg, "svg-pad");
+        return wrapMacWindow(
+          block.windowTitle || "error_dilution.sim",
+          `<div class="svg-stage-box"><svg id="diluteSvg-${blockIdx}" viewBox="0 0 520 190"></svg></div>
+           <div class="svg-caption" id="diluteCap-${blockIdx}">${block.startLabel || "1 次失誤（100%）"}</div>`
+        );
       }
 
-      /* 7. [NEW] flow_steps（SVG 節點依序亮起＋動態箭頭繪製） */
+      // 7. flow_steps（SVG 連線依序點亮流程）
       if (block.type === "flow_steps") {
-        const steps = block.steps || [];
-        const n = steps.length;
-        const nodeH = 54;
-        const gapH = 26;
-        const totalH = Math.max(180, n * nodeH + Math.max(0, n - 1) * gapH + 20);
-        const colors = {
-          neutral: { stroke: "#38bdf8", fill: "rgba(56,189,248,0.12)", text: "#e0f2fe" },
-          warn:    { stroke: "#fbbf24", fill: "rgba(251,191,36,0.12)", text: "#fef3c7" },
-          bad:     { stroke: "#fb7185", fill: "rgba(251,113,133,0.15)", text: "#ffe4e6" },
-          good:    { stroke: "#34d399", fill: "rgba(52,211,153,0.15)", text: "#d1fae5" }
-        };
-
-        let innerSvg = "";
-        steps.forEach((st, i) => {
-          const y = 10 + i * (nodeH + gapH);
-          const c = colors[st.status || "neutral"] || colors.neutral;
-          innerSvg += `
-            <g class="flow-node-g" id="flowNode-${blockIdx}-${i}">
-              <rect x="14" y="${y}" width="432" height="${nodeH}" rx="12" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.8"/>
-              <text x="30" y="${y + 23}" fill="${c.text}" font-size="14" font-weight="800">${st.title || ""}</text>
-              <text x="30" y="${y + 42}" fill="#94a3b8" font-size="11.5" font-weight="600">${st.subtitle || ""}</text>
-            </g>
+        const nodes = block.nodes || [];
+        const html = nodes.map((n, i) => {
+          const arrow = i < nodes.length - 1 ? `
+            <svg class="flow-arrow-svg ${n.status || "info"}" id="flowArrow-${blockIdx}-${i}" viewBox="0 0 24 22">
+              <line class="flow-arrow-line" x1="12" y1="0" x2="12" y2="17" stroke-linecap="round"/>
+              <polygon points="7,14 12,21 17,14" fill="rgba(255,255,255,0.28)" id="flowHead-${blockIdx}-${i}"/>
+            </svg>` : "";
+          return `
+            <div class="flow-node ${n.status || "info"}" id="flowNode-${blockIdx}-${i}">
+              <div class="flow-node-title">${n.label || ""}</div>
+              ${n.sub ? `<div class="flow-node-sub">${n.sub}</div>` : ""}
+            </div>${arrow}
           `;
-          if (i < n - 1) {
-            const ay1 = y + nodeH + 2;
-            const ay2 = y + nodeH + gapH - 4;
-            innerSvg += `
-              <path class="flow-arrow-path" id="flowArrow-${blockIdx}-${i}"
-                d="M 230 ${ay1} L 230 ${ay2} M 223 ${ay2 - 7} L 230 ${ay2} L 237 ${ay2 - 7}"
-                fill="none" stroke="${c.stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            `;
-          }
-        });
-
-        const svg = `<div class="svg-stage-box"><svg viewBox="0 0 460 ${totalH}">${innerSvg}</svg></div>`;
-        return wrapMacWindow(block.windowTitle || "mechanism_flow.svg", svg, "svg-pad");
+        }).join("");
+        return wrapMacWindow(block.windowTitle || "flow_steps.svg", `<div class="flow-wrap">${html}</div>`);
       }
 
-      /* 8. [NEW] path_race（SVG 岔路光點賽跑：死胡同／塞車／高架橋） */
+      // 8. path_race（路徑光點競速與岔路對照）
       if (block.type === "path_race") {
-        const routes = block.routes || [];
-        const pathDefs = [
-          "M 58 105 C 145 24, 305 24, 402 105",
-          "M 58 105 L 402 105",
-          "M 58 105 C 145 186, 305 186, 402 105"
-        ];
-        let pathsMarkup = "";
-        routes.slice(0, 3).forEach((rt, idx) => {
-          const d = pathDefs[idx];
-          const col = rt.color || (rt.type === "express" ? "#34d399" : rt.type === "deadend" ? "#fb7185" : "#fbbf24");
-          const labelY = idx === 0 ? 34 : idx === 1 ? 96 : 186;
-          pathsMarkup += `
-            <path id="racePath-${blockIdx}-${idx}" d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="${rt.type === "jam" ? "7 6" : "none"}" opacity="0.45"/>
-            <text x="230" y="${labelY}" text-anchor="middle" fill="${col}" font-size="11.5" font-weight="800">${rt.name || ""}</text>
-            <circle id="raceDot-${blockIdx}-${idx}" cx="58" cy="105" r="7" fill="${col}" stroke="#ffffff" stroke-width="2"/>
-          `;
-        });
-        const svg = `
-          <div class="svg-stage-box">
-            <svg viewBox="0 0 460 210">
-              ${pathsMarkup}
-              <g transform="translate(36, 105)">
-                <circle r="24" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-                <text y="4" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">${block.startLabel || "起點"}</text>
-              </g>
-              <g transform="translate(424, 105)">
-                <circle r="24" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-                <text y="4" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">${block.endLabel || "終點"}</text>
-              </g>
-            </svg>
-          </div>
-          ${block.caption ? `<div class="svg-caption">${block.caption}</div>` : ""}
-        `;
-        return wrapMacWindow(block.windowTitle || "path_strategy.sim", svg, "svg-pad");
+        const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
+        return wrapMacWindow(
+          block.windowTitle || "path_race.svg",
+          `<div class="svg-stage-box"><svg id="pathSvg-${blockIdx}" viewBox="0 0 520 175"></svg></div>${capHtml}`
+        );
       }
 
-      /* 9. [NEW] ring_gauge（圓形動態儀表掃描＋中央大數值） */
+      // 9. ring_gauge（圓形掃描儀表）
       if (block.type === "ring_gauge") {
-        const rings = (block.rings || []).slice(0, 2);
-        const single = rings.length === 1;
-        const r = 54;
-        const circ = (2 * Math.PI * r).toFixed(2);
-        let ringsSvg = "";
-        rings.forEach((rg, idx) => {
-          const cx = single ? 230 : (idx === 0 ? 122 : 338);
-          const cy = 84;
-          const col = rg.color || "#38bdf8";
-          ringsSvg += `
-            <g>
-              <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="12"/>
-              <circle id="ringArc-${blockIdx}-${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="12"
-                stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" transform="rotate(-90 ${cx} ${cy})"/>
-              <text id="ringVal-${blockIdx}-${idx}" x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900" font-family="monospace">${rg.fromVal ?? 0}${rg.unit || "%"}</text>
-              <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">${rg.subtext || ""}</text>
-              <text x="${cx}" y="164" text-anchor="middle" fill="${col}" font-size="13" font-weight="800">${rg.label || ""}</text>
-            </g>
-          `;
-        });
-        const svg = `<div class="svg-stage-box"><svg viewBox="0 0 460 180">${ringsSvg}</svg></div>`;
-        return wrapMacWindow(block.windowTitle || "gauge_monitor.sys", svg, "svg-pad");
+        const rings = block.rings || [];
+        const itemsHtml = rings.map((r, i) => `
+          <div class="ring-item">
+            <svg width="108" height="108" viewBox="0 0 108 108">
+              <circle cx="54" cy="54" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+              <circle id="ringArc-${blockIdx}-${i}" cx="54" cy="54" r="42" fill="none" stroke="${r.color || "#38bdf8"}"
+                stroke-width="10" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9"
+                transform="rotate(-90 54 54)" style="transition: stroke-dashoffset 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);"/>
+              <text id="ringTxt-${blockIdx}-${i}" x="54" y="60" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="900" font-family="var(--font-mono)">0${r.unit || "%"}</text>
+            </svg>
+            <div class="ring-label">${r.label || ""}</div>
+          </div>
+        `).join("");
+        const noteHtml = block.note ? `<div class="svg-caption">${block.note}</div>` : "";
+        return wrapMacWindow(block.windowTitle || "ring_gauge.sys", `<div class="ring-grid">${itemsHtml}</div>${noteHtml}`);
       }
 
-      /* 10. [NEW] svg_scene（專屬客製 SVG 動畫插槽） */
+      // 10. svg_scene（客製專屬 SVG 插槽）
       if (block.type === "svg_scene") {
-        const vb = block.viewBox || "0 0 460 220";
-        const svg = `
-          <div class="svg-stage-box">
-            <svg viewBox="${vb}">${block.svgContent || ""}</svg>
-          </div>
-          ${block.caption ? `<div class="svg-caption">${block.caption}</div>` : ""}
-        `;
-        return wrapMacWindow(block.windowTitle || "custom_scene.svg", svg, "svg-pad");
+        const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
+        return wrapMacWindow(
+          block.windowTitle || "custom_scene.svg",
+          `<div class="svg-stage-box">${block.svg || ""}</div>${capHtml}`
+        );
       }
 
       return "";
     }
 
-    /* =====================================================================
-       【積木動態啟動引擎】進場後自動執行對應的 SVG / 數值 / 打字機動畫
-       ===================================================================== */
+    /* ================= 5 種新增 SVG 積木動畫驅動引擎 ================= */
+    function initEnergySplit(block, blockIdx) {
+      const svg = document.getElementById(`energySvg-${blockIdx}`);
+      if (!svg) return;
+      const capEl = document.getElementById(`energyCap-${blockIdx}`);
+
+      const leftColor = block.leftColor || "#fb7185";
+      const rightColor = block.rightColor || "#38bdf8";
+      const startRatio = block.startRatio ?? 0.84;
+      const endRatio = block.endRatio ?? startRatio;
+      const totalW = 496;
+      const gap = 8;
+
+      const defs = createSvgEl("defs");
+      const gradL = createSvgEl("linearGradient", { id: `gradL-${blockIdx}`, x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+      gradL.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": leftColor, "stop-opacity": "0.42" }));
+      gradL.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": leftColor, "stop-opacity": "0.16" }));
+      const gradR = createSvgEl("linearGradient", { id: `gradR-${blockIdx}`, x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+      gradR.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": rightColor, "stop-opacity": "0.18" }));
+      gradR.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": rightColor, "stop-opacity": "0.42" }));
+
+      const clipL = createSvgEl("clipPath", { id: `clipL-${blockIdx}` });
+      const clipLRect = createSvgEl("rect", { x: 12, y: 38, width: 200, height: 146, rx: 12 });
+      clipL.appendChild(clipLRect);
+      const clipR = createSvgEl("clipPath", { id: `clipR-${blockIdx}` });
+      const clipRRect = createSvgEl("rect", { x: 220, y: 38, width: 200, height: 146, rx: 12 });
+      clipR.appendChild(clipRRect);
+
+      defs.appendChild(gradL);
+      defs.appendChild(gradR);
+      defs.appendChild(clipL);
+      defs.appendChild(clipR);
+      svg.appendChild(defs);
+
+      const lblL = createSvgEl("text", { x: 14, y: 24, fill: leftColor, "font-size": 12.5, "font-weight": 800 });
+      lblL.textContent = block.leftLabel || "左側能量";
+      const lblR = createSvgEl("text", { x: 506, y: 24, "text-anchor": "end", fill: rightColor, "font-size": 12.5, "font-weight": 800 });
+      lblR.textContent = block.rightLabel || "右側能量";
+      svg.appendChild(lblL);
+      svg.appendChild(lblR);
+
+      let pulseDot = null;
+      if (block.showPulse) {
+        pulseDot = createSvgEl("circle", { cx: 260, cy: 19, r: 4.5, fill: "#fbbf24" });
+        svg.appendChild(pulseDot);
+      }
+
+      svg.appendChild(createSvgEl("rect", { x: 10, y: 36, width: 500, height: 150, rx: 14, fill: "#090d16", stroke: "rgba(255,255,255,0.16)", "stroke-width": 1.5 }));
+      const barL = createSvgEl("rect", { x: 12, y: 38, width: 200, height: 146, rx: 12, fill: `url(#gradL-${blockIdx})` });
+      const barR = createSvgEl("rect", { x: 220, y: 38, width: 200, height: 146, rx: 12, fill: `url(#gradR-${blockIdx})` });
+      svg.appendChild(barL);
+      svg.appendChild(barR);
+
+      const groupL = createSvgEl("g", { "clip-path": `url(#clipL-${blockIdx})` });
+      const groupR = createSvgEl("g", { "clip-path": `url(#clipR-${blockIdx})` });
+      svg.appendChild(groupL);
+      svg.appendChild(groupR);
+
+      function makeBubbles(texts, container, strokeColor, fillColor) {
+        const list = texts || [];
+        const wideCoords = [
+          { rx: 0.27, ry: 0.28 }, { rx: 0.72, ry: 0.30 },
+          { rx: 0.30, ry: 0.72 }, { rx: 0.71, ry: 0.70 },
+          { rx: 0.50, ry: 0.50 }
+        ];
+        return list.map((txt, i) => {
+          const c = wideCoords[i % wideCoords.length];
+          const bw = Math.max(60, txt.length * 13 + 22);
+          const g = createSvgEl("g");
+          g.appendChild(createSvgEl("rect", {
+            x: -bw / 2, y: -15, width: bw, height: 30, rx: 15,
+            fill: fillColor, stroke: strokeColor, "stroke-width": 1.4
+          }));
+          const t = createSvgEl("text", { y: 4.5, "text-anchor": "middle", fill: "#f8fafc", "font-size": 12.5, "font-weight": 800 });
+          t.textContent = txt;
+          g.appendChild(t);
+          container.appendChild(g);
+          return {
+            el: g,
+            wideRx: c.rx,
+            wideRy: c.ry,
+            narrowRy: (i + 1) / (list.length + 1),
+            phase: i * 1.35,
+            speed: 1.5 + (i % 3) * 0.3
+          };
+        });
+      }
+
+      const bubblesL = makeBubbles(block.leftBubbles, groupL, leftColor, "rgba(127,29,29,0.78)");
+      const bubblesR = makeBubbles(block.rightBubbles, groupR, rightColor, "rgba(12,74,110,0.82)");
+
+      let curRatio = startRatio;
+      let targetRatio = startRatio;
+      if (endRatio !== startRatio) {
+        const toId = setTimeout(() => {
+          targetRatio = endRatio;
+          if (capEl && block.endCaption) {
+            capEl.textContent = block.endCaption;
+            capEl.style.color = "#34d399";
+          }
+        }, block.transitionDelayMs || 1600);
+        activeTimeouts.push(toId);
+      }
+
+      let t0 = null;
+      function animate(ts) {
+        if (!document.body.contains(svg)) return;
+        if (!t0) t0 = ts;
+        const sec = (ts - t0) / 1000;
+        curRatio += (targetRatio - curRatio) * 0.065;
+
+        const wL = Math.max(26, (totalW - gap) * curRatio);
+        const wR = Math.max(26, totalW - gap - wL);
+        const xR = 12 + wL + gap;
+
+        barL.setAttribute("width", wL.toFixed(1));
+        clipLRect.setAttribute("width", wL.toFixed(1));
+        barR.setAttribute("x", xR.toFixed(1));
+        barR.setAttribute("width", wR.toFixed(1));
+        clipRRect.setAttribute("x", xR.toFixed(1));
+        clipRRect.setAttribute("width", wR.toFixed(1));
+
+        if (pulseDot) {
+          const r = 3.8 + Math.abs(Math.sin(sec * 5)) * 2.4;
+          pulseDot.setAttribute("r", r.toFixed(2));
+        }
+
+        const narrowL = wL < 145;
+        bubblesL.forEach(b => {
+          const rx = narrowL ? 0.5 : b.wideRx;
+          const ry = narrowL ? b.narrowRy : b.wideRy;
+          const amp = narrowL ? 2 : 5;
+          const bx = 12 + wL * rx + Math.sin(sec * b.speed + b.phase) * amp;
+          const by = 38 + 146 * ry + Math.cos(sec * b.speed * 0.9 + b.phase) * (amp * 0.8);
+          b.el.setAttribute("transform", `translate(${bx.toFixed(1)},${by.toFixed(1)})`);
+        });
+
+        const narrowR = wR < 145;
+        bubblesR.forEach(b => {
+          const rx = narrowR ? 0.5 : b.wideRx;
+          const ry = narrowR ? b.narrowRy : b.wideRy;
+          const amp = narrowR ? 2 : 5;
+          const bx = xR + wR * rx + Math.sin(sec * b.speed + b.phase + 1) * amp;
+          const by = 38 + 146 * ry + Math.cos(sec * b.speed * 0.9 + b.phase) * (amp * 0.8);
+          b.el.setAttribute("transform", `translate(${bx.toFixed(1)},${by.toFixed(1)})`);
+        });
+
+        activeBlockRafs.push(requestAnimationFrame(animate));
+      }
+      activeBlockRafs.push(requestAnimationFrame(animate));
+    }
+
+    function initDotDilution(block, blockIdx) {
+      const svg = document.getElementById(`diluteSvg-${blockIdx}`);
+      const cap = document.getElementById(`diluteCap-${blockIdx}`);
+      if (!svg) return;
+
+      const total = Math.min(200, Math.max(20, block.totalDots || 160));
+      const errColor = block.errorColor || "#fb7185";
+      const normColor = block.normalColor || "#38bdf8";
+
+      const bigGroup = createSvgEl("g");
+      bigGroup.appendChild(createSvgEl("circle", { cx: 260, cy: 95, r: 58, fill: errColor, opacity: 0.92, stroke: "#fecdd3", "stroke-width": 3 }));
+      const bigTxt = createSvgEl("text", { x: 260, y: 101, "text-anchor": "middle", fill: "#ffffff", "font-size": 16, "font-weight": 900 });
+      bigTxt.textContent = block.bigText || "1 次失誤";
+      bigGroup.appendChild(bigTxt);
+      svg.appendChild(bigGroup);
+
+      const gridGroup = createSvgEl("g", { opacity: 0 });
+      svg.appendChild(gridGroup);
+
+      const cols = 20;
+      const rows = Math.ceil(total / cols);
+      const stepX = 480 / cols;
+      const stepY = 156 / Math.max(1, rows);
+      const radius = Math.max(3.2, Math.min(8.5, Math.min(stepX, stepY) * 0.34));
+
+      const dotEls = [];
+      let errHalo = null;
+      for (let i = 0; i < total; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const cx = 20 + stepX / 2 + col * stepX;
+        const cy = 18 + stepY / 2 + row * stepY;
+        if (i === 0) {
+          errHalo = createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: (radius + 5).toFixed(1), fill: "none", stroke: errColor, "stroke-width": 1.6, opacity: 0 });
+          gridGroup.appendChild(errHalo);
+        }
+        const c = createSvgEl("circle", {
+          cx: cx.toFixed(1), cy: cy.toFixed(1),
+          r: (i === 0 ? Math.max(radius + 1, 5) : radius).toFixed(1),
+          fill: i === 0 ? errColor : normColor,
+          opacity: 0
+        });
+        gridGroup.appendChild(c);
+        dotEls.push(c);
+      }
+
+      const toId = setTimeout(() => {
+        if (!document.body.contains(svg)) return;
+        bigGroup.style.transition = "opacity 0.45s ease, transform 0.45s ease";
+        bigGroup.style.transformOrigin = "260px 95px";
+        bigGroup.style.opacity = "0";
+        bigGroup.style.transform = "scale(0.18)";
+        gridGroup.setAttribute("opacity", "1");
+
+        let shown = 0;
+        const batch = Math.max(5, Math.ceil(total / 24));
+        const iv = setInterval(() => {
+          if (!document.body.contains(svg)) { clearInterval(iv); return; }
+          for (let k = 0; k < batch && shown < total; k++, shown++) {
+            dotEls[shown].setAttribute("opacity", shown === 0 ? "1" : "0.82");
+          }
+          if (shown >= total) {
+            clearInterval(iv);
+            if (cap && block.endLabel) {
+              cap.textContent = block.endLabel;
+              cap.style.color = "#34d399";
+            }
+            if (errHalo) {
+              let t0 = null;
+              function pulseErr(ts) {
+                if (!document.body.contains(svg)) return;
+                if (!t0) t0 = ts;
+                const s = (ts - t0) / 1000;
+                errHalo.setAttribute("r", (radius + 3 + Math.abs(Math.sin(s * 3.5)) * 4).toFixed(1));
+                errHalo.setAttribute("opacity", (0.25 + Math.abs(Math.sin(s * 3.5)) * 0.65).toFixed(2));
+                activeBlockRafs.push(requestAnimationFrame(pulseErr));
+              }
+              activeBlockRafs.push(requestAnimationFrame(pulseErr));
+            }
+          }
+        }, 38);
+        activeIntervals.push(iv);
+      }, block.delayMs || 1400);
+      activeTimeouts.push(toId);
+    }
+
+    function initFlowSteps(block, blockIdx) {
+      const nodes = block.nodes || [];
+      const stepMs = block.stepIntervalMs || 1200;
+      const colorMap = { bad: "#fb7185", good: "#34d399", warn: "#fbbf24", info: "#38bdf8" };
+
+      nodes.forEach((n, i) => {
+        if (i > 0) {
+          const arrowDelay = Math.max(150, 350 + i * stepMs - 280);
+          const arrTo = setTimeout(() => {
+            const arrEl = document.getElementById(`flowArrow-${blockIdx}-${i - 1}`);
+            const headEl = document.getElementById(`flowHead-${blockIdx}-${i - 1}`);
+            if (arrEl) arrEl.classList.add("lit");
+            if (headEl) headEl.setAttribute("fill", colorMap[nodes[i - 1].status] || "#38bdf8");
+          }, arrowDelay);
+          activeTimeouts.push(arrTo);
+        }
+        const nodeTo = setTimeout(() => {
+          const nodeEl = document.getElementById(`flowNode-${blockIdx}-${i}`);
+          if (nodeEl) nodeEl.classList.add("lit");
+        }, 350 + i * stepMs);
+        activeTimeouts.push(nodeTo);
+      });
+    }
+
+    function initPathRace(block, blockIdx) {
+      const svg = document.getElementById(`pathSvg-${blockIdx}`);
+      if (!svg) return;
+      const lanes = block.lanes || [];
+      const rowH = 150 / Math.max(1, lanes.length);
+
+      const runners = [];
+      lanes.forEach((lane, i) => {
+        const y = 26 + i * rowH + rowH * 0.45;
+        const lbl = createSvgEl("text", { x: 14, y: y - 16, fill: "#cbd5e1", "font-size": 12.5, "font-weight": 800 });
+        lbl.textContent = lane.label || "";
+        svg.appendChild(lbl);
+
+        const d = i % 2 === 0
+          ? `M 20 ${y} Q 180 ${y - 16} 300 ${y} T 480 ${y}`
+          : `M 20 ${y} Q 180 ${y + 16} 300 ${y} T 480 ${y}`;
+        svg.appendChild(createSvgEl("path", { d, fill: "none", stroke: "rgba(255,255,255,0.14)", "stroke-width": 4, "stroke-linecap": "round" }));
+
+        const activeTrack = createSvgEl("path", { d, fill: "none", stroke: lane.color || "#38bdf8", "stroke-width": 4, "stroke-linecap": "round" });
+        svg.appendChild(activeTrack);
+
+        const len = activeTrack.getTotalLength();
+        activeTrack.setAttribute("stroke-dasharray", len);
+        activeTrack.setAttribute("stroke-dashoffset", len);
+
+        const stopAt = lane.stopAt ?? (lane.mode === "deadend" ? 0.6 : 1.0);
+        if (lane.mode === "deadend") {
+          const wallPt = activeTrack.getPointAtLength(len * stopAt);
+          svg.appendChild(createSvgEl("line", {
+            x1: wallPt.x + 8, y1: wallPt.y - 11, x2: wallPt.x + 8, y2: wallPt.y + 11,
+            stroke: "#fb7185", "stroke-width": 3, "stroke-linecap": "round"
+          }));
+        }
+
+        const halo = createSvgEl("circle", { r: 12, fill: lane.color || "#38bdf8", opacity: 0.25 });
+        const dot = createSvgEl("circle", { r: 6.5, fill: lane.color || "#38bdf8", stroke: "#ffffff", "stroke-width": 2 });
+        svg.appendChild(halo);
+        svg.appendChild(dot);
+
+        const badge = createSvgEl("text", { x: 504, y: y + 4, "text-anchor": "end", fill: lane.color || "#38bdf8", "font-size": 12.5, "font-weight": 900, opacity: 0 });
+        badge.textContent = lane.badge || "";
+        svg.appendChild(badge);
+
+        runners.push({
+          path: activeTrack, dot, halo, badge, len, stopAt,
+          speed: lane.mode === "slow" ? 0.22 : 0.42,
+          progress: 0
+        });
+      });
+
+      let lastT = null;
+      function animate(ts) {
+        if (!document.body.contains(svg)) return;
+        if (!lastT) lastT = ts;
+        const dt = Math.min(0.05, (ts - lastT) / 1000);
+        lastT = ts;
+
+        let anyMoving = false;
+        runners.forEach(r => {
+          if (r.progress < r.stopAt) {
+            r.progress = Math.min(r.stopAt, r.progress + dt * r.speed);
+            anyMoving = true;
+          } else {
+            r.badge.setAttribute("opacity", "1");
+          }
+          const pt = r.path.getPointAtLength(r.len * r.progress);
+          r.dot.setAttribute("cx", pt.x.toFixed(1));
+          r.dot.setAttribute("cy", pt.y.toFixed(1));
+          r.halo.setAttribute("cx", pt.x.toFixed(1));
+          r.halo.setAttribute("cy", pt.y.toFixed(1));
+          r.path.setAttribute("stroke-dashoffset", (r.len * (1 - r.progress)).toFixed(1));
+        });
+
+        if (anyMoving) activeBlockRafs.push(requestAnimationFrame(animate));
+      }
+      activeBlockRafs.push(requestAnimationFrame(animate));
+    }
+
+    function initRingGauge(block, blockIdx) {
+      const rings = block.rings || [];
+      const circ = 263.9;
+      rings.forEach((r, i) => {
+        const arc = document.getElementById(`ringArc-${blockIdx}-${i}`);
+        const txt = document.getElementById(`ringTxt-${blockIdx}-${i}`);
+        const target = Math.max(0, Math.min(100, Number(r.value) || 0));
+        const unit = r.unit ?? "%";
+
+        const toId = setTimeout(() => {
+          if (arc) arc.setAttribute("stroke-dashoffset", (circ * (1 - target / 100)).toFixed(1));
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 22));
+          const iv = setInterval(() => {
+            if (!txt || !document.body.contains(txt)) { clearInterval(iv); return; }
+            cur += step;
+            if (cur >= target) { cur = target; clearInterval(iv); }
+            txt.textContent = cur + unit;
+          }, 35);
+          activeIntervals.push(iv);
+        }, 280 + i * 200);
+        activeTimeouts.push(toId);
+      });
+    }
+
+    /* ================= 分鏡載入後觸發所有積木動畫 ================= */
     function runPostRenderAnimations(scene) {
-      // 基礎數字滾動
       sceneContainer.querySelectorAll("[data-count-to]").forEach(el => {
         const target = parseInt(el.dataset.countTo, 10);
         let cur = 0;
@@ -875,10 +1054,9 @@ player_html = r'''<!DOCTYPE html>
           if (cur >= target) { cur = target; clearInterval(timer); }
           el.textContent = cur;
         }, 35);
-        activeTimers.push(timer);
+        activeIntervals.push(timer);
       });
 
-      // 基礎 stat_bars 進度條
       requestAnimationFrame(() => {
         sceneContainer.querySelectorAll("[data-target-width]").forEach(el => {
           el.style.width = el.dataset.targetWidth;
@@ -886,13 +1064,13 @@ player_html = r'''<!DOCTYPE html>
       });
 
       (scene.blocks || []).forEach((block, blockIdx) => {
-        /* terminal */
         if (block.type === "terminal" && block.lines) {
           const target = document.getElementById(`termTarget-${blockIdx}`);
           if (!target) return;
           let lineIdx = 0, charIdx = 0, currentDiv = null;
           const cursor = document.createElement("span");
           cursor.className = "term-cursor";
+
           const timer = setInterval(() => {
             if (!document.body.contains(target) || lineIdx >= block.lines.length) {
               clearInterval(timer); return;
@@ -913,10 +1091,9 @@ player_html = r'''<!DOCTYPE html>
               lineIdx++; charIdx = 0; currentDiv = null;
             }
           }, block.speedMs || 28);
-          activeTimers.push(timer);
+          activeIntervals.push(timer);
         }
 
-        /* mac_chat guessBox */
         if (block.type === "mac_chat" && block.guessBox && block.guessBox.sequence) {
           const el = document.getElementById(`guessBox-${blockIdx}`);
           if (!el) return;
@@ -929,269 +1106,18 @@ player_html = r'''<!DOCTYPE html>
             idx++;
             if (idx >= seq.length) clearInterval(timer);
           }, block.guessBox.intervalMs || 360);
-          activeTimers.push(timer);
+          activeIntervals.push(timer);
         }
 
-        /* [NEW] energy_split 動畫迴圈 */
-        if (block.type === "energy_split") {
-          const barL = document.getElementById(`barL-${blockIdx}`);
-          const barR = document.getElementById(`barR-${blockIdx}`);
-          const clipL = document.getElementById(`clipRectL-${blockIdx}`);
-          const clipR = document.getElementById(`clipRectR-${blockIdx}`);
-          const grpL = document.getElementById(`bubblesL-${blockIdx}`);
-          const grpR = document.getElementById(`bubblesR-${blockIdx}`);
-          const pulseDot = document.getElementById(`pulseDot-${blockIdx}`);
-          const capEl = document.getElementById(`energyCap-${blockIdx}`);
-          if (!barL || !barR) return;
-
-          const totalW = 440, gap = 6;
-          let curPct = block.fromLeftPct ?? 86;
-          let targetPct = curPct;
-          const finalPct = block.toLeftPct ?? curPct;
-          const morphDelay = block.morphDelayMs ?? 1600;
-
-          if (finalPct !== curPct) {
-            const toId = setTimeout(() => {
-              targetPct = finalPct;
-              if (capEl && block.captionAfter) {
-                capEl.textContent = block.captionAfter;
-                capEl.style.color = "#7dd3fc";
-              }
-            }, morphDelay);
-            activeTimeouts.push(toId);
-          }
-
-          function buildBubbleSet(container, labels, fillCol, strokeCol) {
-            container.innerHTML = "";
-            return (labels || []).map((txt, idx) => {
-              const g = createSvgEl("g");
-              const w = Math.max(66, txt.length * 12 + 22);
-              const h = 28;
-              const rect = createSvgEl("rect", {
-                x: -w / 2, y: -h / 2, width: w, height: h, rx: 14,
-                fill: fillCol, stroke: strokeCol, "stroke-width": "1.3"
-              });
-              const t = createSvgEl("text", {
-                y: 4, "text-anchor": "middle", fill: "#f8fafc", "font-size": "11.5", "font-weight": "800"
-              });
-              t.textContent = txt;
-              g.appendChild(rect);
-              g.appendChild(t);
-              container.appendChild(g);
-              return { el: g, idx, count: labels.length, phase: idx * 1.3 };
-            });
-          }
-
-          const leftNodes = buildBubbleSet(grpL, block.leftBubbles, "rgba(127,29,29,0.88)", "#fca5a5");
-          const rightNodes = buildBubbleSet(grpR, block.rightBubbles, "rgba(15,23,42,0.84)", "#7dd3fc");
-
-          let tSec = 0;
-          let lastT = null;
-          function loopEnergy(ts) {
-            if (!document.body.contains(barL)) return;
-            if (lastT === null) lastT = ts;
-            const dt = Math.min(0.05, (ts - lastT) / 1000);
-            lastT = ts;
-            tSec += dt;
-
-            curPct += (targetPct - curPct) * Math.min(1, dt * 4.5);
-            const wL = Math.max(24, (totalW - gap) * (curPct / 100));
-            const wR = Math.max(24, totalW - gap - wL);
-            const xR = 10 + wL + gap;
-
-            barL.setAttribute("width", wL.toFixed(1));
-            clipL.setAttribute("width", wL.toFixed(1));
-            barR.setAttribute("x", xR.toFixed(1));
-            barR.setAttribute("width", wR.toFixed(1));
-            clipR.setAttribute("x", xR.toFixed(1));
-            clipR.setAttribute("width", wR.toFixed(1));
-
-            if (pulseDot) {
-              const pr = 3.8 + Math.abs(Math.sin(tSec * 4.5)) * 2.2;
-              pulseDot.setAttribute("r", pr.toFixed(2));
-            }
-
-            leftNodes.forEach(n => {
-              const cols = wL > 180 ? 2 : 1;
-              const col = n.idx % cols;
-              const row = Math.floor(n.idx / cols);
-              const rows = Math.ceil(n.count / cols);
-              const bx = 10 + (wL / (cols + 1)) * (col + 1) + Math.sin(tSec * 1.6 + n.phase) * (wL > 140 ? 6 : 2);
-              const by = 42 + (170 / (rows + 1)) * (row + 1) + Math.cos(tSec * 1.4 + n.phase) * 4;
-              const sc = wL < 100 ? 0.72 : 1;
-              n.el.setAttribute("transform", `translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${sc})`);
-            });
-
-            rightNodes.forEach(n => {
-              const cols = wR > 180 ? 2 : 1;
-              const col = n.idx % cols;
-              const row = Math.floor(n.idx / cols);
-              const rows = Math.ceil(n.count / cols);
-              const bx = xR + (wR / (cols + 1)) * (col + 1) + Math.sin(tSec * 1.5 + n.phase + 1) * (wR > 140 ? 6 : 2);
-              const by = 42 + (170 / (rows + 1)) * (row + 1) + Math.cos(tSec * 1.3 + n.phase) * 4;
-              const sc = wR < 100 ? 0.72 : 1;
-              n.el.setAttribute("transform", `translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${sc})`);
-            });
-
-            const id = requestAnimationFrame(loopEnergy);
-            visualRafIds.push(id);
-          }
-          visualRafIds.push(requestAnimationFrame(loopEnergy));
-        }
-
-        /* [NEW] dot_dilution 展開動畫 */
-        if (block.type === "dot_dilution") {
-          const layer = document.getElementById(`diluteLayer-${blockIdx}`);
-          const countLbl = document.getElementById(`diluteCountLbl-${blockIdx}`);
-          const pctLbl = document.getElementById(`dilutePctLbl-${blockIdx}`);
-          const capEl = document.getElementById(`diluteCap-${blockIdx}`);
-          if (!layer) return;
-
-          const visualTotal = Math.min(180, Math.max(12, block.totalDots || 120));
-          const displayTotal = block.displayTotal || visualTotal;
-          const unit = block.unitText || "次";
-
-          // 階段 1：巨型單顆紅球（100%）
-          const bigG = createSvgEl("g");
-          const bigC = createSvgEl("circle", { cx: 230, cy: 113, r: 54, fill: "#ef4444", stroke: "#fca5a5", "stroke-width": "3.5" });
-          const bigT = createSvgEl("text", { x: 230, y: 118, "text-anchor": "middle", fill: "#ffffff", "font-size": "15", "font-weight": "900" });
-          bigT.textContent = block.errorLabel || "1 次失誤";
-          bigG.appendChild(bigC);
-          bigG.appendChild(bigT);
-          layer.appendChild(bigG);
-
-          // 階段 2：延遲後展開為點陣稀釋
-          const toId = setTimeout(() => {
-            if (!document.body.contains(layer)) return;
-            layer.innerHTML = "";
-            const cols = visualTotal > 60 ? 18 : 10;
-            const rows = Math.ceil(visualTotal / cols);
-            const padX = 24, padY = 44;
-            const stepX = (460 - padX * 2) / cols;
-            const stepY = (190 - padY) / rows;
-            const rad = Math.max(3.2, Math.min(8.5, Math.min(stepX, stepY) * 0.34));
-
-            let drawn = 0;
-            const batchSize = Math.max(2, Math.ceil(visualTotal / 28));
-            const timer = setInterval(() => {
-              if (!document.body.contains(layer)) { clearInterval(timer); return; }
-              for (let k = 0; k < batchSize && drawn < visualTotal; k++, drawn++) {
-                const c = drawn % cols;
-                const r = Math.floor(drawn / cols);
-                const cx = padX + c * stepX + stepX / 2;
-                const cy = padY + r * stepY + stepY / 2;
-                const isErr = drawn === 0;
-                const dot = createSvgEl("circle", {
-                  cx: cx.toFixed(1), cy: cy.toFixed(1),
-                  r: (isErr ? Math.max(rad * 1.25, 4.8) : rad).toFixed(1),
-                  fill: isErr ? "#ef4444" : "#38bdf8",
-                  opacity: isErr ? "1" : "0.85"
-                });
-                layer.appendChild(dot);
-              }
-              const progress = drawn / visualTotal;
-              const curTotal = Math.max(1, Math.round(1 + (displayTotal - 1) * progress));
-              const pct = 100 / curTotal;
-              const pctStr = pct < 0.1 ? "< 0.1%" : pct.toFixed(1) + "%";
-              if (countLbl) countLbl.textContent = `總量：${curTotal.toLocaleString()} ${unit}`;
-              if (pctLbl) {
-                pctLbl.textContent = `單點佔比 ${pctStr}`;
-                if (progress > 0.6) pctLbl.setAttribute("fill", "#34d399");
-              }
-              if (drawn >= visualTotal) {
-                clearInterval(timer);
-                if (capEl && block.captionAfter) {
-                  capEl.textContent = block.captionAfter;
-                  capEl.style.color = "#6ee7b7";
-                }
-              }
-            }, 45);
-            activeTimers.push(timer);
-          }, block.delayMs ?? 1500);
-          activeTimeouts.push(toId);
-        }
-
-        /* [NEW] flow_steps 依序點亮 */
-        if (block.type === "flow_steps" && block.steps) {
-          const interval = block.stepIntervalMs || 950;
-          block.steps.forEach((_, i) => {
-            const toId = setTimeout(() => {
-              const node = document.getElementById(`flowNode-${blockIdx}-${i}`);
-              if (node) node.classList.add("lit");
-              if (i > 0) {
-                const arrow = document.getElementById(`flowArrow-${blockIdx}-${i - 1}`);
-                if (arrow) arrow.classList.add("lit");
-              }
-            }, 250 + i * interval);
-            activeTimeouts.push(toId);
-          });
-        }
-
-        /* [NEW] path_race 光點沿路徑賽跑 */
-        if (block.type === "path_race" && block.routes) {
-          const items = block.routes.slice(0, 3).map((rt, idx) => {
-            const pathEl = document.getElementById(`racePath-${blockIdx}-${idx}`);
-            const dotEl = document.getElementById(`raceDot-${blockIdx}-${idx}`);
-            if (!pathEl || !dotEl) return null;
-            return { rt, pathEl, dotEl, len: pathEl.getTotalLength(), progress: 0 };
-          }).filter(Boolean);
-
-          let lastT = null;
-          function loopRace(ts) {
-            if (!items.length || !document.body.contains(items[0].pathEl)) return;
-            if (lastT === null) lastT = ts;
-            const dt = Math.min(0.05, (ts - lastT) / 1000);
-            lastT = ts;
-
-            items.forEach(it => {
-              const speed = it.rt.type === "express" ? 0.36 : it.rt.type === "deadend" ? 0.28 : 0.11;
-              const maxP = it.rt.type === "deadend" ? 0.52 : 1.0;
-              it.progress = Math.min(maxP, it.progress + dt * speed);
-              if (it.progress >= 1.0 && it.rt.type === "express") {
-                // 到終點停留片刻後循環
-                it.progress = 1.0;
-              }
-              const pt = it.pathEl.getPointAtLength(it.len * it.progress);
-              it.dotEl.setAttribute("cx", pt.x.toFixed(1));
-              it.dotEl.setAttribute("cy", pt.y.toFixed(1));
-            });
-
-            visualRafIds.push(requestAnimationFrame(loopRace));
-          }
-          visualRafIds.push(requestAnimationFrame(loopRace));
-        }
-
-        /* [NEW] ring_gauge 圓環掃描 */
-        if (block.type === "ring_gauge" && block.rings) {
-          const r = 54, circ = 2 * Math.PI * r;
-          block.rings.slice(0, 2).forEach((rg, idx) => {
-            const arc = document.getElementById(`ringArc-${blockIdx}-${idx}`);
-            const txt = document.getElementById(`ringVal-${blockIdx}-${idx}`);
-            if (!arc || !txt) return;
-            const fromV = rg.fromVal ?? 0;
-            const toV = rg.toVal ?? 80;
-            const unit = rg.unit || "%";
-            let startTs = null;
-            const dur = 1200;
-
-            function animRing(ts) {
-              if (!document.body.contains(arc)) return;
-              if (!startTs) startTs = ts;
-              const p = Math.min(1, (ts - startTs) / dur);
-              const ease = 1 - Math.pow(1 - p, 3);
-              const cur = fromV + (toV - fromV) * ease;
-              const offset = circ * (1 - Math.max(0, Math.min(100, cur)) / 100);
-              arc.setAttribute("stroke-dashoffset", offset.toFixed(2));
-              txt.textContent = `${Math.round(cur)}${unit}`;
-              if (p < 1) visualRafIds.push(requestAnimationFrame(animRing));
-            }
-            const toId = setTimeout(() => visualRafIds.push(requestAnimationFrame(animRing)), 280);
-            activeTimeouts.push(toId);
-          });
-        }
+        if (block.type === "energy_split") initEnergySplit(block, blockIdx);
+        if (block.type === "dot_dilution") initDotDilution(block, blockIdx);
+        if (block.type === "flow_steps") initFlowSteps(block, blockIdx);
+        if (block.type === "path_race") initPathRace(block, blockIdx);
+        if (block.type === "ring_gauge") initRingGauge(block, blockIdx);
       });
     }
 
+    /* ================= 播放與時間軸控制 ================= */
     function updateProgressVisual() {
       if (!SCENES.length) return;
       const segs = progressBar.querySelectorAll(".progress-seg");
@@ -1224,9 +1150,7 @@ player_html = r'''<!DOCTYPE html>
           <h1 class="scene-title">${s.title || ""}</h1>
           <div class="head-accent-line"></div>
         </div>
-        <div class="scene-body-col">
-          ${blocksHtml}
-        </div>
+        <div class="scene-body-col">${blocksHtml}</div>
       `;
 
       voiceoverText.textContent = s.voiceover || "";
@@ -1257,9 +1181,8 @@ player_html = r'''<!DOCTYPE html>
 
       const curScene = SCENES[currentIndex];
       if (sceneElapsed >= curScene.duration) {
-        if (currentIndex < SCENES.length - 1) {
-          goToScene(currentIndex + 1);
-        } else {
+        if (currentIndex < SCENES.length - 1) goToScene(currentIndex + 1);
+        else {
           sceneElapsed = curScene.duration;
           updateProgressVisual();
           pausePlayback();
@@ -1274,9 +1197,7 @@ player_html = r'''<!DOCTYPE html>
 
     function startPlayback() {
       if (!SCENES.length) return;
-      if (currentIndex === SCENES.length - 1 && sceneElapsed >= SCENES[currentIndex].duration) {
-        goToScene(0);
-      }
+      if (currentIndex === SCENES.length - 1 && sceneElapsed >= SCENES[currentIndex].duration) goToScene(0);
       isPlaying = true;
       lastTimestamp = null;
       stageWrapper.classList.remove("paused");
@@ -1395,233 +1316,3 @@ player_html = r'''<!DOCTYPE html>
   </script>
 </body>
 </html>
-'''
-
-# Upgraded Episode 2: Animation-Rich stage-fear-and-exam-anxiety.json
-ep2_data = {
-  "meta": {
-    "title": "破解舞台恐懼與考場焦慮：為什麼越逼自己冷靜越緊張？",
-    "channel": "心理調適",
-    "brand": "地山教育｜心理調適",
-    "defaultRatio": "9x16",
-    "duration": "48s",
-    "date": "2026-12-03",
-    "accent": "#fb7185"
-  },
-  "scenes": [
-    {
-      "id": 1,
-      "shortTitle": "1. 大腦紅藍容量被塞爆",
-      "duration": 8000,
-      "glowTop": "#fb7185",
-      "glowBottom": "#38bdf8",
-      "tag": "腦袋空白真相｜紅藍容量沙盒",
-      "tagColor": "red",
-      "title": "緊張不是因為膽小<br>是大腦<span class=\"hl-red\">容量被雜訊塞爆</span>",
-      "voiceover": "一上台或進考場就腦袋空白？其實不是準備不夠，而是怕出錯、怕被笑的紅色雜訊，把大腦原本該專注的藍色空間全壓扁了。",
-      "blocks": [
-        {
-          "type": "energy_split",
-          "windowTitle": "brain_capacity.sim",
-          "pulseText": "心跳加速・負面雜訊正在搶佔大腦空間",
-          "leftLabel": "紅色雜訊（焦慮擔憂）",
-          "rightLabel": "藍色空間（執行專注）",
-          "leftColor": "#ef4444",
-          "rightColor": "#38bdf8",
-          "fromLeftPct": 45,
-          "toLeftPct": 88,
-          "morphDelayMs": 900,
-          "leftBubbles": ["怕出錯", "拍子亂了", "寫不完", "怕被嘲笑"],
-          "rightBubbles": ["看指揮", "畫關鍵字"],
-          "captionBefore": "剛進場時，專注空間還算充裕...",
-          "captionAfter": "雜訊湧入：藍色執行空間被壓扁到只剩角落！"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "shortTitle": "2. 別想大象：硬忍必反彈",
-      "duration": 8000,
-      "glowTop": "#fbbf24",
-      "glowBottom": "#fb7185",
-      "tag": "最大陷阱｜別想大象效應",
-      "tagColor": "amber",
-      "title": "越逼自己<span class=\"hl-amber\">別緊張</span><br>負面畫面反而越亮",
-      "voiceover": "這時候硬喊『絕對不要緊張』一定失敗！大腦為了檢查你有沒有緊張，背景掃描反而會先把恐懼畫面整個點亮。",
-      "blocks": [
-        {
-          "type": "flow_steps",
-          "windowTitle": "white_bear_rebound.svg",
-          "stepIntervalMs": 1200,
-          "steps": [
-            {
-              "title": "1. 下達壓抑指令：「絕對不要緊張！」",
-              "subtitle": "試圖把負面念頭硬趕出大腦",
-              "status": "warn"
-            },
-            {
-              "title": "2. 大腦啟動背景掃描：「我有緊張嗎？」",
-              "subtitle": "為了確認，必須先調出「緊張／忘譜」樣本",
-              "status": "neutral"
-            },
-            {
-              "title": "3. 反彈結果：滿腦子都是出錯畫面 ✕",
-              "subtitle": "壓抑無效！只能靠「佔滿空間」或「正向覆寫」",
-              "status": "bad"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "shortTitle": "3. 搶回藍色專注主導權",
-      "duration": 8500,
-      "glowTop": "#38bdf8",
-      "glowBottom": "#34d399",
-      "tag": "破解法 1 & 2｜把空間塞滿外部動作",
-      "tagColor": "",
-      "title": "立刻動手做<span class=\"hl-cyan\">外部任務</span><br>把紅色雜訊擠回角落",
-      "voiceover": "想反轉很簡單：立刻把注意力丟向外部線索——考場畫關鍵字標單位，舞台看指揮數節拍，切記別盯自己熟練的手指！",
-      "blocks": [
-        {
-          "type": "energy_split",
-          "windowTitle": "reclaim_focus.sim",
-          "pulseText": "啟動外部任務佔滿法 ＋ 目標沉浸法",
-          "leftLabel": "紅色雜訊",
-          "rightLabel": "藍色專注主導",
-          "leftColor": "#ef4444",
-          "rightColor": "#38bdf8",
-          "fromLeftPct": 86,
-          "toLeftPct": 14,
-          "morphDelayMs": 1000,
-          "leftBubbles": ["怕出錯", "寫不完"],
-          "rightBubbles": ["畫關鍵字", "標註單位", "看指揮", "數節拍", "旋律表達"],
-          "captionBefore": "切換焦點前：焦慮佔滿 86% 空間",
-          "captionAfter": "藍色外部任務接管全場，紅色雜訊自動退場 ✓"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "shortTitle": "4. 失誤稀釋：1 顆紅球變點陣",
-      "duration": 8500,
-      "glowTop": "#a78bfa",
-      "glowBottom": "#34d399",
-      "tag": "破解法 3｜樣本尺度拉長法",
-      "tagColor": "green",
-      "title": "卡住一題只佔<span class=\"hl-green\">極小比例</span><br>秒跳過就不會連鎖崩潰",
-      "voiceover": "萬一真的拉錯或卡題怎麼辦？整場有三千個音、幾十道題，錯一個只佔極微小比例，默念錯了就錯了，立刻跳過保住後面！",
-      "blocks": [
-        {
-          "type": "dot_dilution",
-          "windowTitle": "error_dilution.sim",
-          "errorLabel": "1 次失誤",
-          "totalDots": 144,
-          "displayTotal": 3000,
-          "unitText": "個音符",
-          "delayMs": 1400,
-          "captionBefore": "只盯著眼前這 1 次失誤，就像天塌下來（100%）",
-          "captionAfter": "放進 3,000 音裡只佔 < 0.1%，穩定輸出就能徹底稀釋 ✓"
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "shortTitle": "5. 改口說「我很興奮！」",
-      "duration": 8000,
-      "glowTop": "#fbbf24",
-      "glowBottom": "#34d399",
-      "tag": "破解法 4｜生理訊號重貼標籤",
-      "tagColor": "amber",
-      "title": "心跳加速不是害怕<br>純正向喊出<span class=\"hl-green\">我很興奮</span>",
-      "voiceover": "最後一招最有效：焦慮跟興奮都會心跳加速，硬要冷靜超難，不如直接告訴自己『我準備好上場了，超興奮』，絕不提負面詞！",
-      "blocks": [
-        {
-          "type": "mac_chat",
-          "windowTitle": "reappraisal.log",
-          "rows": [
-            {
-              "label": "💓 相同生理訊號",
-              "text": "心跳加速、手心冒汗、腎上腺素上升",
-              "style": "normal",
-              "delay": 0.25
-            },
-            {
-              "label": "✕ 踩中地雷（又點亮負面開關）",
-              "text": "「我是興奮，<span class=\"hl-red\">不是怕失誤緊張</span>」",
-              "style": "wrong",
-              "badgeText": "✕",
-              "delay": 0.75
-            },
-            {
-              "label": "✓ 純正向覆寫（直接轉化動力）",
-              "text": "「心跳這麼快，是我<span class=\"hl-green\">準備好上場</span>了，超興奮！」",
-              "style": "answer",
-              "badgeText": "✓",
-              "delay": 1.3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "shortTitle": "6. 考前行動清單與互動",
-      "duration": 7000,
-      "glowTop": "#38bdf8",
-      "glowBottom": "#34d399",
-      "tag": "上場前存起來",
-      "tagColor": "green",
-      "title": "別再逼自己<span class=\"hl-amber\">冷靜</span><br>用行動<span class=\"hl-green\">奪回大腦空間</span>",
-      "voiceover": "下次緊張別再硬忍，直接挑一招上。你最容易在哪個場合腦袋空白？留言告訴我。",
-      "blocks": [
-        {
-          "type": "terminal",
-          "windowTitle": "calm_down_patch.sh",
-          "speedMs": 26,
-          "lines": [
-            { "text": "> 1. 畫圈標單位 / 看指揮，塞滿藍色空間", "color": "#38bdf8" },
-            { "text": "> 2. 失誤秒跳過，用後續輸出稀釋紅點", "color": "#a78bfa" },
-            { "text": "> 3. 喊出「我很興奮！」禁提負面詞 ✓", "color": "#34d399" }
-          ]
-        },
-        {
-          "type": "cards",
-          "items": [
-            {
-              "style": "info",
-              "badge": "💬",
-              "title": "你最容易在哪個場合腦袋空白？",
-              "desc": "留言分享，下次幫你做專屬除錯對策 👇",
-              "delay": 1.5
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-
-with open("player.html", "w", encoding="utf-8") as f:
-    f.write(player_html)
-
-ep2_filename = "stage-fear-and-exam-anxiety.json"
-with open(ep2_filename, "w", encoding="utf-8") as f:
-    json.dump(ep2_data, f, ensure_ascii=False, indent=2)
-
-# Validate JSON
-with open(ep2_filename, "r", encoding="utf-8") as f:
-    loaded = json.load(f)
-
-valid_types = {
-    "mac_chat", "terminal", "cards", "stat_bars",
-    "energy_split", "dot_dilution", "flow_steps", "path_race", "ring_gauge", "svg_scene"
-}
-total_sec = sum(s["duration"] for s in loaded["scenes"]) / 1000
-assert f"{int(total_sec)}s" == loaded["meta"]["duration"], f"Mismatch: {total_sec}s vs {loaded['meta']['duration']}"
-for s in loaded["scenes"]:
-    for b in s["blocks"]:
-        assert b["type"] in valid_types, f"Invalid block: {b['type']}"
-
-print(f"Generated player.html ({len(player_html)} bytes) and validated {ep2_filename} ({len(loaded['scenes'])} scenes, {total_sec:.0f}s).")
