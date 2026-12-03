@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>雙比例動態影片播放器（9:16 / 16:9｜14 種積木引擎版）</title>
+  <title>雙比例動態影片播放器（9:16 / 16:9｜統一相容版）</title>
   <style>
     :root {
       --bg-outer: #05070b;
@@ -104,7 +104,13 @@
     }
     body.ratio-16x9 .progress-bar-container { top: 18px; left: 28px; right: 28px; gap: 8px; }
 
-    .progress-seg { flex: 1; height: 3.5px; background: rgba(255, 255, 255, 0.16); border-radius: 99px; overflow: hidden; }
+    .progress-seg {
+      flex: 1;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
     .progress-fill { height: 100%; width: 0%; background: #ffffff; border-radius: 99px; transition: width 0.1s linear; }
     .progress-seg.done .progress-fill { width: 100%; }
 
@@ -202,7 +208,7 @@
     .mac-body { padding: 15px; }
     body.ratio-16x9 .mac-body { padding: 18px 20px; }
 
-    /* ================= A. 基礎 4 種積木 ================= */
+    /* ================= 基礎 4 種積木 ================= */
     .chat-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; opacity: 0; transform: translateY(10px); animation: fadeSlideUp 0.4s ease forwards; }
     .chat-row:last-child { margin-bottom: 0; }
     .chat-label { font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
@@ -241,7 +247,7 @@
     body.ratio-16x9 .stat-track { height: 12px; }
     .stat-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-    /* ================= B. 進階 9 種動態視覺積木 ================= */
+    /* ================= 進階 SVG／動態積木樣式 ================= */
     .svg-stage-box svg { width: 100%; height: auto; display: block; }
 
     .svg-caption {
@@ -287,78 +293,92 @@
     .ring-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .ring-label { font-size: 12.5px; font-weight: 700; color: #cbd5e1; text-align: center; }
 
-    /* quadrant_matrix（2x2 象限矩陣） */
-    .quad-shell { display: flex; flex-direction: column; gap: 8px; }
-    .quad-axis-y { font-size: 11px; font-weight: 700; color: var(--text-sub); display: flex; justify-content: space-between; align-items: center; }
-    .quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .quad-cell {
-      padding: 12px 13px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(255, 255, 255, 0.12);
-      opacity: 0; transform: scale(0.92);
-      transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* word_chunk */
+    .chunk-stage {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0px;
+      padding: 18px 8px 12px;
+      transition: gap 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .quad-cell.shown { opacity: 1; transform: scale(1); }
-    .quad-grid.has-focus .quad-cell:not(.is-focus) { opacity: 0.35; transform: scale(0.97); }
-    .quad-grid.has-focus .quad-cell.is-focus {
-      transform: scale(1.03);
-      background: rgba(255, 255, 255, 0.09);
-      box-shadow: 0 0 24px var(--q-glow, rgba(56, 189, 248, 0.32));
-    }
-    .quad-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 900;
-      margin-bottom: 6px; color: #04101c;
-    }
-    .quad-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; line-height: 1.3; }
-    .quad-sub { font-size: 11.5px; color: #94a3b8; margin-top: 3px; line-height: 1.4; }
-    body.ratio-16x9 .quad-title { font-size: 15px; }
-    body.ratio-16x9 .quad-sub { font-size: 12.5px; }
-    .quad-axis-x { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-sub); padding-top: 2px; }
+    .chunk-stage.split { gap: 10px; }
 
-    /* flip_compare（3D 翻牌揭密卡） */
+    .chunk-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chunk-pill {
+      font-family: var(--font-mono);
+      font-size: clamp(22px, 3vh, 30px);
+      font-weight: 900;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: #f8fafc;
+      transition: all 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    body.ratio-16x9 .chunk-pill { font-size: 34px; }
+
+    .chunk-stage.split .chunk-pill {
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .chunk-stage.split .chunk-pill.trap {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--accent-amber);
+      color: #fef08a;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
+      transform: translateY(-4px) scale(1.06);
+    }
+    .chunk-stage.split .chunk-pill.focus {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-cyan);
+      color: #bae6fd;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+    .chunk-stage.split .chunk-pill.good {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
+    }
+
+    .chunk-sub {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #94a3b8;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: all 0.45s ease 0.25s;
+      white-space: nowrap;
+    }
+    .chunk-stage.split .chunk-sub { opacity: 1; transform: translateY(0); }
+    .chunk-stage.split .chunk-sub.trap { color: var(--accent-amber); }
+    .chunk-stage.split .chunk-sub.focus { color: var(--accent-cyan); }
+    .chunk-stage.split .chunk-sub.good { color: var(--accent-green); }
+
+    /* flip_compare（向下相容保留） */
     .flip-stack { display: flex; flex-direction: column; gap: 11px; perspective: 1000px; }
     .flip-card { opacity: 0; transform: translateY(12px); animation: fadeSlideUp 0.45s ease forwards; }
-    .flip-inner {
-      display: grid; grid-template: 1fr / 1fr;
-      transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .flip-inner { display: grid; grid-template: 1fr / 1fr; transform-style: preserve-3d; transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
     .flip-card.is-flipped .flip-inner { transform: rotateX(180deg); }
-    .flip-face {
-      grid-area: 1 / 1;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      padding: 13px 15px;
-      border-radius: 13px;
-      display: flex; flex-direction: column; justify-content: center; gap: 4px;
-    }
-    .flip-front {
-      background: linear-gradient(90deg, rgba(251, 113, 133, 0.14), rgba(19, 25, 38, 0.96));
-      border: 1.5px solid rgba(251, 113, 133, 0.42);
-    }
-    .flip-back {
-      transform: rotateX(180deg);
-      background: linear-gradient(90deg, rgba(52, 211, 153, 0.18), rgba(19, 25, 38, 0.98));
-      border: 1.5px solid rgba(52, 211, 153, 0.55);
-      box-shadow: 0 0 22px rgba(52, 211, 153, 0.16);
-    }
-    .flip-back.cyan {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(19, 25, 38, 0.98));
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.16);
-    }
-    .flip-back.amber {
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(19, 25, 38, 0.98));
-      border-color: rgba(251, 191, 36, 0.55);
-      box-shadow: 0 0 22px rgba(251, 191, 36, 0.16);
-    }
+    .flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 13px 15px; border-radius: 13px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+    .flip-front { background: linear-gradient(90deg, rgba(251, 113, 133, 0.14), rgba(19, 25, 38, 0.96)); border: 1.5px solid rgba(251, 113, 133, 0.42); }
+    .flip-back { transform: rotateX(180deg); background: linear-gradient(90deg, rgba(52, 211, 153, 0.18), rgba(19, 25, 38, 0.98)); border: 1.5px solid rgba(52, 211, 153, 0.55); }
+    .flip-back.cyan { background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(19, 25, 38, 0.98)); border-color: rgba(56, 189, 248, 0.55); }
+    .flip-back.amber { background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(19, 25, 38, 0.98)); border-color: rgba(251, 191, 36, 0.55); }
     .flip-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; opacity: 0.9; }
     .flip-front .flip-badge { color: var(--accent-red); }
     .flip-back .flip-badge { color: var(--accent-green); }
     .flip-back.cyan .flip-badge { color: var(--accent-cyan); }
     .flip-back.amber .flip-badge { color: var(--accent-amber); }
     .flip-text { font-size: 14px; font-weight: 800; color: #f8fafc; line-height: 1.45; }
-    body.ratio-16x9 .flip-text { font-size: 15.5px; }
 
     /* ================= 底部品牌與動態波形 ================= */
     .stage-footer {
@@ -586,7 +606,7 @@
       `;
     }
 
-    /* ================= 14 種積木 HTML 渲染 ================= */
+    /* ================= 15 種相容積木 HTML 渲染 ================= */
     function renderBlock(block, blockIdx) {
       // 1. mac_chat
       if (block.type === "mac_chat") {
@@ -722,50 +742,49 @@
         return wrapMacWindow(block.windowTitle || "ring_gauge.sys", `<div class="ring-grid">${itemsHtml}</div>${noteHtml}`);
       }
 
-      // 10. quadrant_matrix（2x2 象限矩陣掃描）
+      // 10. quadrant_matrix（同時支援 quadrants 與 cells 格式）
       if (block.type === "quadrant_matrix") {
-        const cells = (block.cells || []).slice(0, 4);
-        const cellsHtml = cells.map((c, i) => {
-          const col = c.color || "#38bdf8";
-          return `
-            <div class="quad-cell ${c.highlight ? "is-focus" : ""}" id="quadCell-${blockIdx}-${i}"
-                 style="border-color:${c.highlight ? col : "rgba(255,255,255,0.12)"}; --q-glow:${col}55;">
-              ${c.badge ? `<span class="quad-badge" style="background:${col}">${c.badge}</span>` : ""}
-              <div class="quad-title">${c.title || ""}</div>
-              ${c.sub ? `<div class="quad-sub">${c.sub}</div>` : ""}
-            </div>
-          `;
-        }).join("");
-        const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
+        const capHtml = block.caption ? `<div class="svg-caption" id="quadCap-${blockIdx}">${block.caption}</div>` : "";
         return wrapMacWindow(
-          block.windowTitle || "matrix_2x2.grid",
-          `<div class="quad-shell">
-            ${block.yLabel ? `<div class="quad-axis-y"><span>↑ ${block.yLabel}</span></div>` : ""}
-            <div class="quad-grid" id="quadGrid-${blockIdx}">${cellsHtml}</div>
-            ${block.xLabel ? `<div class="quad-axis-x">${block.xLabel} →</div>` : ""}
-          </div>${capHtml}`
+          block.windowTitle || "quadrant_matrix.svg",
+          `<div class="svg-stage-box"><svg id="quadSvg-${blockIdx}" viewBox="0 0 520 220"></svg></div>${capHtml}`
         );
       }
 
-      // 11. curve_chart（動態雙曲線對照圖）
+      // 11. network_graph（並向下相容 node_network 別名）
+      if (block.type === "network_graph" || block.type === "node_network") {
+        const capHtml = block.caption ? `<div class="svg-caption" id="netCap-${blockIdx}">${block.caption}</div>` : "";
+        return wrapMacWindow(
+          block.windowTitle || "network_graph.svg",
+          `<div class="svg-stage-box"><svg id="netSvg-${blockIdx}" viewBox="0 0 520 215"></svg></div>${capHtml}`
+        );
+      }
+
+      // 12. curve_chart（同時支援 curves 與 series 欄位）
       if (block.type === "curve_chart") {
         const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
         return wrapMacWindow(
-          block.windowTitle || "curve_compare.svg",
+          block.windowTitle || "curve_chart.svg",
           `<div class="svg-stage-box"><svg id="curveSvg-${blockIdx}" viewBox="0 0 520 205"></svg></div>${capHtml}`
         );
       }
 
-      // 12. node_network（概念樞紐與連結網）
-      if (block.type === "node_network") {
+      // 13. word_chunk（字塊／公式拆解與陷阱聚光燈）
+      if (block.type === "word_chunk") {
+        const itemsHtml = (block.chunks || []).map(c => `
+          <div class="chunk-item">
+            <div class="chunk-pill ${c.style || "normal"}">${c.text || ""}</div>
+            ${c.sub ? `<div class="chunk-sub ${c.style || "normal"}">${c.sub}</div>` : ""}
+          </div>
+        `).join("");
         const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
         return wrapMacWindow(
-          block.windowTitle || "concept_network.svg",
-          `<div class="svg-stage-box"><svg id="netSvg-${blockIdx}" viewBox="0 0 520 205"></svg></div>${capHtml}`
+          block.windowTitle || "chunk_decode.sys",
+          `<div class="chunk-stage" id="chunkStage-${blockIdx}">${itemsHtml}</div>${capHtml}`
         );
       }
 
-      // 13. flip_compare（3D 翻牌揭密卡）
+      // 14. flip_compare（向下相容 3D 翻牌）
       if (block.type === "flip_compare") {
         const cards = (block.cards || []).slice(0, 3);
         const html = cards.map((c, i) => `
@@ -785,7 +804,7 @@
         return `<div class="flip-stack">${html}</div>`;
       }
 
-      // 14. svg_scene（客製專屬 SVG 插槽）
+      // 15. svg_scene（客製專屬 SVG 插槽）
       if (block.type === "svg_scene") {
         const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
         return wrapMacWindow(
@@ -1013,9 +1032,9 @@
 
         const d = i % 2 === 0 ? `M 20 ${y} Q 180 ${y - 16} 300 ${y} T 480 ${y}` : `M 20 ${y} Q 180 ${y + 16} 300 ${y} T 480 ${y}`;
         svg.appendChild(createSvgEl("path", { d, fill: "none", stroke: "rgba(255,255,255,0.14)", "stroke-width": 4, "stroke-linecap": "round" }));
+
         const activeTrack = createSvgEl("path", { d, fill: "none", stroke: lane.color || "#38bdf8", "stroke-width": 4, "stroke-linecap": "round" });
         svg.appendChild(activeTrack);
-
         const len = activeTrack.getTotalLength();
         activeTrack.setAttribute("stroke-dasharray", len);
         activeTrack.setAttribute("stroke-dashoffset", len);
@@ -1080,232 +1099,311 @@
       });
     }
 
-    /* ---- 新增 4 種引擎 ---- */
     function initQuadrantMatrix(block, blockIdx) {
-      const grid = document.getElementById(`quadGrid-${blockIdx}`);
-      if (!grid) return;
-      const cells = block.cells || [];
-      cells.slice(0, 4).forEach((_, i) => {
-        activeTimeouts.push(setTimeout(() => {
-          const el = document.getElementById(`quadCell-${blockIdx}-${i}`);
-          if (el) el.classList.add("shown");
-        }, 220 + i * 240));
+      const svg = document.getElementById(`quadSvg-${blockIdx}`);
+      if (!svg) return;
+
+      const xLbl = createSvgEl("text", { x: 274, y: 214, "text-anchor": "middle", fill: "#94a3b8", "font-size": 11.5, "font-weight": 700 });
+      xLbl.textContent = block.xLabel || "橫軸維度 →";
+      svg.appendChild(xLbl);
+
+      const yLbl = createSvgEl("text", { x: 14, y: 102, "text-anchor": "middle", fill: "#94a3b8", "font-size": 11.5, "font-weight": 700, transform: "rotate(-90 14 102)" });
+      yLbl.textContent = block.yLabel || "縱軸維度 →";
+      svg.appendChild(yLbl);
+
+      svg.appendChild(createSvgEl("line", { x1: 274, y1: 12, x2: 274, y2: 194, stroke: "rgba(255,255,255,0.18)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
+      svg.appendChild(createSvgEl("line", { x1: 36, y1: 103, x2: 512, y2: 103, stroke: "rgba(255,255,255,0.18)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
+
+      const coords = {
+        tl: { x: 42, y: 14, cx: 152, cy: 56 },
+        tr: { x: 284, y: 14, cx: 394, cy: 56 },
+        bl: { x: 42, y: 110, cx: 152, cy: 152 },
+        br: { x: 284, y: 110, cx: 394, cy: 152 }
+      };
+      const posOrder = ["tl", "tr", "bl", "br"];
+
+      // 同時支援 quadrants（標準）與 cells（舊別名）
+      const rawItems = block.quadrants || (block.cells || []).map((c, i) => ({
+        pos: posOrder[i] || "tl",
+        title: c.badge ? `${c.badge} ${c.title || ""}` : (c.title || ""),
+        sub: c.sub || "",
+        color: c.color || "#38bdf8",
+        highlight: c.highlight
+      }));
+
+      let highlightPos = block.highlightPos;
+      const cellMap = {};
+      rawItems.slice(0, 4).forEach((q, idx) => {
+        const pos = q.pos || posOrder[idx] || "tl";
+        if (!highlightPos && q.highlight) highlightPos = pos;
+        const c = coords[pos] || coords.tl;
+        const col = q.color || "#38bdf8";
+        const g = createSvgEl("g", { opacity: 0.15, style: "transition: opacity 0.45s ease;" });
+        const rect = createSvgEl("rect", {
+          x: c.x, y: c.y, width: 222, height: 84, rx: 12,
+          fill: "rgba(255,255,255,0.04)", stroke: "rgba(255,255,255,0.12)", "stroke-width": 1.5,
+          style: "transition: all 0.45s ease;"
+        });
+        const t1 = createSvgEl("text", { x: c.cx, y: c.y + 36, "text-anchor": "middle", fill: col, "font-size": 15, "font-weight": 900 });
+        t1.textContent = q.title || "";
+        const t2 = createSvgEl("text", { x: c.cx, y: c.y + 60, "text-anchor": "middle", fill: "#cbd5e1", "font-size": 12, "font-weight": 600 });
+        t2.textContent = q.sub || "";
+        g.appendChild(rect); g.appendChild(t1); g.appendChild(t2);
+        svg.appendChild(g);
+        cellMap[pos] = { g, rect, col, c };
+        activeTimeouts.push(setTimeout(() => { g.setAttribute("opacity", "0.78"); }, 220 + idx * 240));
       });
-      if (cells.some(c => c.highlight)) {
-        activeTimeouts.push(setTimeout(() => {
-          grid.classList.add("has-focus");
-        }, block.highlightDelayMs || 1500));
+
+      function focusCell(pos) {
+        Object.entries(cellMap).forEach(([k, item]) => {
+          const isTarget = k === pos;
+          item.g.setAttribute("opacity", isTarget ? "1" : "0.32");
+          item.rect.setAttribute("stroke", isTarget ? item.col : "rgba(255,255,255,0.1)");
+          item.rect.setAttribute("stroke-width", isTarget ? "2.6" : "1.2");
+          item.rect.setAttribute("fill", isTarget ? `${item.col}26` : "rgba(255,255,255,0.03)");
+        });
       }
+
+      if (highlightPos && cellMap[highlightPos]) {
+        activeTimeouts.push(setTimeout(() => focusCell(highlightPos), 1300));
+      }
+      if (highlightPos && block.shiftToPos && cellMap[highlightPos] && cellMap[block.shiftToPos]) {
+        activeTimeouts.push(setTimeout(() => {
+          const from = cellMap[highlightPos].c;
+          const to = cellMap[block.shiftToPos].c;
+          const toCol = cellMap[block.shiftToPos].col;
+          const arrowPath = createSvgEl("path", {
+            d: `M ${from.cx} ${from.cy} Q 274 103 ${to.cx} ${to.cy}`,
+            fill: "none", stroke: toCol, "stroke-width": 3, "stroke-linecap": "round"
+          });
+          svg.appendChild(arrowPath);
+          const len = arrowPath.getTotalLength();
+          arrowPath.setAttribute("stroke-dasharray", len);
+          arrowPath.setAttribute("stroke-dashoffset", len);
+          requestAnimationFrame(() => {
+            arrowPath.style.transition = "stroke-dashoffset 0.7s ease";
+            arrowPath.setAttribute("stroke-dashoffset", "0");
+          });
+          activeTimeouts.push(setTimeout(() => {
+            svg.appendChild(createSvgEl("circle", { cx: to.cx, cy: to.cy, r: 6, fill: toCol, stroke: "#fff", "stroke-width": 2 }));
+            focusCell(block.shiftToPos);
+          }, 600));
+        }, 2600));
+      }
+    }
+
+    function initNetworkGraph(block, blockIdx) {
+      const svg = document.getElementById(`netSvg-${blockIdx}`);
+      if (!svg) return;
+      const capEl = document.getElementById(`netCap-${blockIdx}`);
+
+      const cx = 260, cy = 108, R = 74;
+      const centerText = block.centerLabel || (block.center && block.center.label) || "核心";
+      const centerColor = (block.center && block.center.color) || "#38bdf8";
+      const nodes = (block.nodes || block.satellites || []).slice(0, 6);
+      const count = Math.max(1, nodes.length);
+
+      const pts = nodes.map((n, i) => {
+        const ang = (-Math.PI / 2) + (i * 2 * Math.PI) / count;
+        const label = n.label || "";
+        const bw = Math.max(60, label.length * 13 + 20);
+        const rawX = cx + Math.cos(ang) * (R * 1.72);
+        const rawY = cy + Math.sin(ang) * R;
+        const x = Math.max(bw / 2 + 8, Math.min(520 - bw / 2 - 8, rawX));
+        const y = Math.max(20, Math.min(195, rawY));
+        return { x, y, bw, label, color: n.color || "#38bdf8" };
+      });
+
+      const edgeGroup = createSvgEl("g");
+      const nodeGroup = createSvgEl("g");
+      svg.appendChild(edgeGroup);
+      svg.appendChild(nodeGroup);
+
+      const useCross = block.crossLinks !== false || block.ringLinks === true;
+      const ringEdges = [];
+      if (useCross && pts.length >= 3) {
+        pts.forEach((p, i) => {
+          const next = pts[(i + 1) % pts.length];
+          const line = createSvgEl("line", {
+            x1: p.x.toFixed(1), y1: p.y.toFixed(1), x2: next.x.toFixed(1), y2: next.y.toFixed(1),
+            stroke: "rgba(148,163,184,0.32)", "stroke-width": 1.8, "stroke-dasharray": "260", "stroke-dashoffset": "260",
+            style: "transition: stroke-dashoffset 0.7s ease, stroke 0.4s ease, stroke-width 0.4s ease;"
+          });
+          edgeGroup.appendChild(line);
+          ringEdges.push(line);
+        });
+      }
+
+      const spokeEdges = pts.map(p => {
+        const line = createSvgEl("line", {
+          x1: cx, y1: cy, x2: p.x.toFixed(1), y2: p.y.toFixed(1),
+          stroke: p.color, "stroke-width": 2.2, opacity: 0.78, "stroke-dasharray": "260", "stroke-dashoffset": "260",
+          style: "transition: stroke-dashoffset 0.6s ease, stroke 0.4s ease;"
+        });
+        edgeGroup.appendChild(line);
+        return line;
+      });
+
+      // 中央節點與呼吸光環
+      const halo = createSvgEl("circle", { cx, cy, r: 34, fill: centerColor, opacity: 0.16 });
+      nodeGroup.appendChild(halo);
+      const centerW = Math.max(72, centerText.length * 14 + 24);
+      const centerG = createSvgEl("g", { transform: `translate(${cx},${cy})` });
+      centerG.appendChild(createSvgEl("rect", { x: -centerW / 2, y: -20, width: centerW, height: 40, rx: 20, fill: "#1e293b", stroke: centerColor, "stroke-width": 2.4 }));
+      const centerT = createSvgEl("text", { y: 5, "text-anchor": "middle", fill: "#ffffff", "font-size": 13.5, "font-weight": 900 });
+      centerT.textContent = centerText;
+      centerG.appendChild(centerT);
+      nodeGroup.appendChild(centerG);
+
+      const nodeEls = pts.map(p => {
+        const g = createSvgEl("g", { transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`, opacity: 0, style: "transition: opacity 0.4s ease;" });
+        g.appendChild(createSvgEl("rect", { x: -p.bw / 2, y: -14, width: p.bw, height: 28, rx: 14, fill: "#0f172a", stroke: p.color, "stroke-width": 1.8 }));
+        const t = createSvgEl("text", { y: 4.5, "text-anchor": "middle", fill: "#f8fafc", "font-size": 12, "font-weight": 800 });
+        t.textContent = p.label;
+        g.appendChild(t);
+        nodeGroup.appendChild(g);
+        return g;
+      });
+
+      spokeEdges.forEach((line, i) => {
+        activeTimeouts.push(setTimeout(() => {
+          line.setAttribute("stroke-dashoffset", "0");
+          nodeEls[i].setAttribute("opacity", "1");
+        }, 280 + i * 220));
+      });
+
+      activeTimeouts.push(setTimeout(() => {
+        ringEdges.forEach(line => line.setAttribute("stroke-dashoffset", "0"));
+      }, 420 + spokeEdges.length * 220));
+
+      if (typeof block.faultIndex === "number" && spokeEdges[block.faultIndex]) {
+        const fi = block.faultIndex;
+        activeTimeouts.push(setTimeout(() => {
+          const broken = spokeEdges[fi];
+          broken.setAttribute("stroke", "#fb7185");
+          broken.setAttribute("stroke-dasharray", "5 5");
+          const mx = (cx + pts[fi].x) / 2, my = (cy + pts[fi].y) / 2;
+          const errMark = createSvgEl("text", { x: mx, y: my + 5, "text-anchor": "middle", fill: "#fb7185", "font-size": 17, "font-weight": 900 });
+          errMark.textContent = "✕";
+          nodeGroup.appendChild(errMark);
+
+          const prevIdx = (fi - 1 + pts.length) % pts.length;
+          if (spokeEdges[prevIdx]) { spokeEdges[prevIdx].setAttribute("stroke", "#34d399"); spokeEdges[prevIdx].setAttribute("stroke-width", "3.2"); }
+          if (ringEdges[prevIdx]) { ringEdges[prevIdx].setAttribute("stroke", "#34d399"); ringEdges[prevIdx].setAttribute("stroke-width", "3.2"); }
+          if (capEl && block.faultCaption) { capEl.textContent = block.faultCaption; capEl.style.color = "#34d399"; }
+        }, 1150 + spokeEdges.length * 220));
+      }
+
+      let t0 = null;
+      function pulse(ts) {
+        if (!document.body.contains(svg)) return;
+        if (!t0) t0 = ts;
+        const s = (ts - t0) / 1000;
+        halo.setAttribute("r", (34 + Math.sin(s * 3) * 5).toFixed(1));
+        activeBlockRafs.push(requestAnimationFrame(pulse));
+      }
+      activeBlockRafs.push(requestAnimationFrame(pulse));
     }
 
     function initCurveChart(block, blockIdx) {
       const svg = document.getElementById(`curveSvg-${blockIdx}`);
       if (!svg) return;
 
-      const padL = 44, padR = 54, padT = 28, padB = 34;
-      const plotW = 520 - padL - padR, plotH = 205 - padT - padB;
+      const padL = 46, padR = 68, padT = 26, padB = 34;
+      const plotW = 520 - padL - padR;
+      const plotH = 205 - padT - padB;
 
-      // 背景格線與軸線
-      for (let g = 0; g <= 4; g++) {
-        const y = padT + (plotH * g) / 4;
-        svg.appendChild(createSvgEl("line", { x1: padL, y1: y, x2: padL + plotW, y2: y, stroke: "rgba(255,255,255,0.08)", "stroke-width": 1 }));
-        if (g === 0 || g === 2 || g === 4) {
-          const yt = createSvgEl("text", { x: padL - 8, y: y + 4, "text-anchor": "end", fill: "#64748b", "font-size": 10.5, "font-family": "var(--font-mono)" });
-          yt.textContent = `${100 - g * 25}%`;
-          svg.appendChild(yt);
-        }
-      }
-      svg.appendChild(createSvgEl("line", { x1: padL, y1: padT, x2: padL, y2: padT + plotH, stroke: "rgba(255,255,255,0.22)", "stroke-width": 1.5 }));
-      svg.appendChild(createSvgEl("line", { x1: padL, y1: padT + plotH, x2: padL + plotW, y2: padT + plotH, stroke: "rgba(255,255,255,0.22)", "stroke-width": 1.5 }));
-
-      if (block.yLabel) {
-        const yl = createSvgEl("text", { x: padL, y: 14, fill: "#94a3b8", "font-size": 11, "font-weight": 700 });
-        yl.textContent = block.yLabel;
-        svg.appendChild(yl);
-      }
-
-      const ticks = block.xTicks || [];
-      ticks.forEach((tk, i) => {
-        const x = padL + (ticks.length > 1 ? (plotW * i) / (ticks.length - 1) : plotW / 2);
-        const t = createSvgEl("text", { x, y: padT + plotH + 18, "text-anchor": "middle", fill: "#94a3b8", "font-size": 11, "font-weight": 700 });
-        t.textContent = tk;
+      [0, 50, 100].forEach(v => {
+        const y = padT + plotH * (1 - v / 100);
+        svg.appendChild(createSvgEl("line", { x1: padL, y1: y, x2: 520 - padR, y2: y, stroke: "rgba(255,255,255,0.08)", "stroke-width": 1 }));
+        const t = createSvgEl("text", { x: padL - 8, y: y + 4, "text-anchor": "end", fill: "#64748b", "font-size": 10.5, "font-family": "var(--font-mono)" });
+        t.textContent = v + "%";
         svg.appendChild(t);
       });
+      svg.appendChild(createSvgEl("line", { x1: padL, y1: padT, x2: padL, y2: padT + plotH, stroke: "rgba(255,255,255,0.25)", "stroke-width": 1.5 }));
+      svg.appendChild(createSvgEl("line", { x1: padL, y1: padT + plotH, x2: 520 - padR, y2: padT + plotH, stroke: "rgba(255,255,255,0.25)", "stroke-width": 1.5 }));
 
-      const seriesList = block.series || [];
-      // 圖例
-      seriesList.forEach((s, i) => {
-        const lx = 506 - i * 138;
-        const t = createSvgEl("text", { x: lx, y: 14, "text-anchor": "end", fill: s.color || "#38bdf8", "font-size": 11.5, "font-weight": 800 });
-        t.textContent = `● ${s.label || ""}`;
-        svg.appendChild(t);
-      });
-
-      const animItems = [];
-      seriesList.forEach((s, sIdx) => {
-        const pts = (s.points || []).map((val, i, arr) => {
-          const x = padL + (arr.length > 1 ? (plotW * i) / (arr.length - 1) : 0);
-          const y = padT + plotH * (1 - Math.max(0, Math.min(100, val)) / 100);
-          return { x, y, val };
+      if (block.xTicks && block.xTicks.length) {
+        block.xTicks.forEach((tk, i, arr) => {
+          const x = padL + (arr.length > 1 ? (plotW * i) / (arr.length - 1) : plotW / 2);
+          const t = createSvgEl("text", { x, y: 196, "text-anchor": "middle", fill: "#94a3b8", "font-size": 11, "font-weight": 700 });
+          t.textContent = tk;
+          svg.appendChild(t);
         });
-        if (pts.length < 2) return;
+      } else {
+        const xLbl = createSvgEl("text", { x: padL + plotW / 2, y: 196, "text-anchor": "middle", fill: "#94a3b8", "font-size": 11.5, "font-weight": 700 });
+        xLbl.textContent = block.xLabel || "時間進程 →";
+        svg.appendChild(xLbl);
+      }
+
+      // 同時支援 curves（標準）與 series（舊別名）
+      const curveList = block.curves || block.series || [];
+      const runners = [];
+      curveList.forEach((c, ci) => {
+        const rawPts = c.points || [80, 50, 30];
+        const pts = rawPts.map((val, i, arr) => ({
+          x: padL + (plotW * i) / Math.max(1, arr.length - 1),
+          y: padT + plotH * (1 - Math.max(0, Math.min(100, val)) / 100),
+          val
+        }));
 
         let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
         for (let i = 0; i < pts.length - 1; i++) {
           const p0 = pts[i], p1 = pts[i + 1];
-          const cx = ((p0.x + p1.x) / 2).toFixed(1);
-          d += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+          const mx = (p0.x + p1.x) / 2;
+          d += ` C ${mx.toFixed(1)} ${p0.y.toFixed(1)}, ${mx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
         }
 
-        const path = createSvgEl("path", {
-          d, fill: "none", stroke: s.color || "#38bdf8", "stroke-width": 3.5, "stroke-linecap": "round"
-        });
+        const color = c.color || (ci === 0 ? "#fb7185" : "#34d399");
+        const path = createSvgEl("path", { d, fill: "none", stroke: color, "stroke-width": 3.5, "stroke-linecap": "round" });
         svg.appendChild(path);
         const len = path.getTotalLength();
         path.setAttribute("stroke-dasharray", len);
         path.setAttribute("stroke-dashoffset", len);
 
-        const dot = createSvgEl("circle", { r: 5.5, fill: s.color || "#38bdf8", stroke: "#ffffff", "stroke-width": 2, opacity: 0 });
+        const legX = padL + 8 + ci * 165;
+        svg.appendChild(createSvgEl("circle", { cx: legX, cy: 12, r: 4.5, fill: color }));
+        const legT = createSvgEl("text", { x: legX + 10, y: 16, fill: "#e2e8f0", "font-size": 11.5, "font-weight": 800 });
+        legT.textContent = c.label || "";
+        svg.appendChild(legT);
+
+        const dot = createSvgEl("circle", { r: 5.5, fill: color, stroke: "#ffffff", "stroke-width": 1.8 });
         svg.appendChild(dot);
 
-        const lastPt = pts[pts.length - 1];
-        const endLbl = createSvgEl("text", {
-          x: lastPt.x + 8, y: lastPt.y + 4, fill: s.color || "#38bdf8",
-          "font-size": 12, "font-weight": 900, "font-family": "var(--font-mono)", opacity: 0
-        });
-        endLbl.textContent = `${lastPt.val}%`;
-        svg.appendChild(endLbl);
+        const endPt = pts[pts.length - 1];
+        const badge = createSvgEl("text", { x: endPt.x + 8, y: endPt.y + 4, fill: color, "font-size": 12, "font-weight": 900, "font-family": "var(--font-mono)", opacity: 0 });
+        badge.textContent = c.endBadge || `${endPt.val}%`;
+        svg.appendChild(badge);
 
-        animItems.push({ path, dot, endLbl, len, delay: sIdx * 0.45, progress: 0 });
+        runners.push({ path, dot, badge, len, progress: 0 });
       });
 
-      let t0 = null;
+      let lastT = null;
       function animate(ts) {
         if (!document.body.contains(svg)) return;
-        if (!t0) t0 = ts;
-        const sec = (ts - t0) / 1000;
-        let active = false;
-        animItems.forEach(item => {
-          const localT = Math.max(0, sec - item.delay);
-          if (localT <= 0) { active = true; return; }
-          item.progress = Math.min(1, localT / 1.45);
-          if (item.progress < 1) active = true;
-          else item.endLbl.setAttribute("opacity", "1");
-
-          const eased = 1 - Math.pow(1 - item.progress, 2.2);
-          const pt = item.path.getPointAtLength(item.len * eased);
-          item.dot.setAttribute("opacity", "1");
-          item.dot.setAttribute("cx", pt.x.toFixed(1));
-          item.dot.setAttribute("cy", pt.y.toFixed(1));
-          item.path.setAttribute("stroke-dashoffset", (item.len * (1 - eased)).toFixed(1));
+        if (!lastT) lastT = ts;
+        const dt = Math.min(0.05, (ts - lastT) / 1000);
+        lastT = ts;
+        let moving = false;
+        runners.forEach(r => {
+          if (r.progress < 1) { r.progress = Math.min(1, r.progress + dt * 0.55); moving = true; }
+          else r.badge.setAttribute("opacity", "1");
+          const pt = r.path.getPointAtLength(r.len * r.progress);
+          r.dot.setAttribute("cx", pt.x.toFixed(1));
+          r.dot.setAttribute("cy", pt.y.toFixed(1));
+          r.path.setAttribute("stroke-dashoffset", (r.len * (1 - r.progress)).toFixed(1));
         });
-        if (active) activeBlockRafs.push(requestAnimationFrame(animate));
+        if (moving) activeBlockRafs.push(requestAnimationFrame(animate));
       }
-      activeBlockRafs.push(requestAnimationFrame(animate));
+      activeTimeouts.push(setTimeout(() => activeBlockRafs.push(requestAnimationFrame(animate)), 260));
     }
 
-    function initNodeNetwork(block, blockIdx) {
-      const svg = document.getElementById(`netSvg-${blockIdx}`);
-      if (!svg) return;
-
-      const cx = 260, cy = 102;
-      const center = block.center || { label: "核心", color: "#38bdf8" };
-      const sats = (block.satellites || []).slice(0, 6);
-      const count = Math.max(1, sats.length);
-
-      // 計算衛星座標並夾限邊界防止裁切
-      const satCoords = sats.map((s, i) => {
-        const angle = -Math.PI / 2 + (i * Math.PI * 2) / count + (count === 4 ? Math.PI / 4 : 0);
-        const bw = Math.max(76, (s.label || "").length * 13 + 22);
-        const rawX = cx + Math.cos(angle) * 172;
-        const rawY = cy + Math.sin(angle) * 68;
-        const x = Math.max(bw / 2 + 8, Math.min(520 - bw / 2 - 8, rawX));
-        const y = Math.max(22, Math.min(183, rawY));
-        return { ...s, x, y, bw };
-      });
-
-      // 外環虛線（可選）
-      const ringLines = [];
-      if (block.ringLinks && satCoords.length >= 3) {
-        satCoords.forEach((p, i) => {
-          const next = satCoords[(i + 1) % satCoords.length];
-          const ln = createSvgEl("line", {
-            x1: p.x.toFixed(1), y1: p.y.toFixed(1), x2: next.x.toFixed(1), y2: next.y.toFixed(1),
-            stroke: "rgba(148,163,184,0.28)", "stroke-width": 1.5, "stroke-dasharray": "4 4", opacity: 0
-          });
-          ln.style.transition = "opacity 0.5s ease";
-          svg.appendChild(ln);
-          ringLines.push(ln);
-        });
-      }
-
-      // 放射連線
-      const radLines = satCoords.map(p => {
-        const ln = createSvgEl("line", {
-          x1: cx, y1: cy, x2: p.x.toFixed(1), y2: p.y.toFixed(1),
-          stroke: p.color || "#38bdf8", "stroke-width": 2.2, opacity: 0.75
-        });
-        const dist = Math.hypot(p.x - cx, p.y - cy);
-        ln.setAttribute("stroke-dasharray", dist.toFixed(1));
-        ln.setAttribute("stroke-dashoffset", dist.toFixed(1));
-        ln.style.transition = "stroke-dashoffset 0.55s cubic-bezier(0.2, 0.8, 0.2, 1)";
-        svg.appendChild(ln);
-        return ln;
-      });
-
-      // 中央節點＋脈衝光環
-      const halo = createSvgEl("circle", { cx, cy, r: 44, fill: center.color || "#38bdf8", opacity: 0.16 });
-      svg.appendChild(halo);
-
-      const centerW = Math.max(92, (center.label || "").length * 14 + 28);
-      const cg = createSvgEl("g", { transform: `translate(${cx},${cy})` });
-      cg.appendChild(createSvgEl("rect", {
-        x: -centerW / 2, y: -24, width: centerW, height: 48, rx: 14,
-        fill: "#0f172a", stroke: center.color || "#38bdf8", "stroke-width": 2.2
-      }));
-      const ct = createSvgEl("text", { y: center.sub ? -2 : 5, "text-anchor": "middle", fill: "#ffffff", "font-size": 14, "font-weight": 900 });
-      ct.textContent = center.label || "核心";
-      cg.appendChild(ct);
-      if (center.sub) {
-        const cs = createSvgEl("text", { y: 15, "text-anchor": "middle", fill: center.color || "#38bdf8", "font-size": 10.5, "font-weight": 700 });
-        cs.textContent = center.sub;
-        cg.appendChild(cs);
-      }
-      svg.appendChild(cg);
-
-      // 衛星節點
-      const satGroups = satCoords.map(p => {
-        const g = createSvgEl("g", { transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`, opacity: 0 });
-        g.style.transition = "opacity 0.4s ease";
-        g.appendChild(createSvgEl("rect", {
-          x: -p.bw / 2, y: -16, width: p.bw, height: 32, rx: 16,
-          fill: "#131926", stroke: p.color || "#38bdf8", "stroke-width": 1.8
-        }));
-        const t = createSvgEl("text", { y: 4.5, "text-anchor": "middle", fill: "#f8fafc", "font-size": 12.5, "font-weight": 800 });
-        t.textContent = p.label || "";
-        g.appendChild(t);
-        svg.appendChild(g);
-        return g;
-      });
-
-      satCoords.forEach((_, i) => {
-        activeTimeouts.push(setTimeout(() => { radLines[i].setAttribute("stroke-dashoffset", "0"); }, 350 + i * 280));
-        activeTimeouts.push(setTimeout(() => { satGroups[i].setAttribute("opacity", "1"); }, 600 + i * 280));
-      });
-      if (ringLines.length) {
-        activeTimeouts.push(setTimeout(() => { ringLines.forEach(l => l.setAttribute("opacity", "1")); }, 850 + satCoords.length * 280));
-      }
-
-      let t0 = null;
-      function pulseCenter(ts) {
-        if (!document.body.contains(svg)) return;
-        if (!t0) t0 = ts;
-        const s = (ts - t0) / 1000;
-        halo.setAttribute("r", (42 + Math.sin(s * 3) * 6).toFixed(1));
-        halo.setAttribute("opacity", (0.12 + Math.abs(Math.sin(s * 3)) * 0.14).toFixed(2));
-        activeBlockRafs.push(requestAnimationFrame(pulseCenter));
-      }
-      activeBlockRafs.push(requestAnimationFrame(pulseCenter));
+    function initWordChunk(block, blockIdx) {
+      const stage = document.getElementById(`chunkStage-${blockIdx}`);
+      if (!stage) return;
+      activeTimeouts.push(setTimeout(() => {
+        if (document.body.contains(stage)) stage.classList.add("split");
+      }, block.splitDelayMs || 950));
     }
 
     function initFlipCompare(block, blockIdx) {
@@ -1388,8 +1486,9 @@
         if (block.type === "path_race") initPathRace(block, blockIdx);
         if (block.type === "ring_gauge") initRingGauge(block, blockIdx);
         if (block.type === "quadrant_matrix") initQuadrantMatrix(block, blockIdx);
+        if (block.type === "network_graph" || block.type === "node_network") initNetworkGraph(block, blockIdx);
         if (block.type === "curve_chart") initCurveChart(block, blockIdx);
-        if (block.type === "node_network") initNodeNetwork(block, blockIdx);
+        if (block.type === "word_chunk") initWordChunk(block, blockIdx);
         if (block.type === "flip_compare") initFlipCompare(block, blockIdx);
       });
     }
