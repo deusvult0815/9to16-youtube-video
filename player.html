@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>雙比例動態影片播放器（9:16 / 16:9｜SVG 動畫引擎版）</title>
+  <title>雙比例動態影片播放器（9:16 / 16:9｜14 種積木引擎版）</title>
   <style>
     :root {
       --bg-outer: #05070b;
@@ -104,13 +104,7 @@
     }
     body.ratio-16x9 .progress-bar-container { top: 18px; left: 28px; right: 28px; gap: 8px; }
 
-    .progress-seg {
-      flex: 1;
-      height: 3.5px;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 99px;
-      overflow: hidden;
-    }
+    .progress-seg { flex: 1; height: 3.5px; background: rgba(255, 255, 255, 0.16); border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: #ffffff; border-radius: 99px; transition: width 0.1s linear; }
     .progress-seg.done .progress-fill { width: 100%; }
 
@@ -208,7 +202,7 @@
     .mac-body { padding: 15px; }
     body.ratio-16x9 .mac-body { padding: 18px 20px; }
 
-    /* ================= 原有 4 種積木樣式 ================= */
+    /* ================= A. 基礎 4 種積木 ================= */
     .chat-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; opacity: 0; transform: translateY(10px); animation: fadeSlideUp 0.4s ease forwards; }
     .chat-row:last-child { margin-bottom: 0; }
     .chat-label { font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
@@ -247,7 +241,7 @@
     body.ratio-16x9 .stat-track { height: 12px; }
     .stat-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-    /* ================= 新增 5 種 SVG 動態積木＋客製插槽樣式 ================= */
+    /* ================= B. 進階 9 種動態視覺積木 ================= */
     .svg-stage-box svg { width: 100%; height: auto; display: block; }
 
     .svg-caption {
@@ -264,17 +258,12 @@
     }
     body.ratio-16x9 .svg-caption { font-size: 13.5px; }
 
-    /* flow_steps 節點與箭頭 */
+    /* flow_steps */
     .flow-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .flow-node {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      opacity: 0.28;
-      transform: scale(0.97);
-      transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(255, 255, 255, 0.12);
+      opacity: 0.28; transform: scale(0.97); transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .flow-node.lit { opacity: 1; transform: scale(1); }
     .flow-node.lit.info { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); box-shadow: 0 0 20px rgba(56, 189, 248, 0.18); }
@@ -287,22 +276,89 @@
     body.ratio-16x9 .flow-node-sub { font-size: 13px; }
 
     .flow-arrow-svg { width: 24px; height: 22px; overflow: visible; }
-    .flow-arrow-line {
-      stroke: rgba(255, 255, 255, 0.2);
-      stroke-width: 2.5;
-      stroke-dasharray: 24;
-      stroke-dashoffset: 24;
-      transition: stroke-dashoffset 0.4s ease, stroke 0.3s ease;
-    }
+    .flow-arrow-line { stroke: rgba(255, 255, 255, 0.2); stroke-width: 2.5; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.4s ease, stroke 0.3s ease; }
     .flow-arrow-svg.lit .flow-arrow-line { stroke-dashoffset: 0; stroke: var(--accent-cyan); }
     .flow-arrow-svg.lit.bad .flow-arrow-line { stroke: var(--accent-red); }
     .flow-arrow-svg.lit.good .flow-arrow-line { stroke: var(--accent-green); }
     .flow-arrow-svg.lit.warn .flow-arrow-line { stroke: var(--accent-amber); }
 
-    /* ring_gauge 網格 */
+    /* ring_gauge */
     .ring-grid { display: flex; align-items: center; justify-content: space-around; gap: 12px; flex-wrap: wrap; padding: 6px 0; }
     .ring-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .ring-label { font-size: 12.5px; font-weight: 700; color: #cbd5e1; text-align: center; }
+
+    /* quadrant_matrix（2x2 象限矩陣） */
+    .quad-shell { display: flex; flex-direction: column; gap: 8px; }
+    .quad-axis-y { font-size: 11px; font-weight: 700; color: var(--text-sub); display: flex; justify-content: space-between; align-items: center; }
+    .quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quad-cell {
+      padding: 12px 13px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(255, 255, 255, 0.12);
+      opacity: 0; transform: scale(0.92);
+      transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .quad-cell.shown { opacity: 1; transform: scale(1); }
+    .quad-grid.has-focus .quad-cell:not(.is-focus) { opacity: 0.35; transform: scale(0.97); }
+    .quad-grid.has-focus .quad-cell.is-focus {
+      transform: scale(1.03);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 0 24px var(--q-glow, rgba(56, 189, 248, 0.32));
+    }
+    .quad-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 900;
+      margin-bottom: 6px; color: #04101c;
+    }
+    .quad-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; line-height: 1.3; }
+    .quad-sub { font-size: 11.5px; color: #94a3b8; margin-top: 3px; line-height: 1.4; }
+    body.ratio-16x9 .quad-title { font-size: 15px; }
+    body.ratio-16x9 .quad-sub { font-size: 12.5px; }
+    .quad-axis-x { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-sub); padding-top: 2px; }
+
+    /* flip_compare（3D 翻牌揭密卡） */
+    .flip-stack { display: flex; flex-direction: column; gap: 11px; perspective: 1000px; }
+    .flip-card { opacity: 0; transform: translateY(12px); animation: fadeSlideUp 0.45s ease forwards; }
+    .flip-inner {
+      display: grid; grid-template: 1fr / 1fr;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped .flip-inner { transform: rotateX(180deg); }
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 13px 15px;
+      border-radius: 13px;
+      display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    }
+    .flip-front {
+      background: linear-gradient(90deg, rgba(251, 113, 133, 0.14), rgba(19, 25, 38, 0.96));
+      border: 1.5px solid rgba(251, 113, 133, 0.42);
+    }
+    .flip-back {
+      transform: rotateX(180deg);
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.18), rgba(19, 25, 38, 0.98));
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.16);
+    }
+    .flip-back.cyan {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(19, 25, 38, 0.98));
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.16);
+    }
+    .flip-back.amber {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(19, 25, 38, 0.98));
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.16);
+    }
+    .flip-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; opacity: 0.9; }
+    .flip-front .flip-badge { color: var(--accent-red); }
+    .flip-back .flip-badge { color: var(--accent-green); }
+    .flip-back.cyan .flip-badge { color: var(--accent-cyan); }
+    .flip-back.amber .flip-badge { color: var(--accent-amber); }
+    .flip-text { font-size: 14px; font-weight: 800; color: #f8fafc; line-height: 1.45; }
+    body.ratio-16x9 .flip-text { font-size: 15.5px; }
 
     /* ================= 底部品牌與動態波形 ================= */
     .stage-footer {
@@ -530,7 +586,7 @@
       `;
     }
 
-    /* ================= 10 種積木 HTML 渲染 ================= */
+    /* ================= 14 種積木 HTML 渲染 ================= */
     function renderBlock(block, blockIdx) {
       // 1. mac_chat
       if (block.type === "mac_chat") {
@@ -601,7 +657,7 @@
         return wrapMacWindow(block.windowTitle || "metrics.sys", barsHtml);
       }
 
-      // 5. energy_split（雙色能量推擠＋氣泡漂浮）
+      // 5. energy_split
       if (block.type === "energy_split") {
         const capHtml = block.caption ? `<div class="svg-caption" id="energyCap-${blockIdx}">${block.caption}</div>` : "";
         return wrapMacWindow(
@@ -610,7 +666,7 @@
         );
       }
 
-      // 6. dot_dilution（單點展開稀釋點陣）
+      // 6. dot_dilution
       if (block.type === "dot_dilution") {
         return wrapMacWindow(
           block.windowTitle || "error_dilution.sim",
@@ -619,7 +675,7 @@
         );
       }
 
-      // 7. flow_steps（SVG 連線依序點亮流程）
+      // 7. flow_steps
       if (block.type === "flow_steps") {
         const nodes = block.nodes || [];
         const html = nodes.map((n, i) => {
@@ -638,7 +694,7 @@
         return wrapMacWindow(block.windowTitle || "flow_steps.svg", `<div class="flow-wrap">${html}</div>`);
       }
 
-      // 8. path_race（路徑光點競速與岔路對照）
+      // 8. path_race
       if (block.type === "path_race") {
         const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
         return wrapMacWindow(
@@ -647,7 +703,7 @@
         );
       }
 
-      // 9. ring_gauge（圓形掃描儀表）
+      // 9. ring_gauge
       if (block.type === "ring_gauge") {
         const rings = block.rings || [];
         const itemsHtml = rings.map((r, i) => `
@@ -666,7 +722,70 @@
         return wrapMacWindow(block.windowTitle || "ring_gauge.sys", `<div class="ring-grid">${itemsHtml}</div>${noteHtml}`);
       }
 
-      // 10. svg_scene（客製專屬 SVG 插槽）
+      // 10. quadrant_matrix（2x2 象限矩陣掃描）
+      if (block.type === "quadrant_matrix") {
+        const cells = (block.cells || []).slice(0, 4);
+        const cellsHtml = cells.map((c, i) => {
+          const col = c.color || "#38bdf8";
+          return `
+            <div class="quad-cell ${c.highlight ? "is-focus" : ""}" id="quadCell-${blockIdx}-${i}"
+                 style="border-color:${c.highlight ? col : "rgba(255,255,255,0.12)"}; --q-glow:${col}55;">
+              ${c.badge ? `<span class="quad-badge" style="background:${col}">${c.badge}</span>` : ""}
+              <div class="quad-title">${c.title || ""}</div>
+              ${c.sub ? `<div class="quad-sub">${c.sub}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+        const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
+        return wrapMacWindow(
+          block.windowTitle || "matrix_2x2.grid",
+          `<div class="quad-shell">
+            ${block.yLabel ? `<div class="quad-axis-y"><span>↑ ${block.yLabel}</span></div>` : ""}
+            <div class="quad-grid" id="quadGrid-${blockIdx}">${cellsHtml}</div>
+            ${block.xLabel ? `<div class="quad-axis-x">${block.xLabel} →</div>` : ""}
+          </div>${capHtml}`
+        );
+      }
+
+      // 11. curve_chart（動態雙曲線對照圖）
+      if (block.type === "curve_chart") {
+        const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
+        return wrapMacWindow(
+          block.windowTitle || "curve_compare.svg",
+          `<div class="svg-stage-box"><svg id="curveSvg-${blockIdx}" viewBox="0 0 520 205"></svg></div>${capHtml}`
+        );
+      }
+
+      // 12. node_network（概念樞紐與連結網）
+      if (block.type === "node_network") {
+        const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
+        return wrapMacWindow(
+          block.windowTitle || "concept_network.svg",
+          `<div class="svg-stage-box"><svg id="netSvg-${blockIdx}" viewBox="0 0 520 205"></svg></div>${capHtml}`
+        );
+      }
+
+      // 13. flip_compare（3D 翻牌揭密卡）
+      if (block.type === "flip_compare") {
+        const cards = (block.cards || []).slice(0, 3);
+        const html = cards.map((c, i) => `
+          <div class="flip-card" id="flipCard-${blockIdx}-${i}" style="animation-delay:${0.2 + i * 0.25}s">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-badge">${c.frontBadge || "迷思 ✕"}</div>
+                <div class="flip-text">${c.frontTitle || ""}</div>
+              </div>
+              <div class="flip-face flip-back ${c.backColor || "green"}">
+                <div class="flip-badge">${c.backBadge || "真相 ✓"}</div>
+                <div class="flip-text">${c.backTitle || ""}</div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+        return `<div class="flip-stack">${html}</div>`;
+      }
+
+      // 14. svg_scene（客製專屬 SVG 插槽）
       if (block.type === "svg_scene") {
         const capHtml = block.caption ? `<div class="svg-caption">${block.caption}</div>` : "";
         return wrapMacWindow(
@@ -678,7 +797,7 @@
       return "";
     }
 
-    /* ================= 5 種新增 SVG 積木動畫驅動引擎 ================= */
+    /* ================= 動態積木驅動引擎 ================= */
     function initEnergySplit(block, blockIdx) {
       const svg = document.getElementById(`energySvg-${blockIdx}`);
       if (!svg) return;
@@ -688,8 +807,7 @@
       const rightColor = block.rightColor || "#38bdf8";
       const startRatio = block.startRatio ?? 0.84;
       const endRatio = block.endRatio ?? startRatio;
-      const totalW = 496;
-      const gap = 8;
+      const totalW = 496, gap = 8;
 
       const defs = createSvgEl("defs");
       const gradL = createSvgEl("linearGradient", { id: `gradL-${blockIdx}`, x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
@@ -706,18 +824,14 @@
       const clipRRect = createSvgEl("rect", { x: 220, y: 38, width: 200, height: 146, rx: 12 });
       clipR.appendChild(clipRRect);
 
-      defs.appendChild(gradL);
-      defs.appendChild(gradR);
-      defs.appendChild(clipL);
-      defs.appendChild(clipR);
+      defs.appendChild(gradL); defs.appendChild(gradR); defs.appendChild(clipL); defs.appendChild(clipR);
       svg.appendChild(defs);
 
       const lblL = createSvgEl("text", { x: 14, y: 24, fill: leftColor, "font-size": 12.5, "font-weight": 800 });
       lblL.textContent = block.leftLabel || "左側能量";
       const lblR = createSvgEl("text", { x: 506, y: 24, "text-anchor": "end", fill: rightColor, "font-size": 12.5, "font-weight": 800 });
       lblR.textContent = block.rightLabel || "右側能量";
-      svg.appendChild(lblL);
-      svg.appendChild(lblR);
+      svg.appendChild(lblL); svg.appendChild(lblR);
 
       let pulseDot = null;
       if (block.showPulse) {
@@ -728,58 +842,37 @@
       svg.appendChild(createSvgEl("rect", { x: 10, y: 36, width: 500, height: 150, rx: 14, fill: "#090d16", stroke: "rgba(255,255,255,0.16)", "stroke-width": 1.5 }));
       const barL = createSvgEl("rect", { x: 12, y: 38, width: 200, height: 146, rx: 12, fill: `url(#gradL-${blockIdx})` });
       const barR = createSvgEl("rect", { x: 220, y: 38, width: 200, height: 146, rx: 12, fill: `url(#gradR-${blockIdx})` });
-      svg.appendChild(barL);
-      svg.appendChild(barR);
+      svg.appendChild(barL); svg.appendChild(barR);
 
       const groupL = createSvgEl("g", { "clip-path": `url(#clipL-${blockIdx})` });
       const groupR = createSvgEl("g", { "clip-path": `url(#clipR-${blockIdx})` });
-      svg.appendChild(groupL);
-      svg.appendChild(groupR);
+      svg.appendChild(groupL); svg.appendChild(groupR);
 
       function makeBubbles(texts, container, strokeColor, fillColor) {
         const list = texts || [];
-        const wideCoords = [
-          { rx: 0.27, ry: 0.28 }, { rx: 0.72, ry: 0.30 },
-          { rx: 0.30, ry: 0.72 }, { rx: 0.71, ry: 0.70 },
-          { rx: 0.50, ry: 0.50 }
-        ];
+        const wideCoords = [{ rx: 0.27, ry: 0.28 }, { rx: 0.72, ry: 0.30 }, { rx: 0.30, ry: 0.72 }, { rx: 0.71, ry: 0.70 }, { rx: 0.50, ry: 0.50 }];
         return list.map((txt, i) => {
           const c = wideCoords[i % wideCoords.length];
           const bw = Math.max(60, txt.length * 13 + 22);
           const g = createSvgEl("g");
-          g.appendChild(createSvgEl("rect", {
-            x: -bw / 2, y: -15, width: bw, height: 30, rx: 15,
-            fill: fillColor, stroke: strokeColor, "stroke-width": 1.4
-          }));
+          g.appendChild(createSvgEl("rect", { x: -bw / 2, y: -15, width: bw, height: 30, rx: 15, fill: fillColor, stroke: strokeColor, "stroke-width": 1.4 }));
           const t = createSvgEl("text", { y: 4.5, "text-anchor": "middle", fill: "#f8fafc", "font-size": 12.5, "font-weight": 800 });
           t.textContent = txt;
           g.appendChild(t);
           container.appendChild(g);
-          return {
-            el: g,
-            wideRx: c.rx,
-            wideRy: c.ry,
-            narrowRy: (i + 1) / (list.length + 1),
-            phase: i * 1.35,
-            speed: 1.5 + (i % 3) * 0.3
-          };
+          return { el: g, wideRx: c.rx, wideRy: c.ry, narrowRy: (i + 1) / (list.length + 1), phase: i * 1.35, speed: 1.5 + (i % 3) * 0.3 };
         });
       }
 
       const bubblesL = makeBubbles(block.leftBubbles, groupL, leftColor, "rgba(127,29,29,0.78)");
       const bubblesR = makeBubbles(block.rightBubbles, groupR, rightColor, "rgba(12,74,110,0.82)");
 
-      let curRatio = startRatio;
-      let targetRatio = startRatio;
+      let curRatio = startRatio, targetRatio = startRatio;
       if (endRatio !== startRatio) {
-        const toId = setTimeout(() => {
+        activeTimeouts.push(setTimeout(() => {
           targetRatio = endRatio;
-          if (capEl && block.endCaption) {
-            capEl.textContent = block.endCaption;
-            capEl.style.color = "#34d399";
-          }
-        }, block.transitionDelayMs || 1600);
-        activeTimeouts.push(toId);
+          if (capEl && block.endCaption) { capEl.textContent = block.endCaption; capEl.style.color = "#34d399"; }
+        }, block.transitionDelayMs || 1600));
       }
 
       let t0 = null;
@@ -793,38 +886,25 @@
         const wR = Math.max(26, totalW - gap - wL);
         const xR = 12 + wL + gap;
 
-        barL.setAttribute("width", wL.toFixed(1));
-        clipLRect.setAttribute("width", wL.toFixed(1));
-        barR.setAttribute("x", xR.toFixed(1));
-        barR.setAttribute("width", wR.toFixed(1));
-        clipRRect.setAttribute("x", xR.toFixed(1));
-        clipRRect.setAttribute("width", wR.toFixed(1));
+        barL.setAttribute("width", wL.toFixed(1)); clipLRect.setAttribute("width", wL.toFixed(1));
+        barR.setAttribute("x", xR.toFixed(1)); barR.setAttribute("width", wR.toFixed(1));
+        clipRRect.setAttribute("x", xR.toFixed(1)); clipRRect.setAttribute("width", wR.toFixed(1));
 
-        if (pulseDot) {
-          const r = 3.8 + Math.abs(Math.sin(sec * 5)) * 2.4;
-          pulseDot.setAttribute("r", r.toFixed(2));
-        }
+        if (pulseDot) pulseDot.setAttribute("r", (3.8 + Math.abs(Math.sin(sec * 5)) * 2.4).toFixed(2));
 
-        const narrowL = wL < 145;
+        const narrowL = wL < 145, narrowR = wR < 145;
         bubblesL.forEach(b => {
-          const rx = narrowL ? 0.5 : b.wideRx;
-          const ry = narrowL ? b.narrowRy : b.wideRy;
           const amp = narrowL ? 2 : 5;
-          const bx = 12 + wL * rx + Math.sin(sec * b.speed + b.phase) * amp;
-          const by = 38 + 146 * ry + Math.cos(sec * b.speed * 0.9 + b.phase) * (amp * 0.8);
+          const bx = 12 + wL * (narrowL ? 0.5 : b.wideRx) + Math.sin(sec * b.speed + b.phase) * amp;
+          const by = 38 + 146 * (narrowL ? b.narrowRy : b.wideRy) + Math.cos(sec * b.speed * 0.9 + b.phase) * (amp * 0.8);
           b.el.setAttribute("transform", `translate(${bx.toFixed(1)},${by.toFixed(1)})`);
         });
-
-        const narrowR = wR < 145;
         bubblesR.forEach(b => {
-          const rx = narrowR ? 0.5 : b.wideRx;
-          const ry = narrowR ? b.narrowRy : b.wideRy;
           const amp = narrowR ? 2 : 5;
-          const bx = xR + wR * rx + Math.sin(sec * b.speed + b.phase + 1) * amp;
-          const by = 38 + 146 * ry + Math.cos(sec * b.speed * 0.9 + b.phase) * (amp * 0.8);
+          const bx = xR + wR * (narrowR ? 0.5 : b.wideRx) + Math.sin(sec * b.speed + b.phase + 1) * amp;
+          const by = 38 + 146 * (narrowR ? b.narrowRy : b.wideRy) + Math.cos(sec * b.speed * 0.9 + b.phase) * (amp * 0.8);
           b.el.setAttribute("transform", `translate(${bx.toFixed(1)},${by.toFixed(1)})`);
         });
-
         activeBlockRafs.push(requestAnimationFrame(animate));
       }
       activeBlockRafs.push(requestAnimationFrame(animate));
@@ -843,60 +923,43 @@
       bigGroup.appendChild(createSvgEl("circle", { cx: 260, cy: 95, r: 58, fill: errColor, opacity: 0.92, stroke: "#fecdd3", "stroke-width": 3 }));
       const bigTxt = createSvgEl("text", { x: 260, y: 101, "text-anchor": "middle", fill: "#ffffff", "font-size": 16, "font-weight": 900 });
       bigTxt.textContent = block.bigText || "1 次失誤";
-      bigGroup.appendChild(bigTxt);
-      svg.appendChild(bigGroup);
+      bigGroup.appendChild(bigTxt); svg.appendChild(bigGroup);
 
       const gridGroup = createSvgEl("g", { opacity: 0 });
       svg.appendChild(gridGroup);
 
-      const cols = 20;
-      const rows = Math.ceil(total / cols);
-      const stepX = 480 / cols;
-      const stepY = 156 / Math.max(1, rows);
+      const cols = 20, rows = Math.ceil(total / cols);
+      const stepX = 480 / cols, stepY = 156 / Math.max(1, rows);
       const radius = Math.max(3.2, Math.min(8.5, Math.min(stepX, stepY) * 0.34));
 
       const dotEls = [];
       let errHalo = null;
       for (let i = 0; i < total; i++) {
-        const col = i % cols;
-        const row = Math.floor(i / cols);
-        const cx = 20 + stepX / 2 + col * stepX;
-        const cy = 18 + stepY / 2 + row * stepY;
+        const cx = 20 + stepX / 2 + (i % cols) * stepX;
+        const cy = 18 + stepY / 2 + Math.floor(i / cols) * stepY;
         if (i === 0) {
           errHalo = createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: (radius + 5).toFixed(1), fill: "none", stroke: errColor, "stroke-width": 1.6, opacity: 0 });
           gridGroup.appendChild(errHalo);
         }
-        const c = createSvgEl("circle", {
-          cx: cx.toFixed(1), cy: cy.toFixed(1),
-          r: (i === 0 ? Math.max(radius + 1, 5) : radius).toFixed(1),
-          fill: i === 0 ? errColor : normColor,
-          opacity: 0
-        });
-        gridGroup.appendChild(c);
-        dotEls.push(c);
+        const c = createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: (i === 0 ? Math.max(radius + 1, 5) : radius).toFixed(1), fill: i === 0 ? errColor : normColor, opacity: 0 });
+        gridGroup.appendChild(c); dotEls.push(c);
       }
 
-      const toId = setTimeout(() => {
+      activeTimeouts.push(setTimeout(() => {
         if (!document.body.contains(svg)) return;
         bigGroup.style.transition = "opacity 0.45s ease, transform 0.45s ease";
         bigGroup.style.transformOrigin = "260px 95px";
-        bigGroup.style.opacity = "0";
-        bigGroup.style.transform = "scale(0.18)";
+        bigGroup.style.opacity = "0"; bigGroup.style.transform = "scale(0.18)";
         gridGroup.setAttribute("opacity", "1");
 
         let shown = 0;
         const batch = Math.max(5, Math.ceil(total / 24));
         const iv = setInterval(() => {
           if (!document.body.contains(svg)) { clearInterval(iv); return; }
-          for (let k = 0; k < batch && shown < total; k++, shown++) {
-            dotEls[shown].setAttribute("opacity", shown === 0 ? "1" : "0.82");
-          }
+          for (let k = 0; k < batch && shown < total; k++, shown++) dotEls[shown].setAttribute("opacity", shown === 0 ? "1" : "0.82");
           if (shown >= total) {
             clearInterval(iv);
-            if (cap && block.endLabel) {
-              cap.textContent = block.endLabel;
-              cap.style.color = "#34d399";
-            }
+            if (cap && block.endLabel) { cap.textContent = block.endLabel; cap.style.color = "#34d399"; }
             if (errHalo) {
               let t0 = null;
               function pulseErr(ts) {
@@ -912,31 +975,26 @@
           }
         }, 38);
         activeIntervals.push(iv);
-      }, block.delayMs || 1400);
-      activeTimeouts.push(toId);
+      }, block.delayMs || 1400));
     }
 
     function initFlowSteps(block, blockIdx) {
       const nodes = block.nodes || [];
       const stepMs = block.stepIntervalMs || 1200;
       const colorMap = { bad: "#fb7185", good: "#34d399", warn: "#fbbf24", info: "#38bdf8" };
-
       nodes.forEach((n, i) => {
         if (i > 0) {
-          const arrowDelay = Math.max(150, 350 + i * stepMs - 280);
-          const arrTo = setTimeout(() => {
+          activeTimeouts.push(setTimeout(() => {
             const arrEl = document.getElementById(`flowArrow-${blockIdx}-${i - 1}`);
             const headEl = document.getElementById(`flowHead-${blockIdx}-${i - 1}`);
             if (arrEl) arrEl.classList.add("lit");
             if (headEl) headEl.setAttribute("fill", colorMap[nodes[i - 1].status] || "#38bdf8");
-          }, arrowDelay);
-          activeTimeouts.push(arrTo);
+          }, Math.max(150, 350 + i * stepMs - 280)));
         }
-        const nodeTo = setTimeout(() => {
+        activeTimeouts.push(setTimeout(() => {
           const nodeEl = document.getElementById(`flowNode-${blockIdx}-${i}`);
           if (nodeEl) nodeEl.classList.add("lit");
-        }, 350 + i * stepMs);
-        activeTimeouts.push(nodeTo);
+        }, 350 + i * stepMs));
       });
     }
 
@@ -945,19 +1003,16 @@
       if (!svg) return;
       const lanes = block.lanes || [];
       const rowH = 150 / Math.max(1, lanes.length);
-
       const runners = [];
+
       lanes.forEach((lane, i) => {
         const y = 26 + i * rowH + rowH * 0.45;
         const lbl = createSvgEl("text", { x: 14, y: y - 16, fill: "#cbd5e1", "font-size": 12.5, "font-weight": 800 });
         lbl.textContent = lane.label || "";
         svg.appendChild(lbl);
 
-        const d = i % 2 === 0
-          ? `M 20 ${y} Q 180 ${y - 16} 300 ${y} T 480 ${y}`
-          : `M 20 ${y} Q 180 ${y + 16} 300 ${y} T 480 ${y}`;
+        const d = i % 2 === 0 ? `M 20 ${y} Q 180 ${y - 16} 300 ${y} T 480 ${y}` : `M 20 ${y} Q 180 ${y + 16} 300 ${y} T 480 ${y}`;
         svg.appendChild(createSvgEl("path", { d, fill: "none", stroke: "rgba(255,255,255,0.14)", "stroke-width": 4, "stroke-linecap": "round" }));
-
         const activeTrack = createSvgEl("path", { d, fill: "none", stroke: lane.color || "#38bdf8", "stroke-width": 4, "stroke-linecap": "round" });
         svg.appendChild(activeTrack);
 
@@ -968,26 +1023,18 @@
         const stopAt = lane.stopAt ?? (lane.mode === "deadend" ? 0.6 : 1.0);
         if (lane.mode === "deadend") {
           const wallPt = activeTrack.getPointAtLength(len * stopAt);
-          svg.appendChild(createSvgEl("line", {
-            x1: wallPt.x + 8, y1: wallPt.y - 11, x2: wallPt.x + 8, y2: wallPt.y + 11,
-            stroke: "#fb7185", "stroke-width": 3, "stroke-linecap": "round"
-          }));
+          svg.appendChild(createSvgEl("line", { x1: wallPt.x + 8, y1: wallPt.y - 11, x2: wallPt.x + 8, y2: wallPt.y + 11, stroke: "#fb7185", "stroke-width": 3, "stroke-linecap": "round" }));
         }
 
         const halo = createSvgEl("circle", { r: 12, fill: lane.color || "#38bdf8", opacity: 0.25 });
         const dot = createSvgEl("circle", { r: 6.5, fill: lane.color || "#38bdf8", stroke: "#ffffff", "stroke-width": 2 });
-        svg.appendChild(halo);
-        svg.appendChild(dot);
+        svg.appendChild(halo); svg.appendChild(dot);
 
         const badge = createSvgEl("text", { x: 504, y: y + 4, "text-anchor": "end", fill: lane.color || "#38bdf8", "font-size": 12.5, "font-weight": 900, opacity: 0 });
         badge.textContent = lane.badge || "";
         svg.appendChild(badge);
 
-        runners.push({
-          path: activeTrack, dot, halo, badge, len, stopAt,
-          speed: lane.mode === "slow" ? 0.22 : 0.42,
-          progress: 0
-        });
+        runners.push({ path: activeTrack, dot, halo, badge, len, stopAt, speed: lane.mode === "slow" ? 0.22 : 0.42, progress: 0 });
       });
 
       let lastT = null;
@@ -996,23 +1043,15 @@
         if (!lastT) lastT = ts;
         const dt = Math.min(0.05, (ts - lastT) / 1000);
         lastT = ts;
-
         let anyMoving = false;
         runners.forEach(r => {
-          if (r.progress < r.stopAt) {
-            r.progress = Math.min(r.stopAt, r.progress + dt * r.speed);
-            anyMoving = true;
-          } else {
-            r.badge.setAttribute("opacity", "1");
-          }
+          if (r.progress < r.stopAt) { r.progress = Math.min(r.stopAt, r.progress + dt * r.speed); anyMoving = true; }
+          else r.badge.setAttribute("opacity", "1");
           const pt = r.path.getPointAtLength(r.len * r.progress);
-          r.dot.setAttribute("cx", pt.x.toFixed(1));
-          r.dot.setAttribute("cy", pt.y.toFixed(1));
-          r.halo.setAttribute("cx", pt.x.toFixed(1));
-          r.halo.setAttribute("cy", pt.y.toFixed(1));
+          r.dot.setAttribute("cx", pt.x.toFixed(1)); r.dot.setAttribute("cy", pt.y.toFixed(1));
+          r.halo.setAttribute("cx", pt.x.toFixed(1)); r.halo.setAttribute("cy", pt.y.toFixed(1));
           r.path.setAttribute("stroke-dashoffset", (r.len * (1 - r.progress)).toFixed(1));
         });
-
         if (anyMoving) activeBlockRafs.push(requestAnimationFrame(animate));
       }
       activeBlockRafs.push(requestAnimationFrame(animate));
@@ -1026,8 +1065,7 @@
         const txt = document.getElementById(`ringTxt-${blockIdx}-${i}`);
         const target = Math.max(0, Math.min(100, Number(r.value) || 0));
         const unit = r.unit ?? "%";
-
-        const toId = setTimeout(() => {
+        activeTimeouts.push(setTimeout(() => {
           if (arc) arc.setAttribute("stroke-dashoffset", (circ * (1 - target / 100)).toFixed(1));
           let cur = 0;
           const step = Math.max(1, Math.ceil(target / 22));
@@ -1038,8 +1076,247 @@
             txt.textContent = cur + unit;
           }, 35);
           activeIntervals.push(iv);
-        }, 280 + i * 200);
-        activeTimeouts.push(toId);
+        }, 280 + i * 200));
+      });
+    }
+
+    /* ---- 新增 4 種引擎 ---- */
+    function initQuadrantMatrix(block, blockIdx) {
+      const grid = document.getElementById(`quadGrid-${blockIdx}`);
+      if (!grid) return;
+      const cells = block.cells || [];
+      cells.slice(0, 4).forEach((_, i) => {
+        activeTimeouts.push(setTimeout(() => {
+          const el = document.getElementById(`quadCell-${blockIdx}-${i}`);
+          if (el) el.classList.add("shown");
+        }, 220 + i * 240));
+      });
+      if (cells.some(c => c.highlight)) {
+        activeTimeouts.push(setTimeout(() => {
+          grid.classList.add("has-focus");
+        }, block.highlightDelayMs || 1500));
+      }
+    }
+
+    function initCurveChart(block, blockIdx) {
+      const svg = document.getElementById(`curveSvg-${blockIdx}`);
+      if (!svg) return;
+
+      const padL = 44, padR = 54, padT = 28, padB = 34;
+      const plotW = 520 - padL - padR, plotH = 205 - padT - padB;
+
+      // 背景格線與軸線
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (plotH * g) / 4;
+        svg.appendChild(createSvgEl("line", { x1: padL, y1: y, x2: padL + plotW, y2: y, stroke: "rgba(255,255,255,0.08)", "stroke-width": 1 }));
+        if (g === 0 || g === 2 || g === 4) {
+          const yt = createSvgEl("text", { x: padL - 8, y: y + 4, "text-anchor": "end", fill: "#64748b", "font-size": 10.5, "font-family": "var(--font-mono)" });
+          yt.textContent = `${100 - g * 25}%`;
+          svg.appendChild(yt);
+        }
+      }
+      svg.appendChild(createSvgEl("line", { x1: padL, y1: padT, x2: padL, y2: padT + plotH, stroke: "rgba(255,255,255,0.22)", "stroke-width": 1.5 }));
+      svg.appendChild(createSvgEl("line", { x1: padL, y1: padT + plotH, x2: padL + plotW, y2: padT + plotH, stroke: "rgba(255,255,255,0.22)", "stroke-width": 1.5 }));
+
+      if (block.yLabel) {
+        const yl = createSvgEl("text", { x: padL, y: 14, fill: "#94a3b8", "font-size": 11, "font-weight": 700 });
+        yl.textContent = block.yLabel;
+        svg.appendChild(yl);
+      }
+
+      const ticks = block.xTicks || [];
+      ticks.forEach((tk, i) => {
+        const x = padL + (ticks.length > 1 ? (plotW * i) / (ticks.length - 1) : plotW / 2);
+        const t = createSvgEl("text", { x, y: padT + plotH + 18, "text-anchor": "middle", fill: "#94a3b8", "font-size": 11, "font-weight": 700 });
+        t.textContent = tk;
+        svg.appendChild(t);
+      });
+
+      const seriesList = block.series || [];
+      // 圖例
+      seriesList.forEach((s, i) => {
+        const lx = 506 - i * 138;
+        const t = createSvgEl("text", { x: lx, y: 14, "text-anchor": "end", fill: s.color || "#38bdf8", "font-size": 11.5, "font-weight": 800 });
+        t.textContent = `● ${s.label || ""}`;
+        svg.appendChild(t);
+      });
+
+      const animItems = [];
+      seriesList.forEach((s, sIdx) => {
+        const pts = (s.points || []).map((val, i, arr) => {
+          const x = padL + (arr.length > 1 ? (plotW * i) / (arr.length - 1) : 0);
+          const y = padT + plotH * (1 - Math.max(0, Math.min(100, val)) / 100);
+          return { x, y, val };
+        });
+        if (pts.length < 2) return;
+
+        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i], p1 = pts[i + 1];
+          const cx = ((p0.x + p1.x) / 2).toFixed(1);
+          d += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+        }
+
+        const path = createSvgEl("path", {
+          d, fill: "none", stroke: s.color || "#38bdf8", "stroke-width": 3.5, "stroke-linecap": "round"
+        });
+        svg.appendChild(path);
+        const len = path.getTotalLength();
+        path.setAttribute("stroke-dasharray", len);
+        path.setAttribute("stroke-dashoffset", len);
+
+        const dot = createSvgEl("circle", { r: 5.5, fill: s.color || "#38bdf8", stroke: "#ffffff", "stroke-width": 2, opacity: 0 });
+        svg.appendChild(dot);
+
+        const lastPt = pts[pts.length - 1];
+        const endLbl = createSvgEl("text", {
+          x: lastPt.x + 8, y: lastPt.y + 4, fill: s.color || "#38bdf8",
+          "font-size": 12, "font-weight": 900, "font-family": "var(--font-mono)", opacity: 0
+        });
+        endLbl.textContent = `${lastPt.val}%`;
+        svg.appendChild(endLbl);
+
+        animItems.push({ path, dot, endLbl, len, delay: sIdx * 0.45, progress: 0 });
+      });
+
+      let t0 = null;
+      function animate(ts) {
+        if (!document.body.contains(svg)) return;
+        if (!t0) t0 = ts;
+        const sec = (ts - t0) / 1000;
+        let active = false;
+        animItems.forEach(item => {
+          const localT = Math.max(0, sec - item.delay);
+          if (localT <= 0) { active = true; return; }
+          item.progress = Math.min(1, localT / 1.45);
+          if (item.progress < 1) active = true;
+          else item.endLbl.setAttribute("opacity", "1");
+
+          const eased = 1 - Math.pow(1 - item.progress, 2.2);
+          const pt = item.path.getPointAtLength(item.len * eased);
+          item.dot.setAttribute("opacity", "1");
+          item.dot.setAttribute("cx", pt.x.toFixed(1));
+          item.dot.setAttribute("cy", pt.y.toFixed(1));
+          item.path.setAttribute("stroke-dashoffset", (item.len * (1 - eased)).toFixed(1));
+        });
+        if (active) activeBlockRafs.push(requestAnimationFrame(animate));
+      }
+      activeBlockRafs.push(requestAnimationFrame(animate));
+    }
+
+    function initNodeNetwork(block, blockIdx) {
+      const svg = document.getElementById(`netSvg-${blockIdx}`);
+      if (!svg) return;
+
+      const cx = 260, cy = 102;
+      const center = block.center || { label: "核心", color: "#38bdf8" };
+      const sats = (block.satellites || []).slice(0, 6);
+      const count = Math.max(1, sats.length);
+
+      // 計算衛星座標並夾限邊界防止裁切
+      const satCoords = sats.map((s, i) => {
+        const angle = -Math.PI / 2 + (i * Math.PI * 2) / count + (count === 4 ? Math.PI / 4 : 0);
+        const bw = Math.max(76, (s.label || "").length * 13 + 22);
+        const rawX = cx + Math.cos(angle) * 172;
+        const rawY = cy + Math.sin(angle) * 68;
+        const x = Math.max(bw / 2 + 8, Math.min(520 - bw / 2 - 8, rawX));
+        const y = Math.max(22, Math.min(183, rawY));
+        return { ...s, x, y, bw };
+      });
+
+      // 外環虛線（可選）
+      const ringLines = [];
+      if (block.ringLinks && satCoords.length >= 3) {
+        satCoords.forEach((p, i) => {
+          const next = satCoords[(i + 1) % satCoords.length];
+          const ln = createSvgEl("line", {
+            x1: p.x.toFixed(1), y1: p.y.toFixed(1), x2: next.x.toFixed(1), y2: next.y.toFixed(1),
+            stroke: "rgba(148,163,184,0.28)", "stroke-width": 1.5, "stroke-dasharray": "4 4", opacity: 0
+          });
+          ln.style.transition = "opacity 0.5s ease";
+          svg.appendChild(ln);
+          ringLines.push(ln);
+        });
+      }
+
+      // 放射連線
+      const radLines = satCoords.map(p => {
+        const ln = createSvgEl("line", {
+          x1: cx, y1: cy, x2: p.x.toFixed(1), y2: p.y.toFixed(1),
+          stroke: p.color || "#38bdf8", "stroke-width": 2.2, opacity: 0.75
+        });
+        const dist = Math.hypot(p.x - cx, p.y - cy);
+        ln.setAttribute("stroke-dasharray", dist.toFixed(1));
+        ln.setAttribute("stroke-dashoffset", dist.toFixed(1));
+        ln.style.transition = "stroke-dashoffset 0.55s cubic-bezier(0.2, 0.8, 0.2, 1)";
+        svg.appendChild(ln);
+        return ln;
+      });
+
+      // 中央節點＋脈衝光環
+      const halo = createSvgEl("circle", { cx, cy, r: 44, fill: center.color || "#38bdf8", opacity: 0.16 });
+      svg.appendChild(halo);
+
+      const centerW = Math.max(92, (center.label || "").length * 14 + 28);
+      const cg = createSvgEl("g", { transform: `translate(${cx},${cy})` });
+      cg.appendChild(createSvgEl("rect", {
+        x: -centerW / 2, y: -24, width: centerW, height: 48, rx: 14,
+        fill: "#0f172a", stroke: center.color || "#38bdf8", "stroke-width": 2.2
+      }));
+      const ct = createSvgEl("text", { y: center.sub ? -2 : 5, "text-anchor": "middle", fill: "#ffffff", "font-size": 14, "font-weight": 900 });
+      ct.textContent = center.label || "核心";
+      cg.appendChild(ct);
+      if (center.sub) {
+        const cs = createSvgEl("text", { y: 15, "text-anchor": "middle", fill: center.color || "#38bdf8", "font-size": 10.5, "font-weight": 700 });
+        cs.textContent = center.sub;
+        cg.appendChild(cs);
+      }
+      svg.appendChild(cg);
+
+      // 衛星節點
+      const satGroups = satCoords.map(p => {
+        const g = createSvgEl("g", { transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`, opacity: 0 });
+        g.style.transition = "opacity 0.4s ease";
+        g.appendChild(createSvgEl("rect", {
+          x: -p.bw / 2, y: -16, width: p.bw, height: 32, rx: 16,
+          fill: "#131926", stroke: p.color || "#38bdf8", "stroke-width": 1.8
+        }));
+        const t = createSvgEl("text", { y: 4.5, "text-anchor": "middle", fill: "#f8fafc", "font-size": 12.5, "font-weight": 800 });
+        t.textContent = p.label || "";
+        g.appendChild(t);
+        svg.appendChild(g);
+        return g;
+      });
+
+      satCoords.forEach((_, i) => {
+        activeTimeouts.push(setTimeout(() => { radLines[i].setAttribute("stroke-dashoffset", "0"); }, 350 + i * 280));
+        activeTimeouts.push(setTimeout(() => { satGroups[i].setAttribute("opacity", "1"); }, 600 + i * 280));
+      });
+      if (ringLines.length) {
+        activeTimeouts.push(setTimeout(() => { ringLines.forEach(l => l.setAttribute("opacity", "1")); }, 850 + satCoords.length * 280));
+      }
+
+      let t0 = null;
+      function pulseCenter(ts) {
+        if (!document.body.contains(svg)) return;
+        if (!t0) t0 = ts;
+        const s = (ts - t0) / 1000;
+        halo.setAttribute("r", (42 + Math.sin(s * 3) * 6).toFixed(1));
+        halo.setAttribute("opacity", (0.12 + Math.abs(Math.sin(s * 3)) * 0.14).toFixed(2));
+        activeBlockRafs.push(requestAnimationFrame(pulseCenter));
+      }
+      activeBlockRafs.push(requestAnimationFrame(pulseCenter));
+    }
+
+    function initFlipCompare(block, blockIdx) {
+      const cards = (block.cards || []).slice(0, 3);
+      const baseDelay = block.flipDelayMs || 1600;
+      const stagger = block.staggerMs || 550;
+      cards.forEach((_, i) => {
+        activeTimeouts.push(setTimeout(() => {
+          const el = document.getElementById(`flipCard-${blockIdx}-${i}`);
+          if (el) el.classList.add("is-flipped");
+        }, baseDelay + i * stagger));
       });
     }
 
@@ -1072,9 +1349,7 @@
           cursor.className = "term-cursor";
 
           const timer = setInterval(() => {
-            if (!document.body.contains(target) || lineIdx >= block.lines.length) {
-              clearInterval(timer); return;
-            }
+            if (!document.body.contains(target) || lineIdx >= block.lines.length) { clearInterval(timer); return; }
             const lineObj = block.lines[lineIdx];
             if (!currentDiv) {
               currentDiv = document.createElement("div");
@@ -1087,9 +1362,7 @@
               currentDiv.textContent += lineObj.text[charIdx];
               currentDiv.appendChild(cursor);
               charIdx++;
-            } else {
-              lineIdx++; charIdx = 0; currentDiv = null;
-            }
+            } else { lineIdx++; charIdx = 0; currentDiv = null; }
           }, block.speedMs || 28);
           activeIntervals.push(timer);
         }
@@ -1114,6 +1387,10 @@
         if (block.type === "flow_steps") initFlowSteps(block, blockIdx);
         if (block.type === "path_race") initPathRace(block, blockIdx);
         if (block.type === "ring_gauge") initRingGauge(block, blockIdx);
+        if (block.type === "quadrant_matrix") initQuadrantMatrix(block, blockIdx);
+        if (block.type === "curve_chart") initCurveChart(block, blockIdx);
+        if (block.type === "node_network") initNodeNetwork(block, blockIdx);
+        if (block.type === "flip_compare") initFlipCompare(block, blockIdx);
       });
     }
 
@@ -1155,10 +1432,7 @@
 
       voiceoverText.textContent = s.voiceover || "";
       sceneDurationLabel.textContent = `${(s.duration / 1000).toFixed(1).replace(".0", "")} 秒`;
-
-      sceneList.querySelectorAll(".scene-item").forEach((el, idx) => {
-        el.classList.toggle("active", idx === index);
-      });
+      sceneList.querySelectorAll(".scene-item").forEach((el, idx) => el.classList.toggle("active", idx === index));
 
       runPostRenderAnimations(s);
       updateProgressVisual();
@@ -1167,8 +1441,7 @@
     function goToScene(index) {
       if (!SCENES.length) return;
       currentIndex = Math.max(0, Math.min(SCENES.length - 1, index));
-      sceneElapsed = 0;
-      lastTimestamp = null;
+      sceneElapsed = 0; lastTimestamp = null;
       renderScene(currentIndex);
     }
 
@@ -1189,17 +1462,14 @@
           btnPlayPause.textContent = "↻ 從頭重播";
           return;
         }
-      } else {
-        updateProgressVisual();
-      }
+      } else updateProgressVisual();
       rafId = requestAnimationFrame(tick);
     }
 
     function startPlayback() {
       if (!SCENES.length) return;
       if (currentIndex === SCENES.length - 1 && sceneElapsed >= SCENES[currentIndex].duration) goToScene(0);
-      isPlaying = true;
-      lastTimestamp = null;
+      isPlaying = true; lastTimestamp = null;
       stageWrapper.classList.remove("paused");
       btnPlayPause.textContent = "⏸ 暫停播放";
       if (isAutoMode) rafId = requestAnimationFrame(tick);
