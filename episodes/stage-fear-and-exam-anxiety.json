@@ -3,77 +3,69 @@
     "title": "破解舞台恐懼與考場焦慮：為什麼越逼自己冷靜越緊張？",
     "channel": "心理調適",
     "brand": "地山教育｜心理調適",
-    "duration": "46s",
+    "defaultRatio": "9x16",
+    "duration": "47s",
     "date": "2026-12-03",
     "accent": "#fb7185"
   },
   "scenes": [
     {
       "id": 1,
-      "shortTitle": "1. 腦袋空白＝頻寬爆表",
-      "duration": 7000,
+      "shortTitle": "1. 紅藍容量：焦慮塞滿大腦",
+      "duration": 7500,
       "glowTop": "#fb7185",
       "glowBottom": "#38bdf8",
       "tag": "考場與舞台｜腦袋空白真相",
       "tagColor": "red",
-      "title": "緊張不是因為膽小<br>是大腦<span class=\"hl-red\">頻寬爆表了</span>",
-      "voiceover": "一上台或進考場就腦袋空白？其實不是準備不夠，而是焦慮把大腦的記憶體全塞爆了。",
+      "title": "緊張不是因為膽小<br>是大腦<span class=\"hl-red\">容量被雜訊塞爆</span>",
+      "voiceover": "一上台或進考場就腦袋空白？其實不是準備不夠，而是紅色焦慮雜訊把大腦的容量全塞滿了，真正該做的事被擠到角落。",
       "blocks": [
         {
-          "type": "stat_bars",
-          "windowTitle": "working_memory.sys",
-          "bars": [
-            {
-              "label": "怕出錯＋怕被評價（焦慮雜念）",
-              "value": 85,
-              "valueText": "85% 爆表",
-              "color": "#fb7185"
-            },
-            {
-              "label": "剩餘算力（解題／演奏用）",
-              "value": 15,
-              "valueText": "15% 嚴重不足",
-              "color": "#38bdf8"
-            }
-          ]
+          "type": "energy_split",
+          "windowTitle": "brain_capacity.svg",
+          "leftLabel": "紅色雜訊：怕錯＋怕被評價",
+          "rightLabel": "藍色專注",
+          "leftColor": "#fb7185",
+          "rightColor": "#38bdf8",
+          "showPulse": true,
+          "startRatio": 0.84,
+          "endRatio": 0.84,
+          "leftBubbles": ["怕出錯", "怕被笑", "會忘譜", "低分完蛋"],
+          "rightBubbles": ["解題", "節拍"],
+          "caption": "負面雜訊佔滿絕大部分容量，真正該執行的空間被嚴重壓縮"
         }
       ]
     },
     {
       "id": 2,
-      "shortTitle": "2. 白熊效應：硬忍必敗",
+      "shortTitle": "2. 別想大象：越忍越反彈",
       "duration": 8000,
       "glowTop": "#fbbf24",
       "glowBottom": "#fb7185",
       "tag": "最大陷阱｜白熊效應",
       "tagColor": "amber",
       "title": "越叫自己<span class=\"hl-amber\">別緊張</span><br>反而越想出錯？",
-      "voiceover": "這時候硬喊『別緊張』一定失敗！大腦為了檢查你有沒有緊張，反而會一直把恐懼畫面翻出來。",
+      "voiceover": "這時候硬喊『別緊張』一定失敗！大腦為了檢查你有沒有緊張，反而會一直把恐懼畫面翻出來，越壓抑反彈越大。",
       "blocks": [
         {
-          "type": "terminal",
-          "windowTitle": "white_bear_bug.sh",
-          "speedMs": 26,
-          "lines": [
+          "type": "flow_steps",
+          "windowTitle": "white_bear_loop.svg",
+          "stepIntervalMs": 1300,
+          "nodes": [
             {
-              "text": "// 錯誤指令：強迫壓抑念頭",
-              "color": "#94a3b8"
+              "label": "① 你對大腦下令：「絕對不要緊張！」",
+              "sub": "試圖靠意志力壓抑負面念頭",
+              "status": "warn"
             },
             {
-              "text": "> cmd: 不要緊張、不要忘譜！",
-              "color": "#fbbf24"
+              "label": "② 背景掃描：「我有沒有在緊張？」",
+              "sub": "為了檢查，必須先點亮恐懼畫面",
+              "status": "bad"
             },
             {
-              "text": "> 背景掃描：我有沒有想到「忘譜」？",
-              "color": "#cbd5e1"
-            },
-            {
-              "text": "> ERROR: 已先點亮 [忘譜畫面] ✕",
-              "color": "#fb7185"
-            },
-            {
-              "text": "> 解法：只能「佔滿」或「正向覆寫」",
-              "color": "#34d399"
+              "label": "③ 結果：紅色雜訊反彈放大 ✕",
+              "sub": "只能靠「外部任務佔滿」或「正向覆寫」",
+              "status": "bad"
             }
           ]
         }
@@ -81,65 +73,54 @@
     },
     {
       "id": 3,
-      "shortTitle": "3. 第一招：外部動作塞滿",
+      "shortTitle": "3. 第一招：藍色奪回空間",
       "duration": 8000,
       "glowTop": "#38bdf8",
       "glowBottom": "#34d399",
-      "tag": "破解法 1｜搶回注意力",
+      "tag": "破解法 1｜外部任務佔滿",
       "tagColor": "",
-      "title": "把大腦塞滿<span class=\"hl-cyan\">外部動作</span><br>不留空隙給焦慮",
-      "voiceover": "第一招，用外部動作把腦袋塞滿：考試立刻畫關鍵字標單位，演奏改盯指揮與節拍，別一直盯自己手。",
+      "title": "用<span class=\"hl-cyan\">外部具體動作</span><br>把焦慮直接擠出腦袋",
+      "voiceover": "第一招，立刻用外部動作塞滿大腦：考試動筆畫圈關鍵字、標單位；演奏改盯指揮與節拍，別死盯手指，藍色專注立刻奪回全場！",
       "blocks": [
         {
-          "type": "cards",
-          "items": [
-            {
-              "style": "good",
-              "badge": "<span class=\"hl-green\">✓</span>",
-              "title": "外部任務佔滿法",
-              "desc": "考場：畫圈關鍵字、標單位、列已知條件<br>舞台：看譜記號、數拍子、盯指揮手勢",
-              "delay": 0.25
-            },
-            {
-              "style": "bad",
-              "badge": "<span class=\"hl-red\">✕</span>",
-              "title": "避開地雷：別盯熟練動作",
-              "desc": "刻意盯著手指怎麼按弦，反而干擾身體記憶導致失常。",
-              "delay": 0.85
-            }
-          ]
+          "type": "energy_split",
+          "windowTitle": "reclaim_focus.svg",
+          "leftLabel": "焦慮退場",
+          "rightLabel": "藍色專注：奪回主導權",
+          "leftColor": "#fb7185",
+          "rightColor": "#38bdf8",
+          "showPulse": true,
+          "startRatio": 0.80,
+          "endRatio": 0.16,
+          "transitionDelayMs": 1400,
+          "leftBubbles": ["雜訊"],
+          "rightBubbles": ["畫圈關鍵字", "標註單位", "看指揮指示", "數節拍"],
+          "caption": "啟動外部具體任務，不盯熟練肢體動作...",
+          "endCaption": "藍色空間迅速擴張，紅色雜訊被擠退到角落 ✓"
         }
       ]
     },
     {
       "id": 4,
-      "shortTitle": "4. 切換焦點與拉大尺度",
+      "shortTitle": "4. 失誤稀釋：1 顆紅點變極小",
       "duration": 8000,
       "glowTop": "#a78bfa",
       "glowBottom": "#34d399",
-      "tag": "破解法 2 & 3｜降壓思維",
+      "tag": "破解法 2 & 3｜稀釋單點失誤",
       "tagColor": "green",
       "title": "錯一題只佔<span class=\"hl-green\">極小比例</span><br>立刻跳過保住全場",
-      "voiceover": "再來，把心態轉成『把想法講給對方懂』。萬一卡題或彈錯，錯一個只佔極小比例，立刻跳過保住後面！",
+      "voiceover": "萬一真的卡題或拉錯音，拉長整場尺度來看：一場演出有幾千音、考卷有幾十題，單點失誤只佔極小比例，立刻跳過保住後面！",
       "blocks": [
         {
-          "type": "cards",
-          "items": [
-            {
-              "style": "info",
-              "badge": "<span class=\"hl-cyan\">02</span>",
-              "title": "目標沉浸法：被評分 ➔ 傳達",
-              "desc": "別想評審怎麼看我，專注把邏輯講透、用音樂對話。",
-              "delay": 0.25
-            },
-            {
-              "style": "good",
-              "badge": "<span class=\"hl-green\">03</span>",
-              "title": "拉長樣本尺度：稀釋單點失誤",
-              "desc": "演出有幾千個音、考卷有數十題，卡住秒跳過保住 95%。",
-              "delay": 0.85
-            }
-          ]
+          "type": "dot_dilution",
+          "windowTitle": "error_dilution.sim",
+          "bigText": "1 次卡關",
+          "startLabel": "只盯著眼前這 1 次失誤：看起來像天塌下來（100%）",
+          "endLabel": "拉長到整場 180 個節點：單點失誤只佔 0.5%！立刻跳過 ✓",
+          "totalDots": 180,
+          "errorColor": "#fb7185",
+          "normalColor": "#38bdf8",
+          "delayMs": 1500
         }
       ]
     },
@@ -149,10 +130,10 @@
       "duration": 8000,
       "glowTop": "#fbbf24",
       "glowBottom": "#34d399",
-      "tag": "破解法 4｜生理訊號重貼標籤",
+      "tag": "破解法 4｜純正向重貼標籤",
       "tagColor": "amber",
       "title": "心跳加速不是害怕<br>改口告訴自己<span class=\"hl-green\">很興奮</span>",
-      "voiceover": "最後一招最有效：焦慮和興奮都會心跳加速，硬要冷靜超難，不如順勢貼上『我很興奮』的標籤！",
+      "voiceover": "最後一招最有效：焦慮和興奮都會心跳加速，硬要冷靜超難，不如順勢貼上『我很興奮』的標籤，而且全程禁提負面字眼！",
       "blocks": [
         {
           "type": "mac_chat",
@@ -172,7 +153,7 @@
               "delay": 0.75
             },
             {
-              "label": "✓ 正確喊話（純正向覆寫）",
+              "label": "✓ 正確喊話（100% 純正向覆寫）",
               "text": "「心跳這麼快，是我<span class=\"hl-green\">準備好上場</span>了，超興奮！」",
               "style": "answer",
               "badgeText": "✓",
@@ -185,7 +166,7 @@
     {
       "id": 6,
       "shortTitle": "6. 考前行動清單與互動",
-      "duration": 7000,
+      "duration": 7500,
       "glowTop": "#38bdf8",
       "glowBottom": "#34d399",
       "tag": "上考場前存起來",
@@ -198,18 +179,9 @@
           "windowTitle": "calm_down_patch.sh",
           "speedMs": 26,
           "lines": [
-            {
-              "text": "> 1. 畫圈標單位，塞滿注意力",
-              "color": "#38bdf8"
-            },
-            {
-              "text": "> 2. 卡住秒跳過，保住後面 95%",
-              "color": "#a78bfa"
-            },
-            {
-              "text": "> 3. 喊出「我很興奮！」禁提負面詞 ✓",
-              "color": "#34d399"
-            }
+            { "text": "> 1. 畫圈標單位，用外部動作佔滿空間", "color": "#38bdf8" },
+            { "text": "> 2. 卡住秒跳過，用整場尺度稀釋失誤", "color": "#a78bfa" },
+            { "text": "> 3. 喊出「我很興奮！」禁提負面詞 ✓", "color": "#34d399" }
           ]
         },
         {
