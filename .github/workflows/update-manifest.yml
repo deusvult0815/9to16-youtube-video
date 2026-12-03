@@ -1,0 +1,51 @@
+name: Auto Update Shorts Catalog
+
+on:
+  push:
+    paths:
+      - 'episodes/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Generate manifest.json
+        run: |
+          python3 - << 'EOF'
+          import glob, json, os
+
+          items = []
+          for path in sorted(glob.glob("episodes/*.json")):
+              ep_id = os.path.splitext(os.path.basename(path))[0]
+              with open(path, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+              meta = data.get("meta", {})
+              items.append({
+                  "id": ep_id,
+                  "title": meta.get("title", ep_id),
+                  "channel": meta.get("channel", "未分類"),
+                  "duration": meta.get("duration", ""),
+                  "date": meta.get("date", ""),
+                  "accent": meta.get("accent", "#38bdf8"),
+                  "sceneCount": len(data.get("scenes", []))
+              })
+
+          items.sort(key=lambda x: x["date"], reverse=True)
+          with open("manifest.json", "w", encoding="utf-8") as f:
+              json.dump(items, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit updated manifest.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git diff --staged --quiet || git commit -m "chore: auto-update manifest.json"
+          git push
