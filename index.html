@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>地山教育｜雙比例動態影片庫（9:16 / 16:9）</title>
+  <title>地山教育｜9:16 認知除錯短片庫</title>
   <style>
     :root {
       --bg: #070a10;
@@ -13,7 +13,6 @@
       --text-main: #f8fafc;
       --text-sub: #94a3b8;
       --accent: #38bdf8;
-      --accent-purple: #a78bfa;
       --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     }
@@ -48,58 +47,123 @@
       gap: 14px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #38bdf8, #34d399);
-      display: grid; place-items: center; font-weight: 900; color: #04101c; font-size: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #04101c;
+      font-size: 16px;
     }
-    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.02em; }
-    .brand p { font-size: 12px; color: var(--text-sub); }
 
-    .search-box { width: min(100%, 280px); }
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .search-box {
+      position: relative;
+      width: min(100%, 280px);
+    }
+
     .search-box input {
-      width: 100%; padding: 9px 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text-main);
-      font-size: 13.5px; outline: none; font-family: var(--font-sans);
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+      font-family: var(--font-sans);
     }
-    .search-box input:focus { border-color: var(--accent); }
 
-    main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
 
-    .channel-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* 頻道篩選列 */
+    .channel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
     .channel-pill {
-      padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text-sub); font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: all 0.18s ease; font-family: var(--font-sans);
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: var(--font-sans);
     }
-    .channel-pill:hover { background: var(--surface-hover); color: var(--text-main); }
-    .channel-pill.active { background: var(--text-main); color: #070a10; border-color: var(--text-main); }
 
+    .channel-pill:hover {
+      background: var(--surface-hover);
+      color: var(--text-main);
+    }
+
+    .channel-pill.active {
+      background: var(--text-main);
+      color: #070a10;
+      border-color: var(--text-main);
+    }
+
+    /* 影片卡片牆 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 20px;
     }
 
     .ep-card {
       display: flex;
       flex-direction: column;
+      text-decoration: none;
+      color: inherit;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
     .ep-card:hover {
       transform: translateY(-4px);
       border-color: rgba(255, 255, 255, 0.28);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
+    /* 9:16 感縮圖預覽區 */
     .ep-thumb {
       position: relative;
-      height: 168px;
+      height: 170px;
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -107,42 +171,58 @@
       overflow: hidden;
       background: #0b0f17;
       border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: inherit;
     }
 
     .ep-thumb-glow {
-      position: absolute; width: 180px; height: 180px; border-radius: 50%;
-      filter: blur(55px); opacity: 0.35; top: -50px; right: -40px; pointer-events: none;
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.35;
+      top: -50px;
+      right: -40px;
+      pointer-events: none;
     }
 
     .ep-thumb-top {
-      display: flex; justify-content: space-between; align-items: center;
-      position: relative; z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
     }
 
     .ep-channel {
-      font-size: 11.5px; font-weight: 700; padding: 3px 10px;
-      border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
     }
+
     .ep-duration {
-      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-      padding: 3px 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.65); color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #e2e8f0;
     }
 
     .ep-thumb-title {
-      position: relative; z-index: 2; font-size: 18px; font-weight: 900;
-      line-height: 1.35; text-wrap: balance;
-    }
-
-    .ep-footer {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      position: relative;
+      z-index: 2;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.35;
+      text-wrap: balance;
     }
 
     .ep-meta {
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -150,47 +230,20 @@
       color: var(--text-sub);
     }
 
-    .ep-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .play-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 12.5px;
+    .ep-play-hint {
+      color: var(--accent);
       font-weight: 700;
-      text-decoration: none;
-      transition: all 0.18s ease;
-    }
-
-    .play-btn.shorts {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-    }
-    .play-btn.shorts:hover {
-      background: rgba(56, 189, 248, 0.25);
-    }
-
-    .play-btn.wide {
-      background: rgba(167, 139, 250, 0.14);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      color: #ddd6fe;
-    }
-    .play-btn.wide:hover {
-      background: rgba(167, 139, 250, 0.25);
     }
 
     .status-box {
-      padding: 40px 24px; text-align: center; background: var(--surface);
-      border: 1px dashed var(--border); border-radius: 16px;
-      color: var(--text-sub); font-size: 14px; line-height: 1.8;
+      padding: 40px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-sub);
+      font-size: 14px;
+      line-height: 1.8;
     }
   </style>
 </head>
@@ -200,8 +253,8 @@
       <div class="brand">
         <div class="brand-icon">▶</div>
         <div>
-          <h1>地山教育｜動態影片庫</h1>
-          <p>單一 JSON 雙比例播放：Shorts 9:16 ＋ YouTube 16:9</p>
+          <h1>地山教育｜短片動態庫</h1>
+          <p>上傳 episodes/*.json 即自動更新目錄</p>
         </div>
       </div>
       <div class="search-box">
@@ -237,7 +290,10 @@
         episodeGrid.innerHTML = `
           <div class="status-box" style="grid-column: 1 / -1;">
             <strong>尚未讀取到 manifest.json</strong><br>
-            請確認 <code>episodes/</code> 已有 JSON 檔且 GitHub Actions 已成功執行。
+            請確認：<br>
+            1. 已將單集 JSON 上傳至 <code>episodes/</code> 資料夾<br>
+            2. GitHub 頁面上方的 <strong>Actions</strong> 已執行成功並產生 <code>manifest.json</code><br>
+            3. 請透過 GitHub Pages 網址開啟（直接雙擊本機檔案可能受瀏覽器 CORS 限制）
           </div>
         `;
       }
@@ -269,35 +325,26 @@
       });
 
       if (filtered.length === 0) {
-        episodeGrid.innerHTML = `<div class="status-box" style="grid-column: 1 / -1;">找不到符合條件的影片。</div>`;
+        episodeGrid.innerHTML = `<div class="status-box" style="grid-column: 1 / -1;">找不到符合條件的短片。</div>`;
         return;
       }
 
-      episodeGrid.innerHTML = filtered.map(ep => {
-        const idEnc = encodeURIComponent(ep.id);
-        return `
-          <article class="ep-card">
-            <a class="ep-thumb" href="./player.html?ep=${idEnc}&ratio=9x16">
-              <div class="ep-thumb-glow" style="background:${ep.accent || "#38bdf8"}"></div>
-              <div class="ep-thumb-top">
-                <span class="ep-channel">${ep.channel || "未分類"}</span>
-                <span class="ep-duration">${ep.duration || ""}</span>
-              </div>
-              <div class="ep-thumb-title">${ep.title}</div>
-            </a>
-            <div class="ep-footer">
-              <div class="ep-meta">
-                <span>${ep.date || ""}</span>
-                <span>共 ${ep.sceneCount || 0} 鏡</span>
-              </div>
-              <div class="ep-actions">
-                <a class="play-btn shorts" href="./player.html?ep=${idEnc}&ratio=9x16">📱 Shorts 9:16</a>
-                <a class="play-btn wide" href="./player.html?ep=${idEnc}&ratio=16x9">📺 橫式 16:9</a>
-              </div>
+      episodeGrid.innerHTML = filtered.map(ep => `
+        <a class="ep-card" href="./player.html?ep=${encodeURIComponent(ep.id)}">
+          <div class="ep-thumb">
+            <div class="ep-thumb-glow" style="background:${ep.accent || "#38bdf8"}"></div>
+            <div class="ep-thumb-top">
+              <span class="ep-channel">${ep.channel || "未分類"}</span>
+              <span class="ep-duration">${ep.duration || ""}</span>
             </div>
-          </article>
-        `;
-      }).join("");
+            <div class="ep-thumb-title">${ep.title}</div>
+          </div>
+          <div class="ep-meta">
+            <span>${ep.date || ""} · ${ep.sceneCount || 0} 鏡</span>
+            <span class="ep-play-hint">進入播放 →</span>
+          </div>
+        </a>
+      `).join("");
     }
 
     searchInput.addEventListener("input", (e) => {
