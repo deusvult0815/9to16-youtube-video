@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9:16 動態短片播放器</title>
+  <style>
+    :root {
+      --bg-outer: #05070b;
+      --stage-bg: #0b0f17;
+      --card-bg: #131926;
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-green: #34d399;
+      --accent-red: #fb7185;
+      --accent-amber: #fbbf24;
+      --accent-purple: #a78bfa;
+      --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-outer);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 16px;
+      user-select: none;
+    }
+
+    /* ================= 9:16 錄影舞台區 ================= */
+    .stage-wrapper {
+      position: relative;
+      height: min(94vh, 860px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--stage-bg);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .stage-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .stage-glow {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.28;
+      pointer-events: none;
+      transition: background 0.8s ease;
+    }
+
+    .glow-top { top: -90px; left: -60px; background: var(--accent-cyan); }
+    .glow-bottom { bottom: -100px; right: -70px; background: var(--accent-purple); }
+
+    .progress-bar-container {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      gap: 5px;
+      z-index: 20;
+    }
+
+    .progress-seg {
+      flex: 1;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 99px;
+      transition: width 0.1s linear;
+    }
+
+    .progress-seg.done .progress-fill { width: 100%; }
+
+    .scene-container {
+      position: absolute;
+      inset: 38px 22px 108px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    .scene-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      opacity: 0;
+      transform: translateY(-10px);
+      animation: fadeSlideDown 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .scene-tag.red { background: rgba(251, 113, 133, 0.14); color: var(--accent-red); border-color: rgba(251, 113, 133, 0.35); }
+    .scene-tag.green { background: rgba(52, 211, 153, 0.14); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.35); }
+    .scene-tag.amber { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.35); }
+
+    .scene-title {
+      font-size: clamp(23px, 3.2vh, 30px);
+      line-height: 1.3;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeSlideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards;
+    }
+
+    .hl-cyan { color: var(--accent-cyan); }
+    .hl-red { color: var(--accent-red); }
+    .hl-green { color: var(--accent-green); }
+    .hl-amber { color: var(--accent-amber); }
+
+    /* macOS 視窗與元件 */
+    .mac-window {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+    }
+
+    .mac-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .mac-dots { display: flex; gap: 6px; }
+    .mac-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .mac-dot.r { background: #ff5f56; }
+    .mac-dot.y { background: #ffbd2e; }
+    .mac-dot.g { background: #27c93f; }
+    .mac-title { font-family: var(--font-mono); font-size: 11px; color: var(--text-sub); }
+    .mac-body { padding: 16px; }
+
+    .chat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeSlideUp 0.4s ease forwards;
+    }
+    .chat-row:last-child { margin-bottom: 0; }
+    .chat-label { font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
+    .chat-bubble {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .chat-bubble.answer {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); font-weight: 800;
+    }
+    .chat-bubble.wrong {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.45); font-weight: 800;
+    }
+    .big-num { font-family: var(--font-mono); font-size: 26px; font-weight: 900; }
+
+    .guess-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeSlideUp 0.4s ease 1.0s forwards;
+    }
+    .guess-num {
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--accent-amber);
+      min-width: 56px;
+      text-align: right;
+    }
+
+    /* 終端機打字機 */
+    .terminal-box {
+      background: #070a10;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+    }
+    .terminal-body {
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.65;
+      min-height: 100px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .term-line { margin-bottom: 6px; }
+    .term-cursor {
+      display: inline-block; width: 8px; height: 14px; background: var(--accent-cyan);
+      vertical-align: -2px; margin-left: 3px; animation: blink 0.7s infinite;
+    }
+
+    /* 卡片列表 */
+    .split-cards { display: flex; flex-direction: column; gap: 11px; }
+    .mini-card {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      opacity: 0;
+      transform: translateX(-16px);
+      animation: slideInRight 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .mini-card.bad { border-left: 4px solid var(--accent-red); background: linear-gradient(90deg, rgba(251, 113, 133, 0.12), rgba(19, 25, 38, 0.95)); }
+    .mini-card.good { border-left: 4px solid var(--accent-green); background: linear-gradient(90deg, rgba(52, 211, 153, 0.12), rgba(19, 25, 38, 0.95)); }
+    .mini-card.info { border-left: 4px solid var(--accent-cyan); }
+    .mini-card-head { font-size: 14px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .mini-card-desc { font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+
+    /* 進度條統計（供未來如工作記憶負載等題材複用） */
+    .stat-row { margin-bottom: 12px; }
+    .stat-row:last-child { margin-bottom: 0; }
+    .stat-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+    .stat-track { height: 10px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .stat-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    /* 底部品牌與動態波形 */
+    .stage-footer {
+      position: absolute;
+      bottom: 24px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 15;
+    }
+    .brand-pill { font-size: 11.5px; font-weight: 700; color: rgba(255, 255, 255, 0.55); letter-spacing: 0.06em; }
+    .waveform { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+    .wave-bar { width: 3px; background: var(--accent-cyan); border-radius: 99px; opacity: 0.75; animation: wavePulse 0.9s ease-in-out infinite alternate; }
+    .stage-wrapper.paused .wave-bar { animation-play-state: paused; height: 4px !important; }
+
+    /* 安全區紅框 */
+    .safe-zone-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 30; display: none; }
+    .safe-zone-overlay.active { display: block; }
+    .sz-right {
+      position: absolute; right: 0; top: 42%; bottom: 16%; width: 68px;
+      background: rgba(239, 68, 68, 0.22); border-left: 1.5px dashed rgba(239, 68, 68, 0.8);
+      display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fecaca; writing-mode: vertical-rl;
+    }
+    .sz-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 16%;
+      background: rgba(239, 68, 68, 0.22); border-top: 1.5px dashed rgba(239, 68, 68, 0.8);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fecaca;
+    }
+
+    /* ================= 右側控制台 ================= */
+    .control-panel {
+      width: 360px;
+      max-height: min(94vh, 860px);
+      background: #101520;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .control-panel.hidden { display: none; }
+
+    .top-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+    }
+
+    .back-link {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .badge-time {
+      font-family: var(--font-mono); font-size: 12px; padding: 3px 8px;
+      border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan);
+    }
+
+    .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05); color: #f8fafc; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.18s ease; font-family: var(--font-sans);
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn.primary { background: var(--accent-cyan); color: #04101c; border-color: var(--accent-cyan); }
+    .btn.active-toggle { background: rgba(52, 211, 153, 0.2); border-color: var(--accent-green); color: var(--accent-green); }
+
+    .script-box {
+      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px; padding: 13px;
+    }
+    .script-label { font-size: 11.5px; color: var(--accent-amber); font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .script-text { font-size: 14px; line-height: 1.65; color: #e2e8f0; }
+
+    .scene-list { display: flex; flex-direction: column; gap: 6px; }
+    .scene-item {
+      padding: 8px 10px; border-radius: 8px; font-size: 12.5px; color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.03); cursor: pointer; display: flex; justify-content: space-between;
+      border: 1px solid transparent;
+    }
+    .scene-item.active { color: #ffffff; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); font-weight: 700; }
+
+    .shortcut-hint { font-size: 11.5px; color: var(--text-sub); line-height: 1.7; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px; }
+    kbd { display: inline-block; padding: 1px 5px; font-family: var(--font-mono); font-size: 11px; background: rgba(255, 255, 255, 0.12); border-radius: 4px; color: #ffffff; }
+
+    .floating-restore-btn { position: fixed; top: 16px; right: 16px; z-index: 50; display: none; }
+    .floating-restore-btn.show { display: block; }
+
+    @keyframes fadeSlideDown { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeSlideUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes slideInRight { to { opacity: 1; transform: translateX(0); } }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    @keyframes wavePulse { 0% { height: 4px; } 100% { height: 20px; } }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; overflow-y: auto; height: auto; }
+      .stage-wrapper { height: auto; width: min(94vw, 420px); }
+      .control-panel { width: min(94vw, 420px); max-height: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage-wrapper paused" id="stageWrapper">
+    <div class="stage-bg-grid"></div>
+    <div class="stage-glow glow-top" id="glowTop"></div>
+    <div class="stage-glow glow-bottom" id="glowBottom"></div>
+    <div class="progress-bar-container" id="progressBar"></div>
+    <div class="scene-container" id="sceneContainer">
+      <div style="text-align:center;color:#94a3b8;font-size:14px;">正在載入分鏡資料...</div>
+    </div>
+    <div class="stage-footer">
+      <div class="brand-pill" id="brandPill">地山教育</div>
+      <div class="waveform" id="waveform"></div>
+    </div>
+    <div class="safe-zone-overlay" id="safeZoneOverlay">
+      <div class="sz-right">按鈕遮擋區</div>
+      <div class="sz-bottom">Shorts / Reels 底部文案與字幕區</div>
+    </div>
+  </div>
+
+  <aside class="control-panel" id="controlPanel">
+    <div class="top-nav-row">
+      <a class="back-link" href="./index.html">← 返回頻道目錄</a>
+      <span class="badge-time" id="timeIndicator">00s / 00s</span>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn primary" id="btnPlayPause">▶ 開始自動播放</button>
+      <button class="btn" id="btnModeToggle">模式：自動時間軸</button>
+      <button class="btn" id="btnPrev">← 上一鏡</button>
+      <button class="btn" id="btnNext">下一鏡 →</button>
+      <button class="btn" id="btnSafeZone">顯示安全區 (S)</button>
+      <button class="btn" id="btnHidePanel">隱藏面板 (H)</button>
+    </div>
+
+    <div class="script-box">
+      <div class="script-label">
+        <span>🎙️ 本鏡同步配音稿</span>
+        <span id="sceneDurationLabel">--</span>
+      </div>
+      <div class="script-text" id="voiceoverText">載入中...</div>
+    </div>
+
+    <div class="scene-list" id="sceneList"></div>
+
+    <div class="shortcut-hint">
+      <strong>快捷鍵：</strong><br>
+      <kbd>Space</kbd> 手動換鏡 ／ 自動暫停繼續<br>
+      <kbd>←</kbd> <kbd>→</kbd> 切換分鏡　<kbd>R</kbd> 重播<br>
+      <kbd>S</kbd> 安全區紅框　<kbd>H</kbd> 隱藏控制台
+    </div>
+  </aside>
+
+  <button class="btn floating-restore-btn" id="btnRestorePanel">顯示控制台 (H)</button>
+
+  <script>
+    let SCENES = [];
+    let totalDurationMs = 0;
+    let currentIndex = 0;
+    let isAutoMode = true;
+    let isPlaying = false;
+    let sceneElapsed = 0;
+    let lastTimestamp = null;
+    let rafId = null;
+    let activeTimers = [];
+
+    const stageWrapper = document.getElementById("stageWrapper");
+    const sceneContainer = document.getElementById("sceneContainer");
+    const progressBar = document.getElementById("progressBar");
+    const glowTop = document.getElementById("glowTop");
+    const glowBottom = document.getElementById("glowBottom");
+    const voiceoverText = document.getElementById("voiceoverText");
+    const sceneDurationLabel = document.getElementById("sceneDurationLabel");
+    const timeIndicator = document.getElementById("timeIndicator");
+    const sceneList = document.getElementById("sceneList");
+    const brandPill = document.getElementById("brandPill");
+    const waveform = document.getElementById("waveform");
+    const safeZoneOverlay = document.getElementById("safeZoneOverlay");
+    const controlPanel = document.getElementById("controlPanel");
+
+    const btnPlayPause = document.getElementById("btnPlayPause");
+    const btnModeToggle = document.getElementById("btnModeToggle");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnSafeZone = document.getElementById("btnSafeZone");
+    const btnHidePanel = document.getElementById("btnHidePanel");
+    const btnRestorePanel = document.getElementById("btnRestorePanel");
+
+    // 底部波形初始化
+    for (let i = 0; i < 16; i++) {
+      const bar = document.createElement("div");
+      bar.className = "wave-bar";
+      bar.style.animationDuration = (0.45 + (i % 5) * 0.14) + "s";
+      bar.style.animationDelay = (i * 0.06) + "s";
+      waveform.appendChild(bar);
+    }
+
+    function clearActiveTimers() {
+      activeTimers.forEach(t => clearInterval(t));
+      activeTimers = [];
+    }
+
+    // 根據 JSON 積木渲染畫面
+    function renderBlock(block, blockIdx) {
+      if (block.type === "mac_chat") {
+        const rowsHtml = (block.rows || []).map((r, i) => {
+          const delay = r.delay ?? (0.3 + i * 0.55);
+          const bubbleCls = r.style === "answer" ? "answer" : r.style === "wrong" ? "wrong" : "";
+          let rightPart = "";
+          if (r.countTo !== undefined) {
+            rightPart = `<span class="big-num hl-green" data-count-to="${r.countTo}">0</span>`;
+          } else if (r.badgeText) {
+            const colorCls = r.style === "wrong" ? "hl-red" : "hl-green";
+            rightPart = `<span class="big-num ${colorCls}">${r.badgeText}</span>`;
+          }
+          return `
+            <div class="chat-row" style="animation-delay:${delay}s">
+              <div class="chat-label">${r.label || ""}</div>
+              <div class="chat-bubble ${bubbleCls}">
+                <span>${r.text || ""}</span>
+                ${rightPart}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        let guessHtml = "";
+        if (block.guessBox) {
+          guessHtml = `
+            <div class="guess-box">
+              <div>
+                <div style="font-size:12px;color:#94a3b8;">${block.guessBox.subtitle || ""}</div>
+                <div style="font-size:13.5px;font-weight:700;color:#fbbf24;margin-top:2px;">${block.guessBox.title || ""}</div>
+              </div>
+              <div class="guess-num" id="guessBox-${blockIdx}">?</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="mac-window">
+            <div class="mac-header">
+              <div class="mac-dots"><span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span></div>
+              <div class="mac-title">${block.windowTitle || "window.log"}</div>
+            </div>
+            <div class="mac-body">${rowsHtml}${guessHtml}</div>
+          </div>
+        `;
+      }
+
+      if (block.type === "terminal") {
+        return `
+          <div class="terminal-box">
+            <div class="mac-header">
+              <div class="mac-dots"><span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span></div>
+              <div class="mac-title">${block.windowTitle || "terminal.sh"}</div>
+            </div>
+            <div class="terminal-body" id="termTarget-${blockIdx}"></div>
+          </div>
+        `;
+      }
+
+      if (block.type === "cards") {
+        const itemsHtml = (block.items || []).map((item, i) => {
+          const delay = item.delay ?? (0.25 + i * 0.45);
+          return `
+            <div class="mini-card ${item.style || "info"}" style="animation-delay:${delay}s">
+              <div class="mini-card-head">${item.badge ? `<span>${item.badge}</span>` : ""}<span>${item.title || ""}</span></div>
+              <div class="mini-card-desc">${item.desc || ""}</div>
+            </div>
+          `;
+        }).join("");
+        return `<div class="split-cards">${itemsHtml}</div>`;
+      }
+
+      if (block.type === "stat_bars") {
+        const barsHtml = (block.bars || []).map(b => `
+          <div class="stat-row">
+            <div class="stat-head"><span>${b.label}</span><span style="color:${b.color || "#38bdf8"}">${b.valueText || (b.value + "%")}</span></div>
+            <div class="stat-track"><div class="stat-fill" data-target-width="${b.value}%" style="background:${b.color || "#38bdf8"}"></div></div>
+          </div>
+        `).join("");
+        return `
+          <div class="mac-window">
+            <div class="mac-header">
+              <div class="mac-dots"><span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span></div>
+              <div class="mac-title">${block.windowTitle || "metrics.sys"}</div>
+            </div>
+            <div class="mac-body">${barsHtml}</div>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    function runPostRenderAnimations(scene) {
+      // 1. 數字滾動
+      sceneContainer.querySelectorAll("[data-count-to]").forEach(el => {
+        const target = parseInt(el.dataset.countTo, 10);
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 18));
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 35);
+        activeTimers.push(timer);
+      });
+
+      // 2. 進度條動畫
+      requestAnimationFrame(() => {
+        sceneContainer.querySelectorAll("[data-target-width]").forEach(el => {
+          el.style.width = el.dataset.targetWidth;
+        });
+      });
+
+      // 3. 積木專屬動態（終端機打字機 & 亂猜數字條）
+      (scene.blocks || []).forEach((block, blockIdx) => {
+        if (block.type === "terminal" && block.lines) {
+          const target = document.getElementById(`termTarget-${blockIdx}`);
+          if (!target) return;
+          let lineIdx = 0, charIdx = 0, currentDiv = null;
+          const cursor = document.createElement("span");
+          cursor.className = "term-cursor";
+
+          const timer = setInterval(() => {
+            if (!document.body.contains(target) || lineIdx >= block.lines.length) {
+              clearInterval(timer);
+              return;
+            }
+            const lineObj = block.lines[lineIdx];
+            if (!currentDiv) {
+              currentDiv = document.createElement("div");
+              currentDiv.className = "term-line";
+              currentDiv.style.color = lineObj.color || "#f8fafc";
+              target.appendChild(currentDiv);
+            }
+            if (charIdx < lineObj.text.length) {
+              if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
+              currentDiv.textContent += lineObj.text[charIdx];
+              currentDiv.appendChild(cursor);
+              charIdx++;
+            } else {
+              lineIdx++; charIdx = 0; currentDiv = null;
+            }
+          }, block.speedMs || 28);
+          activeTimers.push(timer);
+        }
+
+        if (block.type === "mac_chat" && block.guessBox && block.guessBox.sequence) {
+          const el = document.getElementById(`guessBox-${blockIdx}`);
+          if (!el) return;
+          const seq = block.guessBox.sequence;
+          let idx = 0;
+          const timer = setInterval(() => {
+            if (!document.body.contains(el)) { clearInterval(timer); return; }
+            el.textContent = seq[idx];
+            el.style.color = seq[idx].includes("✓") ? "#34d399" : "#fbbf24";
+            idx++;
+            if (idx >= seq.length) clearInterval(timer);
+          }, block.guessBox.intervalMs || 360);
+          activeTimers.push(timer);
+        }
+      });
+    }
+
+    function updateProgressVisual() {
+      if (!SCENES.length) return;
+      const segs = progressBar.querySelectorAll(".progress-seg");
+      const curScene = SCENES[currentIndex];
+      const pct = Math.min(100, (sceneElapsed / curScene.duration) * 100);
+
+      segs.forEach((seg, idx) => {
+        const fill = seg.querySelector(".progress-fill");
+        if (idx < currentIndex) { seg.classList.add("done"); fill.style.width = "100%"; }
+        else if (idx === currentIndex) { seg.classList.remove("done"); fill.style.width = isAutoMode ? `${pct}%` : "100%"; }
+        else { seg.classList.remove("done"); fill.style.width = "0%"; }
+      });
+
+      const passedBefore = SCENES.slice(0, currentIndex).reduce((a, b) => a + b.duration, 0);
+      const curSec = Math.floor((passedBefore + (isAutoMode ? sceneElapsed : 0)) / 1000);
+      const totSec = Math.round(totalDurationMs / 1000);
+      timeIndicator.textContent = `${String(curSec).padStart(2, "0")}s / ${totSec}s`;
+    }
+
+    function renderScene(index) {
+      clearActiveTimers();
+      const s = SCENES[index];
+      glowTop.style.background = s.glowTop || "#38bdf8";
+      glowBottom.style.background = s.glowBottom || "#a78bfa";
+
+      const blocksHtml = (s.blocks || []).map((b, i) => renderBlock(b, i)).join("");
+      sceneContainer.innerHTML = `
+        <div class="scene-tag ${s.tagColor || ""}">${s.tag || ""}</div>
+        <h1 class="scene-title">${s.title || ""}</h1>
+        ${blocksHtml}
+      `;
+
+      voiceoverText.textContent = s.voiceover || "";
+      sceneDurationLabel.textContent = `${(s.duration / 1000).toFixed(1).replace(".0", "")} 秒`;
+
+      sceneList.querySelectorAll(".scene-item").forEach((el, idx) => {
+        el.classList.toggle("active", idx === index);
+      });
+
+      runPostRenderAnimations(s);
+      updateProgressVisual();
+    }
+
+    function goToScene(index) {
+      if (!SCENES.length) return;
+      currentIndex = Math.max(0, Math.min(SCENES.length - 1, index));
+      sceneElapsed = 0;
+      lastTimestamp = null;
+      renderScene(currentIndex);
+    }
+
+    function tick(timestamp) {
+      if (!isPlaying || !isAutoMode) return;
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const delta = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+      sceneElapsed += delta;
+
+      const curScene = SCENES[currentIndex];
+      if (sceneElapsed >= curScene.duration) {
+        if (currentIndex < SCENES.length - 1) {
+          goToScene(currentIndex + 1);
+        } else {
+          sceneElapsed = curScene.duration;
+          updateProgressVisual();
+          pausePlayback();
+          btnPlayPause.textContent = "↻ 從頭重播";
+          return;
+        }
+      } else {
+        updateProgressVisual();
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startPlayback() {
+      if (!SCENES.length) return;
+      if (currentIndex === SCENES.length - 1 && sceneElapsed >= SCENES[currentIndex].duration) {
+        goToScene(0);
+      }
+      isPlaying = true;
+      lastTimestamp = null;
+      stageWrapper.classList.remove("paused");
+      btnPlayPause.textContent = "⏸ 暫停播放";
+      if (isAutoMode) rafId = requestAnimationFrame(tick);
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      stageWrapper.classList.add("paused");
+      if (rafId) cancelAnimationFrame(rafId);
+      btnPlayPause.textContent = "▶ 繼續播放";
+    }
+
+    function togglePlayPause() { isPlaying ? pausePlayback() : startPlayback(); }
+
+    function toggleMode() {
+      isAutoMode = !isAutoMode;
+      if (isAutoMode) {
+        btnModeToggle.textContent = "模式：自動時間軸";
+        btnModeToggle.classList.remove("active-toggle");
+        if (isPlaying) { lastTimestamp = null; rafId = requestAnimationFrame(tick); }
+      } else {
+        btnModeToggle.textContent = "模式：手動配音(空白鍵)";
+        btnModeToggle.classList.add("active-toggle");
+        if (rafId) cancelAnimationFrame(rafId);
+        stageWrapper.classList.remove("paused");
+      }
+      updateProgressVisual();
+    }
+
+    function toggleSafeZone() {
+      const on = safeZoneOverlay.classList.toggle("active");
+      btnSafeZone.classList.toggle("active-toggle", on);
+      btnSafeZone.textContent = on ? "關閉安全區 (S)" : "顯示安全區 (S)";
+    }
+
+    function togglePanel() {
+      const hidden = controlPanel.classList.toggle("hidden");
+      btnRestorePanel.classList.toggle("show", hidden);
+    }
+
+    btnPlayPause.addEventListener("click", () => { if (!isAutoMode) toggleMode(); togglePlayPause(); });
+    btnModeToggle.addEventListener("click", toggleMode);
+    btnPrev.addEventListener("click", () => goToScene(currentIndex - 1));
+    btnNext.addEventListener("click", () => goToScene(currentIndex < SCENES.length - 1 ? currentIndex + 1 : 0));
+    btnSafeZone.addEventListener("click", toggleSafeZone);
+    btnHidePanel.addEventListener("click", togglePanel);
+    btnRestorePanel.addEventListener("click", togglePanel);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!isAutoMode) goToScene(currentIndex < SCENES.length - 1 ? currentIndex + 1 : 0);
+        else togglePlayPause();
+      } else if (e.code === "ArrowRight") goToScene(currentIndex + 1);
+      else if (e.code === "ArrowLeft") goToScene(currentIndex - 1);
+      else if (e.key === "r" || e.key === "R") { goToScene(0); if (isAutoMode) startPlayback(); }
+      else if (e.key === "s" || e.key === "S") toggleSafeZone();
+      else if (e.key === "h" || e.key === "H") togglePanel();
+    });
+
+    async function boot() {
+      const params = new URLSearchParams(window.location.search);
+      let epId = params.get("ep");
+
+      try {
+        if (!epId) {
+          const mRes = await fetch(`./manifest.json?t=${Date.now()}`);
+          if (mRes.ok) {
+            const list = await mRes.json();
+            if (list.length > 0) epId = list[0].id;
+          }
+        }
+        if (!epId) throw new Error("未指定單集代碼 (?ep=...)");
+
+        const res = await fetch(`./episodes/${encodeURIComponent(epId)}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`找不到 episodes/${epId}.json`);
+        const data = await res.json();
+
+        document.title = `${data.meta?.title || epId}｜9:16 播放器`;
+        brandPill.textContent = data.meta?.brand || `地山教育｜${data.meta?.channel || "認知除錯"}`;
+        SCENES = data.scenes || [];
+        totalDurationMs = SCENES.reduce((acc, s) => acc + (s.duration || 5000), 0);
+
+        progressBar.innerHTML = SCENES.map(() => `<div class="progress-seg"><div class="progress-fill"></div></div>`).join("");
+        sceneList.innerHTML = SCENES.map((s, idx) => `
+          <div class="scene-item" data-idx="${idx}">
+            <span>${s.shortTitle || `第 ${idx + 1} 鏡`}</span>
+            <span>${(s.duration / 1000).toFixed(1).replace(".0", "")}s</span>
+          </div>
+        `).join("");
+
+        sceneList.querySelectorAll(".scene-item").forEach(item => {
+          item.addEventListener("click", () => goToScene(parseInt(item.dataset.idx, 10)));
+        });
+
+        renderScene(0);
+      } catch (err) {
+        sceneContainer.innerHTML = `
+          <div style="text-align:center;color:#fb7185;font-size:14px;line-height:1.8;">
+            <strong>載入失敗</strong><br>${err.message}<br>
+            <a href="./index.html" style="color:#38bdf8;">返回頻道目錄</a>
+          </div>
+        `;
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
