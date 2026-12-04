@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "title": "知道和做到？做到和不自覺做到！陳述性與程序性記憶的真正差異",
+    "channel": "認知除錯",
+    "brand": "地山教育｜認知除錯",
+    "theme": "editorial-ppt",
+    "defaultRatio": "16x9",
+    "transition": "slide",
+    "duration": "96s",
+    "date": "2026-12-04",
+    "accent": "#d97706"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "shortTitle": "1. 破題：真正的學習分水嶺",
+      "chapter": "序章",
+      "duration": 8500,
+      "glowTop": "#f59e0b",
+      "glowBottom": "#ef4444",
+      "tag": "破解常見科普誤讀",
+      "tagColor": "red",
+      "title": "「知道」與「做到」<br>並不是<span class=\"hl-red\">真正的分水嶺</span>",
+      "voiceover": "科普常說知道是陳述性記憶、做到是程序性記憶。但真正的分水嶺，其實是刻意做到與不自覺做到。",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "style": "bad",
+              "badge": "誤讀",
+              "title": "「知道」＝陳述性記憶 ／「做到」＝程序性記憶",
+              "desc": "過度簡化技能習得歷程，忽略了最耗腦力的過渡階段。",
+              "delay": 0.25,
+              "mark": "strike",
+              "markDelayMs": 1900,
+              "dimAfterMs": 2600
+            },
+            {
+              "style": "good",
+              "badge": "真相 ✓",
+              "title": "真正的轉折：「刻意做到」➔「不自覺做到」",
+              "desc": "唯有在低專注度下仍能穩定輸出，才算建立程序性記憶。",
+              "delay": 2.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "shortTitle": "2. 本片三個核心問題",
+      "chapter": "序章・導覽",
+      "layout": "center",
+      "duration": 8000,
+      "glowTop": "#eab308",
+      "glowBottom": "#38bdf8",
+      "tag": "三個關鍵問題",
+      "tagColor": "amber",
+      "title": "一次釐清<span class=\"hl-amber\">知識與記憶</span>的結構盲點",
+      "voiceover": "這支影片要釐清三件事：方法論跟方法差在哪、做到了為何不算程序性記憶，以及兩大現場病灶。",
+      "blocks": [
+        {
+          "type": "agenda_check",
+          "doneCount": 0,
+          "activeIndex": 0,
+          "items": [
+            {
+              "title": "「方法論」與「方法」到底差在哪裡？",
+              "answer": "釐清 Why（原理與目標）與 How（操作步驟與手感）"
+            },
+            {
+              "title": "為什麼「做到了」，還不算「程序性記憶」？"
+            },
+            {
+              "title": "怎麼診斷「高分低能」與「臨場失常」？"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "shortTitle": "3. 方法論不是更細的技巧",
+      "chapter": "第一章・方法論與方法",
+      "duration": 9000,
+      "glowTop": "#eab308",
+      "glowBottom": "#0284c7",
+      "tag": "範疇釐清｜方法論（Why）",
+      "tagColor": "amber",
+      "title": "方法論不是<span class=\"hl-red\">細微技巧</span><br>而是<span class=\"hl-amber\">目標與因果原理</span>",
+      "voiceover": "很多人把老師傅對油溫火候的直覺稱為方法論，這其實是誤解。方法論是上位理論，管目標與底層原理。",
+      "blocks": [
+        {
+          "type": "evidence_card",
+          "source": "知識結構定義｜Methodology（方法論）",
+          "quote": "方法論是「關於方法的理論」，包含兩大核心：目標狀態的規格定義，以及背後的底層科學原理與因果鏈。懂了 Why，環境一變才能自己推導新方法。",
+          "highlight": "目標狀態的規格定義，以及背後的底層科學原理與因果鏈"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "shortTitle": "4. 方法、手感與方法論拆解",
+      "chapter": "第一章・方法論與方法",
+      "duration": 8500,
+      "glowTop": "#0284c7",
+      "glowBottom": "#10b981",
+      "tag": "三個層次別再搞混",
+      "tagColor": "",
+      "title": "專家的直覺微調<br>本質上仍是<span class=\"hl-cyan\">高階方法</span>",
+      "voiceover": "像料理看火候、解題抓手感，在心理學上屬於熟練後的內隱技巧，依然是回答「怎麼做」的高階方法。",
+      "blocks": [
+        {
+          "type": "word_chunk",
+          "windowTitle": "knowledge_layers.sys",
+          "splitDelayMs": 900,
+          "chunks": [
+            {
+              "text": "方法論",
+              "sub": "Why・原理與目標",
+              "style": "focus"
+            },
+            {
+              "text": "標準方法",
+              "sub": "How・SOP 步驟",
+              "style": "normal"
+            },
+            {
+              "text": "專家手感",
+              "sub": "仍是高階方法！",
+              "style": "trap"
+            }
+          ],
+          "caption": "方法論決定方向與依據，方法與精熟手感都負責落實操作"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "shortTitle": "5. 做到≠程序性記憶",
+      "chapter": "第二章・記憶系統盲點",
+      "duration": 9000,
+      "glowTop": "#ef4444",
+      "glowBottom": "#f59e0b",
+      "tag": "大腦運作真相",
+      "tagColor": "red",
+      "title": "剛學會就<span class=\"hl-amber\">做到了</span><br>其實還在<span class=\"hl-red\">陳述性記憶</span>",
+      "voiceover": "無論方法論還是步驟，剛學時全存在陳述性記憶裡。看著食譜或公式做對，其實是靠前額葉硬撐控制。",
+      "blocks": [
+        {
+          "type": "mac_chat",
+          "windowTitle": "memory_trace.log",
+          "rows": [
+            {
+              "label": "📖 初始儲存位置（方法論 ＋ 方法 SOP）",
+              "text": "全數儲存在<span class=\"hl-cyan\">陳述性記憶</span>（海馬迴提取文字規則）",
+              "style": "normal",
+              "delay": 0.3
+            },
+            {
+              "label": "⚠️ 看步驟「物理上做到了」",
+              "text": "靠<span class=\"hl-red\">前額葉＋工作記憶</span>高專注刻意控制，絕非程序性記憶",
+              "style": "wrong",
+              "badgeText": "✕",
+              "delay": 1.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "shortTitle": "6. 技能習得三階段模型",
+      "chapter": "第三章・技能習得三階段",
+      "duration": 9500,
+      "glowTop": "#f59e0b",
+      "glowBottom": "#10b981",
+      "tag": "ACT-R × 技能習得三階段",
+      "tagColor": "amber",
+      "title": "大腦移交控制權<br>必須走過<span class=\"hl-green\">三個階段</span>",
+      "voiceover": "依安德森的技能習得模型，從認知期的知道、聯結期的刻意做到，練到自動化期才交給基底核與小腦。",
+      "blocks": [
+        {
+          "type": "flow_steps",
+          "windowTitle": "three_stages.svg",
+          "stepIntervalMs": 1350,
+          "nodes": [
+            {
+              "label": "1. 認知期｜知道（陳述性記憶）",
+              "sub": "聽懂原理與文字步驟，注意力負荷低至中",
+              "status": "info"
+            },
+            {
+              "label": "2. 聯結期｜刻意做到（工作記憶滿載）",
+              "sub": "全神貫注盯步驟，易隧道視野、遇干擾即斷線",
+              "status": "warn",
+              "mark": "crack",
+              "markDelayMs": 2900
+            },
+            {
+              "label": "3. 自動化期｜不自覺做到（程序性記憶）",
+              "sub": "移交基底核與小腦，低專注仍穩輸出 ✓",
+              "status": "good"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "shortTitle": "7. 注意力負荷與自動化曲線",
+      "chapter": "第三章・記憶系統轉換",
+      "duration": 8500,
+      "glowTop": "#dc2626",
+      "glowBottom": "#059669",
+      "tag": "真正的系統交接點",
+      "tagColor": "green",
+      "title": "從<span class=\"hl-red\">滿載硬控</span>到<span class=\"hl-green\">釋放算力</span><br>發生在第二與第三階段",
+      "voiceover": "在刻意做到階段，工作記憶幾乎滿載；唯有穩定反覆練習進入自動化，大腦算力才會被真正釋放出來。",
+      "blocks": [
+        {
+          "type": "curve_chart",
+          "windowTitle": "cognitive_load_shift.svg",
+          "xTicks": [
+            "1. 認知期",
+            "2. 聯結期",
+            "3. 自動化期"
+          ],
+          "curves": [
+            {
+              "label": "工作記憶負荷",
+              "color": "#dc2626",
+              "points": [
+                45,
+                95,
+                18
+              ],
+              "endBadge": "18%"
+            },
+            {
+              "label": "程序性自動化",
+              "color": "#059669",
+              "points": [
+                10,
+                35,
+                92
+              ],
+              "endBadge": "92%"
+            }
+          ],
+          "caption": "※ 示意趨勢：神經迴路髓鞘化後，控制權由前額葉移交深層腦區"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "shortTitle": "8. 跨章節進度回顧",
+      "chapter": "進度檢核",
+      "layout": "center",
+      "duration": 8000,
+      "glowTop": "#10b981",
+      "glowBottom": "#eab308",
+      "tag": "前兩題已釐清",
+      "tagColor": "green",
+      "title": "最後一步：用這套框架<span class=\"hl-amber\">診斷現場病灶</span>",
+      "voiceover": "釐清了知識層次與記憶轉換後，就能精準看懂教育現場最常見的兩大問題：高分低能與臨場失常。",
+      "blocks": [
+        {
+          "type": "agenda_check",
+          "doneCount": 2,
+          "activeIndex": 2,
+          "items": [
+            {
+              "title": "「方法論」與「方法」到底差在哪裡？",
+              "answer": "方法論管 Why（原理目標），方法與手感都屬 How"
+            },
+            {
+              "title": "為什麼「做到了」，還不算「程序性記憶」？",
+              "answer": "刻意做到仍在耗前額葉，低專注仍穩做才算自動化"
+            },
+            {
+              "title": "怎麼診斷「高分低能」與「臨場失常」？",
+              "answer": "把知識結構與記憶光譜交叉比對，立刻現形"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "shortTitle": "9. 交叉診斷兩大教育病灶",
+      "chapter": "第四章・兩大現場病灶",
+      "duration": 9500,
+      "glowTop": "#dc2626",
+      "glowBottom": "#059669",
+      "tag": "四象限診斷圖",
+      "tagColor": "red",
+      "title": "跳過原理會<span class=\"hl-amber\">僵化</span><br>停在刻意會<span class=\"hl-red\">臨場崩潰</span>",
+      "voiceover": "沒學方法論卻刷題刷到自動化，會不知而行、無法遷移；只停在刻意做到，進考場一緊張就過載崩潰。",
+      "blocks": [
+        {
+          "type": "quadrant_matrix",
+          "windowTitle": "diagnosis_matrix.svg",
+          "xLabel": "知識結構（缺方法論 ➔ 懂方法論）",
+          "yLabel": "執行階段（刻意 ➔ 自動化）",
+          "quadrants": [
+            {
+              "pos": "tl",
+              "title": "病灶一：高分低能",
+              "sub": "缺原理卻刷到自動化",
+              "color": "#d97706"
+            },
+            {
+              "pos": "tr",
+              "title": "✓ 真正精熟遷移",
+              "sub": "懂原理＋不自覺做到",
+              "color": "#059669"
+            },
+            {
+              "pos": "bl",
+              "title": "盲目死背套路",
+              "sub": "又卡又容易忘記",
+              "color": "#71717a"
+            },
+            {
+              "pos": "br",
+              "title": "病灶二：臨場失常",
+              "sub": "停在刻意・高壓過載",
+              "color": "#dc2626"
+            }
+          ],
+          "highlightPos": "br",
+          "shiftToPos": "tr",
+          "caption": "完整訓練目標：懂原理後，再將「刻意做到」推進到「不自覺做到」"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "shortTitle": "10. 為何高壓考場會突然空白",
+      "chapter": "第四章・臨場崩潰機制",
+      "duration": 8500,
+      "glowTop": "#dc2626",
+      "glowBottom": "#0284c7",
+      "tag": "病灶二解剖｜假性精熟",
+      "tagColor": "",
+      "title": "平時做對不代表學會<br>一進考場<span class=\"hl-red\">算力直接爆表</span>",
+      "voiceover": "平時靠百分之百專注硬撐做對，上考場焦慮一擠進工作記憶就中斷；唯有內化成程序性記憶才能穩住。",
+      "blocks": [
+        {
+          "type": "energy_split",
+          "windowTitle": "exam_overload.svg",
+          "leftLabel": "前額葉耗能（焦慮＋硬記步驟）",
+          "rightLabel": "高階思考與應變",
+          "leftColor": "#dc2626",
+          "rightColor": "#0284c7",
+          "showPulse": true,
+          "startRatio": 0.85,
+          "endRatio": 0.18,
+          "transitionDelayMs": 1700,
+          "leftBubbles": [
+            "考場焦慮",
+            "刻意背步驟",
+            "前額葉過載"
+          ],
+          "rightBubbles": [
+            "策略判斷",
+            "變形題應變",
+            "高維度創造"
+          ],
+          "caption": "停在「刻意做到」：焦慮一擠入，步驟立刻中斷...",
+          "endCaption": "內化為「不自覺做到」：釋放珍貴大腦算力給高階思考 ✓"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "shortTitle": "11. 結語：三步驟完整訓練閉環",
+      "chapter": "結語・行動架構",
+      "duration": 9000,
+      "glowTop": "#059669",
+      "glowBottom": "#eab308",
+      "tag": "一套完整的學習路徑",
+      "tagColor": "green",
+      "title": "先建<span class=\"hl-amber\">方法論</span>、再搭<span class=\"hl-cyan\">方法</span><br>最後練到<span class=\"hl-green\">不自覺做到</span>",
+      "voiceover": "好的學習先用方法論打底，再用方法鷹架降低負荷，靠穩定實踐內化。你最常卡在哪一關？留言跟我說。",
+      "blocks": [
+        {
+          "type": "retro_table",
+          "title": "從「知道」到「不自覺做到」三步架構",
+          "badge": "3 STEPS",
+          "stepMs": 480,
+          "rows": [
+            {
+              "label": "1. 建立方法論：掌握目標規格與因果原理",
+              "value": "Why",
+              "status": "amber"
+            },
+            {
+              "label": "2. 運用方法鷹架：降低「刻意做到」認知負荷",
+              "value": "How",
+              "status": ""
+            },
+            {
+              "label": "3. 穩定反覆實踐：內化為程序性記憶釋放算力",
+              "value": "自動化 ✓",
+              "status": "ok",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
