@@ -1,0 +1,72 @@
+name: Auto Update Plugins Manifest
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'themes/**'
+      - 'blocks/**'
+      - '.github/workflows/update-plugins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-plugins-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan themes/ and blocks/ to generate plugins-manifest.json
+        run: |
+          python3 - <<'EOF'
+          import os, re, json, glob
+
+          themes = []
+          for path in sorted(glob.glob("themes/*.css")):
+              theme_id = os.path.splitext(os.path.basename(path))[0]
+              with open(path, "r", encoding="utf-8") as f:
+                  head = "".join(f.readlines()[:15])
+              m_label = re.search(r"@theme-label:\s*(.+?)\s*\*/", head)
+              m_light = re.search(r"@theme-light:\s*(true|false)", head, re.I)
+              m_trans = re.search(r"@theme-transition:\s*(slide|fade)", head, re.I)
+              themes.append({
+                  "id": theme_id,
+                  "label": m_label.group(1).strip() if m_label else f"🎨 主題：{theme_id} (T)",
+                  "light": (m_light.group(1).lower() == "true") if m_light else False,
+                  "transition": m_trans.group(1).lower() if m_trans else "fade",
+                  "file": path.replace("\\", "/")
+              })
+
+          # 排序優先權：pixel-retro -> editorial-ppt -> 其他按檔名
+          theme_priority = {"pixel-retro": 0, "editorial-ppt": 1}
+          themes.sort(key=lambda t: (theme_priority.get(t["id"], 99), t["id"]))
+
+          block_files = [p.replace("\\", "/") for p in sorted(glob.glob("blocks/*.js"))]
+          # 確保 core-blocks.js 最先載入，其餘客製外掛依序載入
+          def block_sort_key(p):
+              name = os.path.basename(p)
+              if name == "core-blocks.js":
+                  return (0, name)
+              if name == "custom-blocks.js":
+                  return (2, name)
+              return (1, name)
+          block_files.sort(key=block_sort_key)
+
+          manifest = {
+              "themes": themes,
+              "blocks": block_files
+          }
+          with open("plugins-manifest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+          print("Generated plugins-manifest.json:", json.dumps(manifest, ensure_ascii=False))
+          EOF
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugins-manifest.json
+          git diff --staged --quiet || (git commit -m "chore: auto-update plugins-manifest.json" && git push)
