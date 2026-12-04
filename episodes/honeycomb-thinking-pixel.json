@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "title": "別把分數全押在單線背誦：用「蜂巢思維」打造不斷鏈的知識網",
+    "channel": "思維框架",
+    "brand": "地山教育｜思維框架",
+    "theme": "pixel-retro",
+    "defaultRatio": "9x16",
+    "duration": "48s",
+    "date": "2026-12-04",
+    "accent": "#facc15"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "shortTitle": "1. 單籃風險：死背一晃全倒",
+      "navLabel": "單籃風險",
+      "bgColor": "#5c4636",
+      "duration": 7500,
+      "glowTop": "#facc15",
+      "glowBottom": "#ef4444",
+      "tag": "考場風險｜蛋全放同一籃",
+      "tagColor": "red",
+      "title": "別把考場分數<br>全押在<span class=\"hl-amber\">單線背誦</span>",
+      "voiceover": "只照單一目錄順序死背步驟，就像把所有蛋放進同一個籃子，考題稍微一晃就全倒。",
+      "blocks": [
+        {
+          "type": "pixel_stage",
+          "preset": "shake_basket",
+          "skyColor": "#2c3545",
+          "groundColor": "#3f2e22",
+          "basketLabel": "單線死背",
+          "badges": [
+            {
+              "text": "忘了一個關鍵點",
+              "color": "yellow",
+              "delayMs": 550
+            },
+            {
+              "text": "整條路徑崩盤！",
+              "color": "red",
+              "delayMs": 1400
+            }
+          ],
+          "caption": "固定起點逐層背誦，只要漏掉一環整題立刻卡死"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "shortTitle": "2. 診斷兩端學習失衡",
+      "navLabel": "兩端陷阱",
+      "bgColor": "#1f4232",
+      "duration": 8500,
+      "glowTop": "#facc15",
+      "glowBottom": "#34d399",
+      "tag": "學習診斷｜僵化 vs 失控",
+      "tagColor": "",
+      "title": "死背太容易斷<br>亂發散又<span class=\"hl-amber\">容易過載</span>",
+      "voiceover": "線性背誦太僵化，但漫無目的亂連筆記又會資訊過載。要平衡兩端，就得靠蜂巢思維。",
+      "blocks": [
+        {
+          "type": "retro_table",
+          "title": "三種知識結構風險盤點",
+          "badge": "CHECK",
+          "stepMs": 520,
+          "rows": [
+            {
+              "label": "傳統線性背誦（單一起點目錄）",
+              "value": "一斷全崩",
+              "status": "warn",
+              "highlight": true
+            },
+            {
+              "label": "無邊界發散連結（沒目標約束）",
+              "value": "過載漂移",
+              "status": "amber"
+            },
+            {
+              "label": "蜂巢思維（定目標＋多路咬合）",
+              "value": "高容錯 ✓",
+              "status": "ok",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "shortTitle": "3. 外層定界＋內層分散多籃",
+      "navLabel": "分散多路",
+      "bgColor": "#1e3a5f",
+      "duration": 8000,
+      "glowTop": "#38bdf8",
+      "glowBottom": "#22c55e",
+      "tag": "蜂巢結構｜雙層治理",
+      "tagColor": "green",
+      "title": "先畫<span class=\"hl-amber\">目標圍欄</span><br>把知識分散到多入口",
+      "voiceover": "外層先鎖定目標範圍不亂漂移，內層從你最懂的點切入，把原理、機制跟應用分散裝籃。",
+      "blocks": [
+        {
+          "type": "pixel_stage",
+          "preset": "split_baskets",
+          "skyColor": "#1e3a5f",
+          "groundColor": "#27374d",
+          "basketLabels": [
+            "底層公理",
+            "運作機制",
+            "應用情境"
+          ],
+          "badges": [
+            {
+              "text": "外層：先鎖目標邊界",
+              "color": "yellow",
+              "delayMs": 500
+            },
+            {
+              "text": "內層：多入口動態切入",
+              "color": "green",
+              "delayMs": 1300
+            }
+          ],
+          "caption": "不必硬從第一章死背，從最易掛鉤的節點展開立體網格"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "shortTitle": "4. 斷鏈容錯：相鄰路徑推回",
+      "navLabel": "網狀重建",
+      "bgColor": "#334155",
+      "duration": 8500,
+      "glowTop": "#34d399",
+      "glowBottom": "#38bdf8",
+      "tag": "高容錯核心｜多路徑重建",
+      "tagColor": "green",
+      "title": "就算忘了一條公式<br><span class=\"hl-green\">走鄰路照樣推回來</span>",
+      "voiceover": "把縱向原理跟橫向因果咬合成網格，考場就算突然忘掉單一公式，也能從公理現場推回。",
+      "blocks": [
+        {
+          "type": "network_graph",
+          "windowTitle": "honeycomb_mesh.svg",
+          "centerLabel": "基礎力學",
+          "nodes": [
+            {
+              "label": "底層公理",
+              "color": "#38bdf8"
+            },
+            {
+              "label": "記憶公式",
+              "color": "#fb7185"
+            },
+            {
+              "label": "因果機制",
+              "color": "#34d399"
+            },
+            {
+              "label": "對立反例",
+              "color": "#fbbf24"
+            },
+            {
+              "label": "生活現象",
+              "color": "#a78bfa"
+            }
+          ],
+          "crossLinks": true,
+          "faultIndex": 1,
+          "caption": "考場突然忘記「記憶公式」這條直達路...",
+          "faultCaption": "蜂巢多路徑咬合：從「底層公理」繞路反推重建 ✓"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "shortTitle": "5. 考題設路障也能靈活繞道",
+      "navLabel": "靈活繞道",
+      "bgColor": "#4c3b4d",
+      "duration": 7500,
+      "glowTop": "#a78bfa",
+      "glowBottom": "#34d399",
+      "tag": "實戰優勢｜變形題通關",
+      "tagColor": "",
+      "title": "遇到素養變形路障<br>直接<span class=\"hl-green\">切上備援路線</span>",
+      "voiceover": "當考卷故意改條件設路障，死背的人只能原地停住，擁有蜂巢網格的人照樣繞道通關。",
+      "blocks": [
+        {
+          "type": "pixel_stage",
+          "preset": "maze_walk",
+          "skyColor": "#2d2638",
+          "groundColor": "#3b2f3c",
+          "wallLabel": "變形路障",
+          "badges": [
+            {
+              "text": "原路被題目改條件",
+              "color": "white",
+              "delayMs": 550
+            },
+            {
+              "text": "走備援路線通關 ✓",
+              "color": "green",
+              "delayMs": 1450
+            }
+          ],
+          "caption": "有目標邊界＋多路徑咬合，陌生情境也能獨立推導解法"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "shortTitle": "6. 留言互動領取完整框架",
+      "navLabel": "領取框架",
+      "bgTone": "yellow",
+      "layout": "center",
+      "duration": 8000,
+      "glowTop": "#facc15",
+      "glowBottom": "#22c55e",
+      "tag": "別把分數賭在一條線上",
+      "tagColor": "red",
+      "title": "把單線死背<br>升級成<span class=\"hl-green\">立體蜂巢網</span>！",
+      "voiceover": "別再把學習全押在單一背誦上！在留言區打『蜂巢』，我把這套完整操作框架整理給你。",
+      "blocks": [
+        {
+          "type": "cta_comment",
+          "prompt": "在留言區輸入關鍵字，領取完整《蜂巢思維》操作框架：",
+          "keyword": "蜂巢",
+          "buttonText": "發送",
+          "sentText": "✓ 已留言"
+        }
+      ]
+    }
+  ]
+}
