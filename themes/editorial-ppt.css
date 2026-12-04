@@ -1,0 +1,134 @@
+/* @theme-label: 📄 主題：暖紙 PPT (T) */
+/* @theme-light: true */
+/* @theme-transition: slide */
+
+/* ================= 主題三：EDITORIAL-PPT（暖紙白動態 PPT） ================= */
+.stage-wrapper.theme-editorial-ppt {
+  background: #f8f5ee;
+  color: #18181b;
+}
+.stage-wrapper.theme-editorial-ppt .stage-bg-grid {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.stage-wrapper.theme-editorial-ppt .stage-glow { opacity: 0.08; }
+.stage-wrapper.theme-editorial-ppt .editorial-topbar { display: flex; }
+.stage-wrapper.theme-editorial-ppt .scene-container { top: 64px; }
+body.ratio-16x9 .stage-wrapper.theme-editorial-ppt .scene-container { top: 72px; }
+.stage-wrapper.theme-editorial-ppt .progress-seg { background: rgba(24, 24, 27, 0.12); }
+.stage-wrapper.theme-editorial-ppt .progress-fill { background: #18181b; }
+.stage-wrapper.theme-editorial-ppt .scene-tag {
+  background: #ffffff;
+  color: #52525b;
+  border: 1.5px solid #d6d1c4;
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.05);
+}
+.stage-wrapper.theme-editorial-ppt .scene-tag.red { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+.stage-wrapper.theme-editorial-ppt .scene-tag.green { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+.stage-wrapper.theme-editorial-ppt .scene-tag.amber { background: #fefce8; color: #b45309; border-color: #fde68a; }
+
+.stage-wrapper.theme-editorial-ppt .scene-title { color: #18181b; }
+.stage-wrapper.theme-editorial-ppt .head-accent-line {
+  background: linear-gradient(90deg, #eab308, #f59e0b);
+  height: 5px;
+  width: 68px;
+}
+.stage-wrapper.theme-editorial-ppt .hl-cyan {
+  color: #0369a1;
+  background: linear-gradient(120deg, rgba(254, 240, 138, 0.9) 0%, rgba(254, 240, 138, 0.9) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 38%;
+  background-position: 0 90%;
+  padding: 0 3px;
+}
+.stage-wrapper.theme-editorial-ppt .hl-amber {
+  color: #18181b;
+  background: linear-gradient(120deg, rgba(250, 204, 21, 0.85) 0%, rgba(250, 204, 21, 0.85) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 42%;
+  background-position: 0 88%;
+  padding: 0 4px;
+}
+.stage-wrapper.theme-editorial-ppt .hl-red { color: #dc2626; }
+.stage-wrapper.theme-editorial-ppt .hl-green { color: #059669; }
+
+.stage-wrapper.theme-editorial-ppt .mac-window {
+  background: #ffffff;
+  border: 1.5px solid #e2ddd3;
+  color: #18181b;
+  box-shadow: 0 14px 30px rgba(24, 24, 27, 0.08);
+}
+.stage-wrapper.theme-editorial-ppt .mac-header {
+  background: #f4f1ea;
+  border-bottom: 1px solid #e5e0d5;
+}
+.stage-wrapper.theme-editorial-ppt .mac-title { color: #71717a; }
+.stage-wrapper.theme-editorial-ppt .chat-label { color: #71717a; }
+.stage-wrapper.theme-editorial-ppt .chat-bubble {
+  background: #f8f5ee;
+  border-color: #e5e0d5;
+  color: #18181b;
+}
+.stage-wrapper.theme-editorial-ppt .chat-bubble.answer { background: #ecfdf5; border-color: #6ee7b7; }
+.stage-wrapper.theme-editorial-ppt .chat-bubble.wrong { background: #fef2f2; border-color: #fca5a5; }
+.stage-wrapper.theme-editorial-ppt .guess-box { background: #fefce8; border-color: #eab308; }
+.stage-wrapper.theme-editorial-ppt .stat-track { background: #e7e5e4; }
+
+.stage-wrapper.theme-editorial-ppt .mini-card {
+  background: #ffffff;
+  border: 1.5px solid #e2ddd3;
+  color: #18181b;
+  box-shadow: 0 8px 20px rgba(24, 24, 27, 0.05);
+}
+.stage-wrapper.theme-editorial-ppt .mini-card.bad { background: #fff7f7; border-left: 5px solid #ef4444; }
+.stage-wrapper.theme-editorial-ppt .mini-card.good { background: #f2fdf7; border-left: 5px solid #10b981; }
+.stage-wrapper.theme-editorial-ppt .mini-card.info { background: #ffffff; border-left: 5px solid #f59e0b; }
+.stage-wrapper.theme-editorial-ppt .mini-card-desc { color: #52525b; }
+
+.stage-wrapper.theme-editorial-ppt .flow-node {
+  background: #faf8f5;
+  border-color: #d6d3d1;
+  opacity: 0.5;
+}
+.stage-wrapper.theme-editorial-ppt .flow-node-title { color: #18181b; }
+.stage-wrapper.theme-editorial-ppt .flow-node-sub { color: #52525b; }
+.stage-wrapper.theme-editorial-ppt .flow-node.lit.info { background: #eff6ff; border-color: #0284c7; box-shadow: none; }
+.stage-wrapper.theme-editorial-ppt .flow-node.lit.warn { background: #fefce8; border-color: #d97706; box-shadow: none; }
+.stage-wrapper.theme-editorial-ppt .flow-node.lit.bad { background: #fef2f2; border-color: #dc2626; box-shadow: none; }
+.stage-wrapper.theme-editorial-ppt .flow-node.lit.good { background: #ecfdf5; border-color: #059669; box-shadow: none; }
+
+.stage-wrapper.theme-editorial-ppt .agenda-item {
+  background: #ffffff;
+  border: 2px solid #e2ddd3;
+  color: #18181b;
+}
+.stage-wrapper.theme-editorial-ppt .agenda-item.active {
+  border-color: #18181b;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(24, 24, 27, 0.1);
+}
+.stage-wrapper.theme-editorial-ppt .agenda-num { background: #e5e0d5; color: #3f3f46; }
+.stage-wrapper.theme-editorial-ppt .agenda-item.active .agenda-num { background: #18181b; color: #facc15; }
+.stage-wrapper.theme-editorial-ppt .agenda-item.done .agenda-num { background: #10b981; color: #ffffff; }
+
+.stage-wrapper.theme-editorial-ppt .evidence-card {
+  background: #ffffff;
+  border-color: #e2ddd3;
+  color: #18181b;
+  box-shadow: 0 12px 28px rgba(24, 24, 27, 0.07);
+}
+.stage-wrapper.theme-editorial-ppt .ev-source { color: #71717a; }
+.stage-wrapper.theme-editorial-ppt .svg-caption { background: #f4f1ea; color: #3f3f46; }
+.stage-wrapper.theme-editorial-ppt .ring-label { color: #3f3f46; }
+.stage-wrapper.theme-editorial-ppt .chunk-pill { color: #18181b; }
+.stage-wrapper.theme-editorial-ppt .chunk-stage.split .chunk-pill { background: #f4f1ea; border-color: #d6d1c4; }
+.stage-wrapper.theme-editorial-ppt .chunk-stage.split .chunk-pill.trap { background: #fef08a; border-color: #eab308; color: #854d0e; box-shadow: none; }
+.stage-wrapper.theme-editorial-ppt .chunk-stage.split .chunk-pill.focus { background: #e0f2fe; border-color: #0284c7; color: #075985; box-shadow: none; }
+.stage-wrapper.theme-editorial-ppt .chunk-stage.split .chunk-pill.good { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.stage-wrapper.theme-editorial-ppt .brand-pill { color: #71717a; }
+.stage-wrapper.theme-editorial-ppt .wave-bar { background: #18181b; opacity: 0.45; }
+.stage-wrapper.theme-editorial-ppt .stage-caption-bar {
+  background: rgba(24, 24, 27, 0.9);
+  color: #faf8f5;
+  border: none;
+}

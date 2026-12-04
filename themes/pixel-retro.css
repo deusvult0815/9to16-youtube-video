@@ -1,0 +1,68 @@
+/* @theme-label: 🕹️ 主題：像素復古 (T) */
+/* @theme-light: false */
+/* @theme-transition: fade */
+
+/* ================= 主題二：PIXEL-RETRO（8-bit 像素復古 × 粗黑框） ================= */
+.stage-wrapper.theme-pixel-retro {
+  background: var(--pixel-bg, #5c4636);
+  color: #fffdf7;
+}
+.stage-wrapper.theme-pixel-retro .stage-bg-grid {
+  background-image:
+    linear-gradient(rgba(17, 24, 39, 0.14) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(17, 24, 39, 0.14) 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+.stage-wrapper.theme-pixel-retro .stage-glow { opacity: 0; }
+.stage-wrapper.theme-pixel-retro .pixel-nav-bar { display: flex; }
+.stage-wrapper.theme-pixel-retro .scene-container { top: 62px; }
+body.ratio-16x9 .stage-wrapper.theme-pixel-retro .scene-container { top: 68px; }
+.stage-wrapper.theme-pixel-retro .scene-tag {
+  background: #facc15;
+  color: #111827;
+  border: 2.5px solid #111827;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 #111827;
+}
+.stage-wrapper.theme-pixel-retro .scene-tag.red { background: #ef4444; color: #ffffff; }
+.stage-wrapper.theme-pixel-retro .scene-tag.green { background: #22c55e; color: #111827; }
+.stage-wrapper.theme-pixel-retro .scene-title {
+  text-shadow: 3px 3px 0 #111827;
+}
+.stage-wrapper.theme-pixel-retro .hl-amber,
+.stage-wrapper.theme-pixel-retro .hl-cyan { color: #fde047; }
+.stage-wrapper.theme-pixel-retro .hl-red { color: #fca5a5; }
+.stage-wrapper.theme-pixel-retro .hl-green { color: #86efac; }
+.stage-wrapper.theme-pixel-retro .mac-window {
+  background: #1f2937;
+  border: 3px solid #111827;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #111827;
+}
+.stage-wrapper.theme-pixel-retro .mini-card {
+  background: #fffdf7;
+  color: #111827;
+  border: 3px solid #111827;
+  border-left-width: 8px;
+  box-shadow: 5px 5px 0 #111827;
+}
+.stage-wrapper.theme-pixel-retro .mini-card-desc { color: #374151; }
+.stage-wrapper.theme-pixel-retro .stage-caption-bar {
+  background: #facc15;
+  color: #111827;
+  border: 3px solid #111827;
+  box-shadow: 4px 4px 0 #111827;
+  border-radius: 8px;
+}
+.stage-wrapper.theme-pixel-retro.cta-yellow {
+  background: #facc15 !important;
+  color: #111827 !important;
+}
+.stage-wrapper.theme-pixel-retro.cta-yellow .scene-title {
+  color: #111827;
+  text-shadow: none;
+}
+.stage-wrapper.theme-pixel-retro.cta-yellow .hl-red { color: #b91c1c; }
+.stage-wrapper.theme-pixel-retro.cta-yellow .hl-green { color: #15803d; }
+.stage-wrapper.theme-pixel-retro.cta-yellow .brand-pill { color: rgba(17, 24, 39, 0.72); }
+.stage-wrapper.theme-pixel-retro.cta-yellow .wave-bar { background: #111827; }
