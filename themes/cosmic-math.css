@@ -1,0 +1,281 @@
+/* @theme-label: 🌌 主題：深空星數 (T) */
+/* @theme-light: false */
+/* @theme-transition: slide */
+
+/* ================= 深空星數幾何實驗室主題（COSMIC-MATH） ================= */
+.stage-wrapper.theme-cosmic-math {
+  background:
+    radial-gradient(circle at 22% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(circle at 78% 76%, rgba(250, 204, 21, 0.09), transparent 40%),
+    radial-gradient(ellipse at 50% 45%, #0c1b30 0%, #060d18 68%, #03070e 100%);
+  color: #f8fafc;
+  box-shadow:
+    inset 0 0 0 1px rgba(125, 211, 252, 0.22),
+    0 25px 75px rgba(0, 0, 0, 0.85);
+}
+
+/* 細緻星塵點陣背景 */
+.stage-wrapper.theme-cosmic-math .stage-bg-grid {
+  background-image:
+    radial-gradient(rgba(224, 242, 254, 0.34) 1px, transparent 1px),
+    radial-gradient(rgba(253, 230, 138, 0.24) 1px, transparent 1px),
+    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px, 96px 96px, 32px 32px, 32px 32px;
+  background-position: 0 0, 32px 24px, 0 0, 0 0;
+}
+
+.stage-wrapper.theme-cosmic-math .stage-glow {
+  opacity: 0.22;
+}
+
+.stage-wrapper.theme-cosmic-math .progress-seg {
+  background: rgba(148, 163, 184, 0.2);
+}
+.stage-wrapper.theme-cosmic-math .progress-fill {
+  background: linear-gradient(90deg, #38bdf8, #fde68a);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+/* 頂部星圖極簡章節膠囊 */
+.stage-wrapper.theme-cosmic-math .editorial-topbar {
+  display: flex;
+}
+.stage-wrapper.theme-cosmic-math .editorial-chapter-pill {
+  background: rgba(8, 20, 38, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.16);
+}
+.stage-wrapper.theme-cosmic-math .editorial-brand-corner {
+  color: rgba(226, 232, 240, 0.7);
+}
+.stage-wrapper.theme-cosmic-math .scene-container {
+  top: 64px;
+}
+body.ratio-16x9 .stage-wrapper.theme-cosmic-math .scene-container {
+  top: 72px;
+}
+
+/* 標題、標籤與四色霓虹／香檳金重點字 */
+.stage-wrapper.theme-cosmic-math .scene-tag {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+}
+.stage-wrapper.theme-cosmic-math .scene-tag.red {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.52);
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.2);
+}
+.stage-wrapper.theme-cosmic-math .scene-tag.green {
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.45);
+}
+.stage-wrapper.theme-cosmic-math .scene-tag.amber {
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde68a;
+  border-color: rgba(253, 224, 71, 0.45);
+}
+
+.stage-wrapper.theme-cosmic-math .scene-title {
+  color: #f8fafc;
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+}
+.stage-wrapper.theme-cosmic-math .head-accent-line {
+  background: linear-gradient(90deg, #38bdf8, #fde68a, transparent);
+  height: 3.5px;
+  width: 72px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+}
+
+.stage-wrapper.theme-cosmic-math .hl-cyan {
+  color: #38bdf8;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+}
+.stage-wrapper.theme-cosmic-math .hl-amber {
+  color: #fde68a;
+  text-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+}
+.stage-wrapper.theme-cosmic-math .hl-red {
+  color: #f87171;
+  text-shadow: 0 0 14px rgba(248, 113, 113, 0.42);
+}
+.stage-wrapper.theme-cosmic-math .hl-green {
+  color: #2dd4bf;
+  text-shadow: 0 0 14px rgba(45, 212, 191, 0.4);
+}
+
+/* 半透明深空儀表視窗與基礎積木 */
+.stage-wrapper.theme-cosmic-math .mac-window {
+  background: rgba(8, 19, 36, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 16px;
+  color: #f8fafc;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62), 0 0 26px rgba(56, 189, 248, 0.08);
+}
+.stage-wrapper.theme-cosmic-math .mac-header {
+  background: rgba(56, 189, 248, 0.06);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+}
+.stage-wrapper.theme-cosmic-math .mac-title {
+  color: #93c5fd;
+}
+
+.stage-wrapper.theme-cosmic-math .chat-label { color: #7dd3fc; }
+.stage-wrapper.theme-cosmic-math .chat-bubble {
+  background: rgba(15, 31, 56, 0.78);
+  border-color: rgba(125, 211, 252, 0.2);
+  color: #f8fafc;
+}
+.stage-wrapper.theme-cosmic-math .chat-bubble.answer {
+  background: rgba(20, 184, 166, 0.16);
+  border-color: rgba(45, 212, 191, 0.5);
+}
+.stage-wrapper.theme-cosmic-math .chat-bubble.wrong {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.52);
+}
+.stage-wrapper.theme-cosmic-math .guess-box {
+  background: rgba(4, 10, 20, 0.65);
+  border-color: rgba(253, 224, 71, 0.5);
+}
+.stage-wrapper.theme-cosmic-math .stat-track {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.stage-wrapper.theme-cosmic-math .mini-card {
+  background: rgba(8, 19, 36, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  color: #f8fafc;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.stage-wrapper.theme-cosmic-math .mini-card.bad {
+  border-left: 4px solid #f87171;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), rgba(8, 19, 36, 0.92));
+}
+.stage-wrapper.theme-cosmic-math .mini-card.good {
+  border-left: 4px solid #2dd4bf;
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.16), rgba(8, 19, 36, 0.92));
+}
+.stage-wrapper.theme-cosmic-math .mini-card.info {
+  border-left: 4px solid #38bdf8;
+}
+.stage-wrapper.theme-cosmic-math .mini-card-desc {
+  color: #cbd5e1;
+}
+
+/* 進階 SVG 與敘事積木適配 */
+.stage-wrapper.theme-cosmic-math .flow-node {
+  background: rgba(15, 31, 56, 0.55);
+  border-color: rgba(125, 211, 252, 0.18);
+  opacity: 0.42;
+}
+.stage-wrapper.theme-cosmic-math .flow-node-title { color: #f8fafc; }
+.stage-wrapper.theme-cosmic-math .flow-node-sub { color: #94a3b8; }
+.stage-wrapper.theme-cosmic-math .flow-node.lit.info {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+}
+.stage-wrapper.theme-cosmic-math .flow-node.lit.warn {
+  border-color: #fde047;
+  background: rgba(250, 204, 21, 0.14);
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.18);
+}
+.stage-wrapper.theme-cosmic-math .flow-node.lit.bad {
+  border-color: #f87171;
+  background: rgba(239, 68, 68, 0.18);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.24);
+}
+.stage-wrapper.theme-cosmic-math .flow-node.lit.good {
+  border-color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.16);
+  box-shadow: 0 0 22px rgba(45, 212, 191, 0.2);
+}
+
+.stage-wrapper.theme-cosmic-math .agenda-item {
+  background: rgba(8, 19, 36, 0.78);
+  border: 1.5px solid rgba(56, 189, 248, 0.22);
+  color: #f8fafc;
+}
+.stage-wrapper.theme-cosmic-math .agenda-item.active {
+  border-color: #38bdf8;
+  background: rgba(14, 38, 72, 0.92);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.24);
+}
+.stage-wrapper.theme-cosmic-math .agenda-num {
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+}
+.stage-wrapper.theme-cosmic-math .agenda-item.active .agenda-num {
+  background: #fde68a;
+  color: #060d18;
+}
+.stage-wrapper.theme-cosmic-math .agenda-item.done .agenda-num {
+  background: #2dd4bf;
+  color: #04101c;
+}
+
+/* 還原片中白底新聞／論文證據卡＋紅黃馬克筆畫線反差感 */
+.stage-wrapper.theme-cosmic-math .evidence-card {
+  background: #f8fafc;
+  border: 1.5px solid rgba(125, 211, 252, 0.5);
+  color: #0f172a;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.18);
+}
+.stage-wrapper.theme-cosmic-math .ev-source {
+  color: #475569;
+}
+.stage-wrapper.theme-cosmic-math .brush-hl {
+  background-image: linear-gradient(120deg, rgba(254, 240, 138, 0.95) 0%, rgba(254, 202, 202, 0.92) 100%);
+  color: #0f172a;
+}
+
+.stage-wrapper.theme-cosmic-math .svg-caption {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: #e0f2fe;
+}
+.stage-wrapper.theme-cosmic-math .ring-label { color: #e0f2fe; }
+
+.stage-wrapper.theme-cosmic-math .chunk-pill { color: #f8fafc; }
+.stage-wrapper.theme-cosmic-math .chunk-stage.split .chunk-pill {
+  background: rgba(15, 31, 56, 0.82);
+  border-color: rgba(125, 211, 252, 0.28);
+}
+.stage-wrapper.theme-cosmic-math .chunk-stage.split .chunk-pill.trap {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #f87171;
+  color: #fecaca;
+  box-shadow: 0 0 18px rgba(248, 113, 113, 0.35);
+}
+.stage-wrapper.theme-cosmic-math .chunk-stage.split .chunk-pill.focus {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+.stage-wrapper.theme-cosmic-math .chunk-stage.split .chunk-pill.good {
+  background: rgba(45, 212, 191, 0.2);
+  border-color: #2dd4bf;
+  color: #ccfbf1;
+}
+
+/* 底部品牌、波形與電影級極簡字幕條 */
+.stage-wrapper.theme-cosmic-math .brand-pill {
+  color: rgba(186, 230, 253, 0.72);
+}
+.stage-wrapper.theme-cosmic-math .wave-bar {
+  background: #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
+}
+.stage-wrapper.theme-cosmic-math .stage-caption-bar {
+  background: rgba(3, 8, 18, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}

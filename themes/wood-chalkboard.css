@@ -1,0 +1,251 @@
+/* @theme-label: 🏫 主題：暖木黑板 (T) */
+/* @theme-light: false */
+/* @theme-transition: slide */
+
+/* ================= 暖木黑板教室主題（WOOD-CHALKBOARD） ================= */
+.stage-wrapper.theme-wood-chalkboard {
+  background:
+    radial-gradient(circle at 18% 14%, rgba(251, 191, 36, 0.14), transparent 36%),
+    radial-gradient(circle at 84% 18%, rgba(251, 146, 60, 0.12), transparent 34%),
+    linear-gradient(180deg, #164840 0%, #0f352f 68%, #5b3117 68.4%, #8c4d23 100%);
+  color: #fffdf7;
+  box-shadow:
+    inset 0 0 0 6px #9a5526,
+    inset 0 0 0 9px #5c3014,
+    0 25px 70px rgba(0, 0, 0, 0.78);
+}
+
+.stage-wrapper.theme-wood-chalkboard .stage-bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 253, 247, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 253, 247, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.stage-wrapper.theme-wood-chalkboard .stage-glow {
+  opacity: 0.16;
+}
+
+.stage-wrapper.theme-wood-chalkboard .progress-seg {
+  background: rgba(255, 253, 247, 0.18);
+}
+.stage-wrapper.theme-wood-chalkboard .progress-fill {
+  background: #fbbf24;
+}
+
+/* 頂部暖木黑板章節牌 */
+.stage-wrapper.theme-wood-chalkboard .editorial-topbar {
+  display: flex;
+}
+.stage-wrapper.theme-wood-chalkboard .editorial-chapter-pill {
+  background: #0d2e29;
+  border: 2px solid #d98236;
+  color: #fde047;
+  box-shadow: 0 3px 0 #4a250e;
+}
+.stage-wrapper.theme-wood-chalkboard .editorial-brand-corner {
+  color: rgba(255, 253, 247, 0.78);
+}
+.stage-wrapper.theme-wood-chalkboard .scene-container {
+  top: 66px;
+}
+body.ratio-16x9 .stage-wrapper.theme-wood-chalkboard .scene-container {
+  top: 74px;
+}
+
+/* 標題、標籤與四色粉筆重點字 */
+.stage-wrapper.theme-wood-chalkboard .scene-tag {
+  background: #d97706;
+  color: #fffdf7;
+  border: 2px solid #fde68a;
+  box-shadow: 0 3px 0 rgba(74, 37, 14, 0.65);
+}
+.stage-wrapper.theme-wood-chalkboard .scene-tag.red {
+  background: #dc2626;
+  color: #fffdf7;
+  border-color: #fecaca;
+}
+.stage-wrapper.theme-wood-chalkboard .scene-tag.green {
+  background: #059669;
+  color: #fffdf7;
+  border-color: #a7f3d0;
+}
+.stage-wrapper.theme-wood-chalkboard .scene-tag.amber {
+  background: #f59e0b;
+  color: #1c1917;
+  border-color: #fef3c7;
+}
+
+.stage-wrapper.theme-wood-chalkboard .scene-title {
+  color: #fffdf7;
+  text-shadow: 0 3px 10px rgba(7, 28, 24, 0.55);
+}
+.stage-wrapper.theme-wood-chalkboard .head-accent-line {
+  background: linear-gradient(90deg, #fbbf24, #fb923c);
+  height: 5px;
+  width: 66px;
+}
+
+.stage-wrapper.theme-wood-chalkboard .hl-cyan { color: #7dd3fc; }
+.stage-wrapper.theme-wood-chalkboard .hl-amber { color: #fde047; }
+.stage-wrapper.theme-wood-chalkboard .hl-red { color: #fda4af; }
+.stage-wrapper.theme-wood-chalkboard .hl-green { color: #6ee7b7; }
+
+/* 暖木邊框黑板視窗與基礎積木 */
+.stage-wrapper.theme-wood-chalkboard .mac-window {
+  background: rgba(11, 41, 36, 0.94);
+  border: 2.5px solid #c87434;
+  border-radius: 16px;
+  color: #fffdf7;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(253, 224, 71, 0.14);
+}
+.stage-wrapper.theme-wood-chalkboard .mac-header {
+  background: rgba(138, 72, 29, 0.34);
+  border-bottom: 1.5px solid rgba(200, 116, 52, 0.55);
+}
+.stage-wrapper.theme-wood-chalkboard .mac-title {
+  color: #fde68a;
+}
+
+.stage-wrapper.theme-wood-chalkboard .chat-label { color: #fcd34d; }
+.stage-wrapper.theme-wood-chalkboard .chat-bubble {
+  background: rgba(255, 253, 247, 0.08);
+  border-color: rgba(253, 224, 71, 0.22);
+  color: #fffdf7;
+}
+.stage-wrapper.theme-wood-chalkboard .chat-bubble.answer {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #34d399;
+}
+.stage-wrapper.theme-wood-chalkboard .chat-bubble.wrong {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #f87171;
+}
+.stage-wrapper.theme-wood-chalkboard .guess-box {
+  background: rgba(15, 23, 42, 0.42);
+  border-color: #fbbf24;
+}
+.stage-wrapper.theme-wood-chalkboard .stat-track {
+  background: rgba(255, 253, 247, 0.14);
+}
+
+.stage-wrapper.theme-wood-chalkboard .mini-card {
+  background: rgba(11, 41, 36, 0.94);
+  border: 2px solid #c87434;
+  color: #fffdf7;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+.stage-wrapper.theme-wood-chalkboard .mini-card.bad {
+  border-left: 5px solid #f87171;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.22), rgba(11, 41, 36, 0.95));
+}
+.stage-wrapper.theme-wood-chalkboard .mini-card.good {
+  border-left: 5px solid #34d399;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(11, 41, 36, 0.95));
+}
+.stage-wrapper.theme-wood-chalkboard .mini-card.info {
+  border-left: 5px solid #fbbf24;
+}
+.stage-wrapper.theme-wood-chalkboard .mini-card-desc {
+  color: #e2ece9;
+}
+
+/* 進階 SVG 與敘事積木適配 */
+.stage-wrapper.theme-wood-chalkboard .flow-node {
+  background: rgba(255, 253, 247, 0.06);
+  border-color: rgba(253, 224, 71, 0.22);
+  opacity: 0.45;
+}
+.stage-wrapper.theme-wood-chalkboard .flow-node-title { color: #fffdf7; }
+.stage-wrapper.theme-wood-chalkboard .flow-node-sub { color: #cde2dc; }
+.stage-wrapper.theme-wood-chalkboard .flow-node.lit.info {
+  border-color: #60a5fa;
+  background: rgba(96, 165, 250, 0.2);
+}
+.stage-wrapper.theme-wood-chalkboard .flow-node.lit.warn {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.22);
+}
+.stage-wrapper.theme-wood-chalkboard .flow-node.lit.bad {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.24);
+}
+.stage-wrapper.theme-wood-chalkboard .flow-node.lit.good {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.22);
+}
+
+.stage-wrapper.theme-wood-chalkboard .agenda-item {
+  background: rgba(11, 41, 36, 0.9);
+  border: 2px solid rgba(200, 116, 52, 0.65);
+  color: #fffdf7;
+}
+.stage-wrapper.theme-wood-chalkboard .agenda-item.active {
+  border-color: #fde047;
+  background: rgba(22, 72, 64, 0.96);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.stage-wrapper.theme-wood-chalkboard .agenda-num {
+  background: #c87434;
+  color: #fffdf7;
+}
+.stage-wrapper.theme-wood-chalkboard .agenda-item.active .agenda-num {
+  background: #facc15;
+  color: #1c1917;
+}
+.stage-wrapper.theme-wood-chalkboard .agenda-item.done .agenda-num {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.stage-wrapper.theme-wood-chalkboard .evidence-card {
+  background: rgba(11, 41, 36, 0.95);
+  border: 2px solid #c87434;
+  color: #fffdf7;
+}
+.stage-wrapper.theme-wood-chalkboard .ev-source { color: #fcd34d; }
+.stage-wrapper.theme-wood-chalkboard .brush-hl {
+  background-image: linear-gradient(120deg, rgba(250, 204, 21, 0.42) 0%, rgba(250, 204, 21, 0.42) 100%);
+}
+
+.stage-wrapper.theme-wood-chalkboard .svg-caption {
+  background: rgba(154, 85, 38, 0.28);
+  border: 1px solid rgba(253, 224, 71, 0.28);
+  color: #fef3c7;
+}
+.stage-wrapper.theme-wood-chalkboard .ring-label { color: #fef3c7; }
+
+.stage-wrapper.theme-wood-chalkboard .chunk-pill { color: #fffdf7; }
+.stage-wrapper.theme-wood-chalkboard .chunk-stage.split .chunk-pill {
+  background: rgba(255, 253, 247, 0.09);
+  border-color: rgba(253, 224, 71, 0.3);
+}
+.stage-wrapper.theme-wood-chalkboard .chunk-stage.split .chunk-pill.trap {
+  background: rgba(251, 146, 60, 0.28);
+  border-color: #fb923c;
+  color: #ffedd5;
+}
+.stage-wrapper.theme-wood-chalkboard .chunk-stage.split .chunk-pill.focus {
+  background: rgba(96, 165, 250, 0.24);
+  border-color: #60a5fa;
+  color: #e0f2fe;
+}
+.stage-wrapper.theme-wood-chalkboard .chunk-stage.split .chunk-pill.good {
+  background: rgba(74, 222, 128, 0.24);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+/* 底部品牌、波形與暖木字幕條 */
+.stage-wrapper.theme-wood-chalkboard .brand-pill {
+  color: rgba(254, 243, 199, 0.85);
+}
+.stage-wrapper.theme-wood-chalkboard .wave-bar {
+  background: #fbbf24;
+}
+.stage-wrapper.theme-wood-chalkboard .stage-caption-bar {
+  background: rgba(28, 17, 10, 0.88);
+  border: 2px solid #d98236;
+  color: #fffdf7;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
