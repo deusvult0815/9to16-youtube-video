@@ -1,5 +1,14 @@
 [
   {
+    "id": "hidden-premises-gap",
+    "title": "步驟超工整，為什麼推論還是會跑偏？",
+    "channel": "認知除錯",
+    "duration": "140s",
+    "date": "2026-12-10",
+    "accent": "#e26a30",
+    "sceneCount": 11
+  },
+  {
     "id": "episodes:navigation-vs-map",
     "title": "別把「導航指令」當成「真地圖」：為什麼看懂詳解，考題一變還是卡住？",
     "channel": "學習策略",
