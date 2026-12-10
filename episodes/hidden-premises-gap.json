@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "title": "步驟超工整，為什麼推論還是會跑偏？",
+    "channel": "認知除錯",
+    "brand": "地山教育｜認知除錯",
+    "theme": "editorial-ppt",
+    "defaultRatio": "16x9",
+    "transition": "slide",
+    "duration": "140s",
+    "date": "2026-12-10",
+    "accent": "#e26a30"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "shortTitle": "1. AI 步驟鉤子",
+      "chapter": "開場提問",
+      "transition": "slide",
+      "duration": 8000,
+      "glowTop": "#2e74b5",
+      "glowBottom": "#df4f48",
+      "tag": "思考可視化盲區",
+      "tagColor": "#df4f48",
+      "title": "步驟超工整，連結也標好<br><span class=\"hl-red\">為什麼推論還是跑偏？</span>",
+      "voiceover": "AI 都把思考步驟列出來、引用來源也標好了，為什麼推論有時候還是會卡死或跑偏？",
+      "blocks": [
+        {
+          "type": "mac_chat",
+          "windowTitle": "AI 思考過程（已展開）",
+          "rows": [
+            {
+              "label": "步驟 1",
+              "text": "拆解問題並檢索資料 [1]",
+              "style": "normal",
+              "delay": 300
+            },
+            {
+              "label": "步驟 2",
+              "text": "整理重點並標註來源 [2]",
+              "style": "normal",
+              "delay": 1300
+            },
+            {
+              "label": "步驟 3",
+              "text": "依序推導出完整解答",
+              "style": "normal",
+              "delay": 2300
+            },
+            {
+              "label": "結論？",
+              "text": "看似無懈可擊，卻突然卡死或跑偏！",
+              "style": "wrong",
+              "badgeText": "斷點警報",
+              "delay": 3600
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "shortTitle": "2. 草稿紙盲區",
+      "chapter": "問題拆解",
+      "transition": "slide",
+      "duration": 10500,
+      "glowTop": "#e26a30",
+      "glowBottom": "#2e74b5",
+      "tag": "程序透明（第一步）",
+      "tagColor": "#2e74b5",
+      "title": "思考可視化<br><span class=\"hl-amber\">不等於只寫出過程</span>",
+      "voiceover": "這踩中了一個大家常忽略的盲區：談到思考可視化，我們往往把目光停在思考過程本身，把步驟寫整齊、排順序。",
+      "blocks": [
+        {
+          "type": "flip_compare",
+          "flipDelayMs": 3200,
+          "staggerMs": 800,
+          "cards": [
+            {
+              "frontBadge": "常見做法 A",
+              "frontTitle": "工整的計算草稿紙",
+              "backBadge": "本質相同 ≈",
+              "backTitle": "只記錄了演算順序",
+              "backColor": "amber"
+            },
+            {
+              "frontBadge": "常見做法 B",
+              "frontTitle": "把算式抄進漂亮方框",
+              "backBadge": "程序透明（第一步）",
+              "backTitle": "還沒拉開與草稿紙的差距",
+              "backColor": "cyan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "shortTitle": "3. 步驟間的縫隙",
+      "chapter": "問題拆解",
+      "transition": "slide",
+      "duration": 12000,
+      "glowTop": "#e26a30",
+      "glowBottom": "#1f9b82",
+      "tag": "關鍵轉折",
+      "tagColor": "#e26a30",
+      "title": "真正出問題的地方<br><span class=\"hl-red\">藏在「步驟之間」</span>",
+      "voiceover": "把步驟排整齊能幫大腦集中注意力，但如果只停在這一步，其實跟乾淨的計算草稿紙拉不開差距。真正出問題的，常藏在步驟之間。",
+      "blocks": [
+        {
+          "type": "word_chunk",
+          "windowTitle": "把聚光燈打在步驟中間",
+          "splitDelayMs": 2400,
+          "chunks": [
+            {
+              "text": "步驟 1",
+              "sub": "寫得很整齊",
+              "style": "normal"
+            },
+            {
+              "text": "？空白縫隙？",
+              "sub": "斷點藏在這裡",
+              "style": "trap"
+            },
+            {
+              "text": "步驟 2",
+              "sub": "順手接下去",
+              "style": "normal"
+            }
+          ],
+          "caption": "光看方框裡的字看不出問題，關鍵在「憑什麼從 1 跳到 2」"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "shortTitle": "4. AI 檢索裂縫",
+      "chapter": "AI 實例",
+      "transition": "slide",
+      "duration": 17500,
+      "glowTop": "#2e74b5",
+      "glowBottom": "#df4f48",
+      "tag": "認識論透明",
+      "tagColor": "#2e74b5",
+      "title": "AI 標了引用連結<br><span class=\"hl-red\">為什麼還不夠？</span>",
+      "voiceover": "拿 AI 查資料當例子。我們看得到它搜尋的步驟，也能要求它標註引用連結；但我們忽略了最關鍵的問題：它為什麼選這個來源？檢索標準是什麼？面對衝突資訊，憑什麼採信 A、排掉 B？",
+      "blocks": [
+        {
+          "type": "flow_steps",
+          "windowTitle": "裂縫三問：從搜尋到結論的隱形斷層",
+          "stepIntervalMs": 1800,
+          "nodes": [
+            {
+              "label": "搜尋資料",
+              "sub": "① 檢索標準是什麼？",
+              "status": "info"
+            },
+            {
+              "label": "引用來源 A",
+              "sub": "② 為何選 A、排掉 B？",
+              "status": "warn",
+              "mark": "crack",
+              "markDelayMs": 2200
+            },
+            {
+              "label": "產出結論",
+              "sub": "③ 背後藏了什麼預設？",
+              "status": "bad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "shortTitle": "5. 兩大銜接偏誤",
+      "chapter": "AI 實例",
+      "transition": "slide",
+      "duration": 15000,
+      "glowTop": "#df4f48",
+      "glowBottom": "#e9ae58",
+      "tag": "可得性捷思｜確認偏誤",
+      "tagColor": "#df4f48",
+      "title": "沒攤開選取標準<br><span class=\"hl-amber\">人與 AI 都會在縫隙跑偏</span>",
+      "voiceover": "只標連結，頂多算程序透明；沒攤開選取標準，人跟 AI 都很容易在銜接處，順手抓排在最前面的說法，或只挑符合預設的碎片。這才是推論真正卡關的主因。",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "style": "bad",
+              "badge": "可得性捷思",
+              "title": "順手抓「搜尋第 1 頁」",
+              "desc": "誰排在最前面、最容易想到就直接採信，忽略背後樣本是否完整。",
+              "delay": 400
+            },
+            {
+              "style": "bad",
+              "badge": "確認偏誤",
+              "title": "只撿「同意自己的碎片」",
+              "desc": "遇上衝突說法時，下意識留下符合既有預設的片段、排掉反例。",
+              "delay": 2000
+            },
+            {
+              "style": "info",
+              "badge": "程序透明 vs. 認識論透明",
+              "title": "標出連結 ≠ 攤開篩選標準",
+              "desc": "看懂「憑什麼採信這個前提」，才不會被工整的步驟帶著跑偏。",
+              "delay": 3800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "shortTitle": "6. 牛頓力學邊界",
+      "chapter": "科學史類比",
+      "transition": "slide",
+      "duration": 17000,
+      "glowTop": "#1f9b82",
+      "glowBottom": "#e26a30",
+      "tag": "生態理性｜邊界條件",
+      "tagColor": "#1f9b82",
+      "title": "牛頓力學沒錯<br><span class=\"hl-cyan\">只是壓著隱性邊界</span>",
+      "voiceover": "這不只是 AI 或學生的毛病，高手也一樣。想想牛頓的古典力學：它錯了嗎？沒有，日常生活甚至算行星軌道都準得要命；但它壓著幾張沒寫出來的隱性前提：絕對空間、絕對速度。",
+      "blocks": [
+        {
+          "type": "svg_scene",
+          "windowTitle": "古典力學適用範圍 vs. 隱性前提裂紋",
+          "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"牛頓力學與隱性前提邊界示意圖\">\n<style>\n.n-orbit { stroke-dasharray: 6 6; animation: nSpin 18s linear infinite; transform-origin: 210px 140px; }\n.n-planet { animation: nOrbit 5s linear infinite; transform-origin: 210px 140px; }\n.n-fast { animation: nShoot 3.6s ease-in-out infinite; }\n.n-crack { stroke-dasharray: 120; stroke-dashoffset: 120; animation: nCrack 3.6s ease-in-out infinite; }\n@keyframes nSpin { to { transform: rotate(360deg); } }\n@keyframes nOrbit { to { transform: rotate(360deg); } }\n@keyframes nShoot {\n0%, 20% { transform: translateX(0px); opacity: 0.9; }\n65%, 100% { transform: translateX(138px); opacity: 1; }\n}\n@keyframes nCrack {\n0%, 45% { stroke-dashoffset: 120; opacity: 0; }\n65%, 100% { stroke-dashoffset: 0; opacity: 1; }\n}\n</style>\n<rect x=\"8\" y=\"8\" width=\"584\" height=\"344\" rx=\"18\" fill=\"#FAF8F3\" stroke=\"#E2DDD3\" stroke-width=\"2\"/>\n\n<!-- Left Safe Zone: Classical Mechanics (Low Speed) -->\n<rect x=\"28\" y=\"28\" width=\"320\" height=\"200\" rx=\"14\" fill=\"#EFF7F4\" stroke=\"#1F9B82\" stroke-width=\"2\"/>\n<text x=\"46\" y=\"54\" font-size=\"15\" font-weight=\"800\" fill=\"#146353\">✓ 適用範圍內：日常與行星軌道</text>\n\n<!-- Orbit & Sun & Planet -->\n<circle cx=\"210\" cy=\"140\" r=\"18\" fill=\"#E9AE58\"/>\n<circle cx=\"210\" cy=\"140\" r=\"56\" fill=\"none\" stroke=\"#1F9B82\" stroke-width=\"2\" class=\"n-orbit\"/>\n<g class=\"n-planet\">\n<circle cx=\"266\" cy=\"140\" r=\"8\" fill=\"#2E74B5\"/>\n</g>\n\n<!-- Falling Apple -->\n<line x1=\"88\" y1=\"86\" x2=\"88\" y2=\"176\" stroke=\"#1F9B82\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/>\n<circle cx=\"88\" cy=\"166\" r=\"11\" fill=\"#DF4F48\"/>\n<path d=\"M88 155 Q92 146 98 148\" fill=\"none\" stroke=\"#1F9B82\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<text x=\"88\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2A403C\">蘋果落地・準確</text>\n\n<!-- Boundary Line -->\n<line x1=\"366\" y1=\"28\" x2=\"366\" y2=\"332\" stroke=\"#E26A30\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/>\n<rect x=\"330\" y=\"28\" width=\"72\" height=\"24\" rx=\"12\" fill=\"#E26A30\"/>\n<text x=\"366\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#FFFFFF\">邊界線</text>\n\n<!-- Right Zone: Approaching Light Speed -->\n<rect x=\"384\" y=\"28\" width=\"188\" height=\"200\" rx=\"14\" fill=\"#FEF2F2\" stroke=\"#DF4F48\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n<text x=\"478\" y=\"54\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#B91C1C\">跨出邊界：逼近光速</text>\n\n<!-- Particle shooting across boundary -->\n<g class=\"n-fast\">\n<line x1=\"270\" y1=\"128\" x2=\"320\" y2=\"128\" stroke=\"#E26A30\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<circle cx=\"326\" cy=\"128\" r=\"9\" fill=\"#E26A30\"/>\n</g>\n<text x=\"478\" y=\"176\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#991B1B\">原直覺失靈！</text>\n<text x=\"478\" y=\"198\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#7F1D1D\">需切入相對論前提</text>\n\n<!-- Hidden Foundation Base -->\n<rect x=\"28\" y=\"244\" width=\"544\" height=\"86\" rx=\"14\" fill=\"#082038\"/>\n<text x=\"48\" y=\"274\" font-size=\"13\" font-weight=\"700\" fill=\"#E9AE58\">沒寫出來的隱性地基（隱性前提）</text>\n<text x=\"48\" y=\"306\" font-size=\"19\" font-weight=\"800\" fill=\"#FFFFFF\">絕對空間・絕對時間・低速條件</text>\n\n<!-- Crack on right side of foundation -->\n<path d=\"M430 244 L448 268 L434 288 L458 310 L446 330\" fill=\"none\" stroke=\"#DF4F48\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"n-crack\"/>\n<path d=\"M492 244 L480 272 L500 296 L488 330\" fill=\"none\" stroke=\"#FCA5A5\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"n-crack\"/>\n</svg>",
+          "caption": "日常與行星軌道都極準確；一旦加速逼近光速，未寫明的前提地基就會裂開"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "shortTitle": "7. 解除防備金句",
+      "chapter": "科學史類比",
+      "transition": "slide",
+      "duration": 9500,
+      "glowTop": "#1f9b82",
+      "glowBottom": "#2e74b5",
+      "tag": "邊界條件",
+      "tagColor": "#1f9b82",
+      "title": "找前提不是抓錯<br><span class=\"hl-green\">而是確認適用邊界</span>",
+      "voiceover": "一旦跨出邊界，原本好用的直覺就會失靈。所以，找前提從來不是在抓錯罵粗心，而是確認邊界。",
+      "blocks": [
+        {
+          "type": "evidence_card",
+          "source": "生態理性｜邊界檢核觀點",
+          "quote": "跨出適用範圍，原本好用的直覺就會失靈。找前提從來不是在抓錯罵粗心，而是幫思考確認邊界。",
+          "highlight": "找前提從來不是在抓錯罵粗心，而是幫思考確認邊界"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "shortTitle": "8. 拉開兩指寬縫隙",
+      "chapter": "策略卡 5.1",
+      "transition": "slide",
+      "duration": 17500,
+      "glowTop": "#2e74b5",
+      "glowBottom": "#1f9b82",
+      "tag": "核心視覺動作",
+      "tagColor": "#e26a30",
+      "title": "把兩張卡<span class=\"hl-amber\">拉開兩指寬</span><br>照出中間的隱性前提",
+      "voiceover": "這正是策略卡系統 5.1 最強的地方。把步驟寫上卡片、集中注意力，只是第一步；更關鍵的第二步，是把兩張卡拉開兩指寬的縫隙，指著中間空白問：這裡有沒有隱性前提？",
+      "blocks": [
+        {
+          "type": "svg_scene",
+          "windowTitle": "步驟 1 寫上卡片 ➔ 步驟 2 拉開縫隙（停頓 1 秒）",
+          "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"策略卡系統5.1拉開兩指寬縫隙顯影隱性前提動畫\">\n<style>\n.sc-left { animation: scPullLeft 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }\n.sc-right { animation: scPullRight 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }\n.sc-gap-box { animation: scRevealGap 7.5s ease-out infinite; }\n.sc-hidden-card { animation: scSlideIn 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }\n@keyframes scPullLeft {\n0%, 16% { transform: translateX(72px); }\n32%, 88% { transform: translateX(0px); }\n100% { transform: translateX(72px); }\n}\n@keyframes scPullRight {\n0%, 16% { transform: translateX(-72px); }\n32%, 88% { transform: translateX(0px); }\n100% { transform: translateX(-72px); }\n}\n@keyframes scRevealGap {\n0%, 26% { opacity: 0; }\n38%, 88% { opacity: 1; }\n100% { opacity: 0; }\n}\n@keyframes scSlideIn {\n0%, 46% { opacity: 0; transform: translateY(36px) scale(0.95); }\n60%, 88% { opacity: 1; transform: translateY(0px) scale(1); }\n100% { opacity: 0; transform: translateY(36px) scale(0.95); }\n}\n</style>\n<rect x=\"8\" y=\"8\" width=\"584\" height=\"344\" rx=\"18\" fill=\"#F3F0E8\" stroke=\"#DCD7CC\" stroke-width=\"2\"/>\n\n<!-- Subtle dot grid like 5.1 physical desk -->\n<text x=\"300\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#4C5E73\">策略卡系統 5.1｜核心桌面動作</text>\n\n<!-- Gap Spotlight & Two-Finger Measurement (Revealed after pull) -->\n<g class=\"sc-gap-box\">\n<rect x=\"218\" y=\"54\" width=\"164\" height=\"232\" rx=\"14\" fill=\"#FFF7ED\" stroke=\"#E26A30\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/>\n<line x1=\"226\" y1=\"74\" x2=\"374\" y2=\"74\" stroke=\"#E26A30\" stroke-width=\"2\"/>\n<polygon points=\"226,74 234,69 234,79\" fill=\"#E26A30\"/>\n<polygon points=\"374,74 366,69 366,79\" fill=\"#E26A30\"/>\n<rect x=\"252\" y=\"61\" width=\"96\" height=\"24\" rx=\"12\" fill=\"#E26A30\"/>\n<text x=\"300\" y=\"77\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#FFFFFF\">拉開兩指寬縫隙</text>\n</g>\n\n<!-- Hidden Premise Card sliding into the gap (after 1s pause) -->\n<g class=\"sc-hidden-card\">\n<rect x=\"232\" y=\"96\" width=\"136\" height=\"176\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#082038\" stroke-width=\"2.2\"/>\n<path d=\"M232 108 Q232 96 244 96 L356 96 Q368 96 368 108 L368 130 L232 130 Z\" fill=\"#E9AE58\"/>\n<text x=\"300\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#082038\">隱性前提顯影</text>\n<text x=\"300\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#E26A30\">縫隙三問</text>\n<text x=\"300\" y=\"188\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#18181B\">1. 這前提存在嗎？</text>\n<text x=\"300\" y=\"214\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#18181B\">2. 憑什麼推出？</text>\n<text x=\"300\" y=\"240\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#18181B\">3. 條件合理嗎？</text>\n</g>\n\n<!-- Left Card: Cobalt Steel Blue (條件線索) -->\n<g class=\"sc-left\">\n<rect x=\"44\" y=\"66\" width=\"152\" height=\"210\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#082038\" stroke-width=\"2.2\"/>\n<path d=\"M44 80 Q44 66 58 66 L182 66 Q196 66 196 80 L196 106 L44 106 Z\" fill=\"#2E74B5\"/>\n<text x=\"120\" y=\"92\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#FFFFFF\">條件線索</text>\n<rect x=\"58\" y=\"122\" width=\"124\" height=\"14\" rx=\"4\" fill=\"#E5E9EF\"/>\n<rect x=\"58\" y=\"148\" width=\"96\" height=\"12\" rx=\"4\" fill=\"#E5E9EF\"/>\n<text x=\"120\" y=\"198\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#082038\">已知條件 / 來源</text>\n<text x=\"120\" y=\"224\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#4C5E73\">步驟 1：寫上卡片</text>\n<text x=\"120\" y=\"246\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2E74B5\">➔ 集中注意力</text>\n</g>\n\n<!-- Right Card: UX Mint Teal (推理線索) -->\n<g class=\"sc-right\">\n<rect x=\"404\" y=\"66\" width=\"152\" height=\"210\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#082038\" stroke-width=\"2.2\"/>\n<path d=\"M404 80 Q404 66 418 66 L542 66 Q556 66 556 80 L556 106 L404 106 Z\" fill=\"#1F9B82\"/>\n<text x=\"480\" y=\"92\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#FFFFFF\">推理線索</text>\n<rect x=\"418\" y=\"122\" width=\"124\" height=\"14\" rx=\"4\" fill=\"#E5EFEA\"/>\n<rect x=\"418\" y=\"148\" width=\"102\" height=\"12\" rx=\"4\" fill=\"#E5EFEA\"/>\n<text x=\"480\" y=\"198\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#082038\">推論結果 / 結論</text>\n<text x=\"480\" y=\"224\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#4C5E73\">步驟 2：拉開縫隙</text>\n<text x=\"480\" y=\"246\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1F9B82\">➔ 檢驗銜接前提</text>\n</g>\n\n<!-- Bottom Action Cue -->\n<rect x=\"96\" y=\"302\" width=\"408\" height=\"32\" rx=\"16\" fill=\"#082038\"/>\n<text x=\"300\" y=\"323\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#FEF08A\">停頓 1 秒把前提搬上桌面：師生、親子、人與 AI 才能站到同一側</text>\n</svg>",
+          "caption": "刻意製造 1 秒物理停頓，讓隱藏前提從空白縫隙中顯影"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "shortTitle": "9. 站到同一側探討",
+      "chapter": "策略卡 5.1",
+      "layout": "center",
+      "transition": "slide",
+      "duration": 13000,
+      "glowTop": "#1f9b82",
+      "glowBottom": "#e9ae58",
+      "tag": "縫隙三問｜同側校準",
+      "tagColor": "#1f9b82",
+      "title": "前提搬上桌面<br><span class=\"hl-green\">我們才站到同一側</span>",
+      "voiceover": "在眼前的條件下，這個前提到底合不合理？當隱藏的前提被搬上桌面，師生、親子，甚至你跟 AI，才能站到同一側平心靜氣地探討。",
+      "blocks": [
+        {
+          "type": "agenda_check",
+          "doneCount": 2,
+          "activeIndex": 1,
+          "items": [
+            {
+              "title": "步驟 1：寫上卡片（程序透明）",
+              "answer": "把想法搬出大腦、集中注意力，不再空口說白話。"
+            },
+            {
+              "title": "步驟 2：拉開縫隙（顯影隱性前提）",
+              "answer": "指著空白問「存在嗎？合理嗎？」讓雙方一起檢視桌面路徑。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "shortTitle": "10. 主動宣告邊界",
+      "chapter": "適用邊界",
+      "transition": "slide",
+      "duration": 9500,
+      "glowTop": "#df4f48",
+      "glowBottom": "#1f9b82",
+      "tag": "工具排除邊界",
+      "tagColor": "#df4f48",
+      "title": "不誇大萬能<br><span class=\"hl-green\">專治鬼打牆斷點</span>",
+      "voiceover": "當然，這套工具不適合限時考場，偶發筆誤也不用開卡；它專治那些講三遍還是鬼打牆的卡死斷點。",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "style": "bad",
+              "badge": "不適用",
+              "title": "限時考場作答",
+              "desc": "考場追求速度，不該拿來當現場計算紙。",
+              "delay": 300,
+              "mark": "strike",
+              "markDelayMs": 1300,
+              "dimAfterMs": 3000
+            },
+            {
+              "style": "bad",
+              "badge": "不用開卡",
+              "title": "偶發粗心筆誤",
+              "desc": "單純看錯數字或寫漏負號，直接修正即可。",
+              "delay": 900,
+              "mark": "strike",
+              "markDelayMs": 2000,
+              "dimAfterMs": 3400
+            },
+            {
+              "style": "good",
+              "badge": "核心戰場",
+              "title": "專治講三遍還鬼打牆的斷點",
+              "desc": "拉開兩張卡的縫隙，把卡死許久的隱性前提一次照出來。",
+              "delay": 2200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "shortTitle": "11. 免費體驗入口",
+      "chapter": "行動入口",
+      "transition": "slide",
+      "duration": 10500,
+      "glowTop": "#e26a30",
+      "glowBottom": "#1f9b82",
+      "tag": "低摩擦體驗",
+      "tagColor": "#e26a30",
+      "title": "看過不如親手拉開<br><span class=\"hl-amber\">3 分鐘免費體驗</span>",
+      "voiceover": "想體驗怎麼照出隱藏前提，點資訊欄免費玩互動網頁；手上正好有卡住的題目，也歡迎帶一題來一起拆。",
+      "blocks": [
+        {
+          "type": "terminal",
+          "windowTitle": "地山教育｜下一步行動清單",
+          "speedMs": 28,
+          "lines": [
+            {
+              "text": "$ open 資訊欄免費互動網頁（免登入・3 分鐘體驗）",
+              "color": "cyan"
+            },
+            {
+              "text": "> 親手把兩張卡拉開縫隙，演練「縫隙三問」",
+              "color": "green"
+            },
+            {
+              "text": "> 首批 15 組真實斷點解圍計畫（無效 0 元）",
+              "color": "amber"
+            },
+            {
+              "text": "> [入口預留] 官方 LINE 建好後補上連結即可上線",
+              "color": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
