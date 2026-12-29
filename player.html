@@ -824,6 +824,32 @@
       animation-play-state: paused !important;
     }
 
+    /* 角落誠實標示小字（scene.disclaimer） */
+    .stage-disclaimer {
+      display: none;
+      position: absolute;
+      top: 56px;
+      right: 20px;
+      z-index: 26;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(248, 250, 252, 0.72);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    body.ratio-16x9 .stage-disclaimer { top: 62px; right: 52px; font-size: 11.5px; }
+    .stage-wrapper.is-light-stage .stage-disclaimer {
+      background: rgba(24, 24, 27, 0.08);
+      border-color: rgba(24, 24, 27, 0.14);
+      color: #52525b;
+    }
+    .stage-disclaimer.show { display: block; }
+
     /* 底部常駐章節導覽列 */
     .chapter-nav-bar {
       display: none;
@@ -920,6 +946,7 @@
     <!-- 畫面內字幕條 -->
     <div class="stage-caption-bar" id="stageCaptionBar"></div>
 
+    <div class="stage-disclaimer" id="stageDisclaimer"></div>
     <div class="chapter-nav-bar" id="chapterNavBar"></div>
     <div class="stage-footer">
       <div class="brand-pill" id="brandPill">地山教育</div>
@@ -1068,6 +1095,7 @@
     const editorialChapterPill = document.getElementById("editorialChapterPill");
     const editorialBrandCorner = document.getElementById("editorialBrandCorner");
     const stageCaptionBar = document.getElementById("stageCaptionBar");
+    const stageDisclaimer = document.getElementById("stageDisclaimer");
     const chapterNavBar = document.getElementById("chapterNavBar");
     const btnChapterBarToggle = document.getElementById("btnChapterBarToggle");
     const glowTop = document.getElementById("glowTop");
@@ -1522,6 +1550,11 @@
       renderChapterNavBar(index);
       editorialChapterPill.textContent = s.chapter || s.tag || `第 ${index + 1} 節`;
       editorialBrandCorner.textContent = CURRENT_META.brand || "地山教育";
+      if (stageDisclaimer) {
+        stageDisclaimer.textContent = s.disclaimer || "";
+        stageDisclaimer.classList.toggle("show", !!s.disclaimer);
+      }
+
 
       const blocksHtml = (s.blocks || []).map((b, i) => renderBlock(b, i)).join("");
       sceneContainer.innerHTML = `
