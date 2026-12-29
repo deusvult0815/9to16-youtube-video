@@ -1689,12 +1689,15 @@
       const tagStyle = isHexTag ? `style="color:${rawTagCol};border-color:${rawTagCol}66;background:${rawTagCol}1f;"` : "";
 
       const blocksHtml = (s.blocks || []).map((b, i) => renderBlock(b, i)).join("");
-      sceneContainer.innerHTML = `
+      const hasHead = Boolean((s.tag && s.tag.trim()) || (s.title && s.title.trim()));
+      const headColHtml = hasHead ? `
         <div class="scene-head-col">
           ${s.tag ? `<div class="scene-tag ${tagClass}" ${tagStyle}>${s.tag}</div>` : ""}
-          <h1 class="scene-title">${s.title || ""}</h1>
+          ${s.title ? `<h1 class="scene-title">${s.title}</h1>` : ""}
           <div class="head-accent-line"></div>
-        </div>
+        </div>` : "";
+      sceneContainer.innerHTML = `
+        ${headColHtml}
         <div class="scene-body-col">${blocksHtml}</div>
       `;
 
