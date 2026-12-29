@@ -9,15 +9,6 @@
     "sceneCount": 10
   },
   {
-    "id": "episodes:navigation-vs-map",
-    "title": "別把「導航指令」當成「真地圖」：為什麼看懂詳解，考題一變還是卡住？",
-    "channel": "學習策略",
-    "duration": "54s",
-    "date": "2026-12-04",
-    "accent": "#38bdf8",
-    "sceneCount": 7
-  },
-  {
     "id": "honeycomb-thinking-pixel",
     "title": "別把分數全押在單線背誦：用「蜂巢思維」打造不斷鏈的知識網",
     "channel": "思維框架",
@@ -34,6 +25,15 @@
     "date": "2026-12-04",
     "accent": "#d97706",
     "sceneCount": 11
+  },
+  {
+    "id": "navigation-vs-map",
+    "title": "別把「導航指令」當成「真地圖」：為什麼看懂詳解，考題一變還是卡住？",
+    "channel": "學習策略",
+    "duration": "54s",
+    "date": "2026-12-04",
+    "accent": "#38bdf8",
+    "sceneCount": 7
   },
   {
     "id": "50-minus-35",
