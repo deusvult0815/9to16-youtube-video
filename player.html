@@ -971,6 +971,47 @@
       max-width: 720px;
     }
 
+
+    /* ================= v3.1 頁尾三欄不重疊排版＋標題防孤字斷行 ================= */
+    body.ratio-16x9 .scene-title {
+      font-size: clamp(25px, 2.95vw, 37px);
+      line-height: 1.3;
+    }
+    body.ratio-16x9 .stage-footer {
+      gap: 16px;
+      align-items: center;
+    }
+    .brand-pill {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .avatar-capsule {
+      flex-shrink: 0;
+    }
+    body.ratio-16x9 .stage-footer .chapter-nav-bar {
+      position: static;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      flex: 1;
+      min-width: 0;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    body:not(.ratio-16x9) .stage-footer .chapter-nav-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 42px;
+      justify-content: center;
+    }
+    .stage-wrapper.is-interlude .stage-footer {
+      opacity: 1;
+    }
+    .stage-wrapper.is-interlude .avatar-capsule {
+      opacity: 0.35;
+    }
+
     @media (max-width: 980px) {
       body.ratio-16x9 .btn-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -1012,9 +1053,9 @@
     <div class="stage-caption-bar" id="stageCaptionBar"></div>
 
     <div class="stage-disclaimer" id="stageDisclaimer"></div>
-    <div class="chapter-nav-bar" id="chapterNavBar"></div>
     <div class="stage-footer">
       <div class="brand-pill" id="brandPill">地山教育</div>
+      <div class="chapter-nav-bar" id="chapterNavBar"></div>
       <div class="avatar-capsule" id="avatarCapsule">
         <div class="avatar-peak-badge" aria-label="地山教育山峰徽章">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
