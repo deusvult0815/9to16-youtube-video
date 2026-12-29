@@ -1604,8 +1604,7 @@
         sceneContainer.className = "scene-container" + (showCaptions ? " has-captions" : "");
       }
 
-      const hasCta = (s.blocks || []).some(b => b.type === "cta_comment");
-      const isCenterLayout = s.layout === "center" || hasCta;
+      const hasCta = (s.blocks || []).some(b => b.type === "cta_comment" || b.type === "cta_bubbles");
       const isInterlude = s.layout === "interlude" || (s.blocks || []).some(b => b.type === "interlude_card");
       const isFullLayout = s.layout === "full";
       const isCenterLayout = !isFullLayout && !isInterlude && (s.layout === "center" || hasCta);
