@@ -791,7 +791,8 @@ function initPathRace(block, blockIdx) {
     activeTrack.setAttribute("stroke-dasharray", len);
     activeTrack.setAttribute("stroke-dashoffset", len);
 
-    const stopAt = lane.stopAt ?? (lane.mode === "deadend" ? 0.6 : 1.0);
+    const rawStop = lane.stopAt ?? (lane.mode === "deadend" ? 0.6 : 1.0);
+    const stopAt = rawStop > 1 ? Math.min(1, rawStop / 100) : Math.max(0, rawStop);
     if (lane.mode === "deadend") {
       const wallPt = activeTrack.getPointAtLength(len * stopAt);
       svg.appendChild(createSvgEl("line", { x1: wallPt.x + 8, y1: wallPt.y - 11, x2: wallPt.x + 8, y2: wallPt.y + 11, stroke: "#ef4444", "stroke-width": 3, "stroke-linecap": "round" }));
