@@ -1,14 +1,5 @@
 [
   {
-    "id": "no-stupid-questions",
-    "title": "不會有蠢問題，只有還沒想通的斷點｜地山教育的教學理念與上課方式",
-    "channel": "教學理念",
-    "duration": "140s",
-    "date": "2026-12-29",
-    "accent": "#d4af37",
-    "sceneCount": 12
-  },
-  {
     "id": "hidden-premises-gap",
     "title": "步驟超工整，為什麼推論還是會跑偏？",
     "channel": "認知除錯",
@@ -18,15 +9,6 @@
     "sceneCount": 10
   },
   {
-<<<<<<< HEAD
-    "id": "navigation-vs-map",
-    "title": "別把「導航指令」當成「真地圖」：為什麼看懂詳解，考題一變還是卡住？",
-    "channel": "學習策略",
-    "duration": "54s",
-    "date": "2026-12-04",
-    "accent": "#38bdf8",
-    "sceneCount": 7
-=======
     "id": "honeycomb-thinking-pixel",
     "title": "別把分數全押在單線背誦：用「蜂巢思維」打造不斷鏈的知識網",
     "channel": "思維框架",
@@ -34,7 +16,6 @@
     "date": "2026-12-04",
     "accent": "#facc15",
     "sceneCount": 6
->>>>>>> a364de21b86a88d9bc3c77472ebea404f91fff47
   },
   {
     "id": "knowing-vs-doing",
@@ -46,11 +27,6 @@
     "sceneCount": 11
   },
   {
-<<<<<<< HEAD
-    "id": "honeycomb-thinking-pixel",
-    "title": "別把分數全押在單線背誦：用「蜂巢思維」打造不斷鏈的知識網",
-    "channel": "思維框架",
-=======
     "id": "navigation-vs-map",
     "title": "別把「導航指令」當成「真地圖」：為什麼看懂詳解，考題一變還是卡住？",
     "channel": "學習策略",
@@ -63,11 +39,10 @@
     "id": "50-minus-35",
     "title": "當「50 減 35」變成無意義的字串",
     "channel": "認知除錯",
->>>>>>> a364de21b86a88d9bc3c77472ebea404f91fff47
     "duration": "48s",
-    "date": "2026-12-04",
-    "accent": "#facc15",
-    "sceneCount": 6
+    "date": "2026-12-03",
+    "accent": "#38bdf8",
+    "sceneCount": 7
   },
   {
     "id": "stage-fear-and-exam-anxiety",
@@ -77,14 +52,5 @@
     "date": "2026-12-03",
     "accent": "#fb7185",
     "sceneCount": 6
-  },
-  {
-    "id": "50-minus-35",
-    "title": "當「50 減 35」變成無意義的字串",
-    "channel": "認知除錯",
-    "duration": "48s",
-    "date": "2026-12-03",
-    "accent": "#38bdf8",
-    "sceneCount": 7
   }
 ]
