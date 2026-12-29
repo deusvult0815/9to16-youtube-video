@@ -1,0 +1,69 @@
+name: Build Manifests & Deploy GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate manifest.json & plugins-manifest.json
+        run: python3 scripts/build_manifests.py
+
+      - name: Stage static site into _site/
+        run: |
+          python3 - <<'EOF'
+          import shutil
+          from pathlib import Path
+
+          root = Path(".")
+          site = root / "_site"
+          if site.exists():
+              shutil.rmtree(site)
+          site.mkdir()
+
+          exclude_names = {
+              ".git", ".github", "_site", "scripts", ".gitignore",
+              ".DS_Store", "README.md", "__pycache__",
+          }
+          for item in root.iterdir():
+              if item.name in exclude_names or item.suffix == ".py":
+                  continue
+              dest = site / item.name
+              if item.is_dir():
+                  shutil.copytree(item, dest, ignore=shutil.ignore_patterns(".DS_Store", "*.py"))
+              else:
+                  shutil.copy2(item, dest)
+
+          (site / ".nojekyll").write_text("", encoding="utf-8")
+          print("✅ Staged _site/ with:", sorted(p.name for p in site.iterdir()))
+          EOF
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
