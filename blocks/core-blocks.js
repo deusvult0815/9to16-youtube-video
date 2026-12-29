@@ -8,7 +8,13 @@
     return;
   }
 
+  /* v3.0-patched */
   const { createSvgEl, wrapMacWindow, buildMarkOverlayHtml, isLightStage } = Engine;
+  const setTimeout = (fn, ms) => Engine.setTimeout(fn, ms);
+  const clearTimeout = (id) => Engine.clearTimeout && Engine.clearTimeout(id);
+  const setInterval = (fn, ms) => Engine.setInterval(fn, ms);
+  const clearInterval = (id) => Engine.clearInterval && Engine.clearInterval(id);
+  const requestAnimationFrame = (fn) => Engine.requestAnimationFrame(fn);
   const activeTimeouts = { push: (id) => Engine.trackTimeout(id) };
   const activeIntervals = { push: (id) => Engine.trackInterval(id) };
   const activeBlockRafs = { push: (id) => Engine.trackRaf(id) };

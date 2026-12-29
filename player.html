@@ -818,6 +818,12 @@
     @keyframes camSlideOutLeft { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-72px); } }
     @keyframes camSlideOutRight { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(72px); } }
 
+
+    /* ================= v3.0 真暫停、常駐章節列、山峰頭像膠囊與新滿版版型 ================= */
+    .stage-wrapper.paused * {
+      animation-play-state: paused !important;
+    }
+
     @media (max-width: 980px) {
       body.ratio-16x9 .btn-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -949,6 +955,52 @@
     let activeIntervals = [];
     let activeTimeouts = [];
     let activeBlockRafs = [];
+    let showChapterBar = null;
+
+    let vTimers = [];
+    let vTimerSeq = 1;
+    let vClockMs = 0;
+    let vLastRealTs = null;
+    let vRafCallbacks = new Map();
+    let vRafSeq = 1;
+
+    function isStagePaused() {
+      return isAutoMode && !isPlaying;
+    }
+
+    function vPump(realTs) {
+      if (vLastRealTs === null) vLastRealTs = realTs;
+      const dt = Math.min(80, Math.max(0, realTs - vLastRealTs));
+      vLastRealTs = realTs;
+
+      if (!isStagePaused()) {
+        vClockMs += dt;
+        const snapshot = vTimers.slice();
+        for (const t of snapshot) {
+          if (t.cancelled) continue;
+          if (vClockMs >= t.due) {
+            if (t.isInterval) {
+              t.due = vClockMs + Math.max(16, t.delay);
+              try { t.fn(); } catch (e) { console.error(e); }
+            } else {
+              t.cancelled = true;
+              try { t.fn(); } catch (e) { console.error(e); }
+            }
+          }
+        }
+        vTimers = vTimers.filter(t => !t.cancelled);
+
+        if (vRafCallbacks.size > 0) {
+          const cbs = Array.from(vRafCallbacks.entries());
+          vRafCallbacks.clear();
+          for (const [, fn] of cbs) {
+            try { fn(vClockMs); } catch (e) { console.error(e); }
+          }
+        }
+      }
+      requestAnimationFrame(vPump);
+    }
+    requestAnimationFrame(vPump);
 
     const stageWrapper = document.getElementById("stageWrapper");
     const stageViewport = document.getElementById("stageViewport");
@@ -1008,6 +1060,9 @@
       activeIntervals = [];
       activeTimeouts = [];
       activeBlockRafs = [];
+      vTimers.forEach(t => { t.cancelled = true; });
+      vTimers = [];
+      vRafCallbacks.clear();
     }
 
     function wrapMacWindow(title, innerHtml) {
@@ -1093,9 +1148,42 @@
       trackTimeout: (id) => { activeTimeouts.push(id); return id; },
       trackInterval: (id) => { activeIntervals.push(id); return id; },
       trackRaf: (id) => { activeBlockRafs.push(id); return id; },
-      setTimeout: (fn, ms) => { const id = setTimeout(fn, ms); activeTimeouts.push(id); return id; },
-      setInterval: (fn, ms) => { const id = setInterval(fn, ms); activeIntervals.push(id); return id; },
-      requestAnimationFrame: (fn) => { const id = requestAnimationFrame(fn); activeBlockRafs.push(id); return id; }
+      isPaused: () => isStagePaused(),
+      setupHiDPICanvas: (canvas, logicalW, logicalH) => {
+        if (!canvas) return null;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = logicalW || canvas.width || 520;
+        const h = logicalH || canvas.height || 220;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+      },
+      setTimeout: (fn, ms = 0) => {
+        const id = vTimerSeq++;
+        vTimers.push({ id, fn, delay: Number(ms) || 0, due: vClockMs + (Number(ms) || 0), isInterval: false, cancelled: false });
+        return id;
+      },
+      clearTimeout: (id) => {
+        const t = vTimers.find(x => x.id === id);
+        if (t) t.cancelled = true;
+      },
+      setInterval: (fn, ms = 50) => {
+        const id = vTimerSeq++;
+        const d = Math.max(16, Number(ms) || 50);
+        vTimers.push({ id, fn, delay: d, due: vClockMs + d, isInterval: true, cancelled: false });
+        return id;
+      },
+      clearInterval: (id) => {
+        const t = vTimers.find(x => x.id === id);
+        if (t) t.cancelled = true;
+      },
+      requestAnimationFrame: (fn) => {
+        const id = vRafSeq++;
+        vRafCallbacks.set(id, fn);
+        return id;
+      }
     };
 
     /* ================= 動態外掛與主題載入器 ================= */
