@@ -32,6 +32,11 @@
       object-fit: cover;
       display: block;
     }
+    .blk-il-media svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
     .blk-il-kicker {
       font-family: var(--font-mono);
       font-size: 12.5px;
