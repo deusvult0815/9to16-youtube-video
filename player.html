@@ -824,6 +824,62 @@
       animation-play-state: paused !important;
     }
 
+    /* 底部常駐章節導覽列 */
+    .chapter-nav-bar {
+      display: none;
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 50px;
+      z-index: 24;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+    body.ratio-16x9 .chapter-nav-bar {
+      left: 52px;
+      right: 230px;
+      bottom: 16px;
+      justify-content: flex-start;
+    }
+    .stage-wrapper.show-chapter-bar .chapter-nav-bar { display: flex; }
+    .chapter-pill-item {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(248, 250, 252, 0.56);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .stage-wrapper.is-light-stage .chapter-pill-item {
+      background: rgba(24, 24, 27, 0.06);
+      border-color: rgba(24, 24, 27, 0.12);
+      color: #71717a;
+    }
+    .chapter-pill-item.done {
+      color: rgba(248, 250, 252, 0.85);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .chapter-pill-item.active {
+      background: var(--accent-cyan);
+      color: #04101c;
+      border-color: transparent;
+      font-weight: 900;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .stage-wrapper.is-light-stage .chapter-pill-item.active {
+      background: #18181b;
+      color: #facc15;
+    }
+
     @media (max-width: 980px) {
       body.ratio-16x9 .btn-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -864,6 +920,7 @@
     <!-- 畫面內字幕條 -->
     <div class="stage-caption-bar" id="stageCaptionBar"></div>
 
+    <div class="chapter-nav-bar" id="chapterNavBar"></div>
     <div class="stage-footer">
       <div class="brand-pill" id="brandPill">地山教育</div>
       <div class="waveform" id="waveform"></div>
@@ -889,6 +946,7 @@
         <button class="btn" id="btnNext">下一鏡 →</button>
         <button class="btn loop-btn" id="btnLoopToggle">⏹ 循環：單次 (L)</button>
         <button class="btn" id="btnCaptionToggle">💬 畫面字幕：關 (C)</button>
+        <button class="btn" id="btnChapterBarToggle">🧭 章節列：自動 (B)</button>
         <button class="btn" id="btnSafeZone">顯示安全區 (S)</button>
         <button class="btn" id="btnHidePanel">隱藏面板 (H)</button>
       </div>
@@ -1010,6 +1068,8 @@
     const editorialChapterPill = document.getElementById("editorialChapterPill");
     const editorialBrandCorner = document.getElementById("editorialBrandCorner");
     const stageCaptionBar = document.getElementById("stageCaptionBar");
+    const chapterNavBar = document.getElementById("chapterNavBar");
+    const btnChapterBarToggle = document.getElementById("btnChapterBarToggle");
     const glowTop = document.getElementById("glowTop");
     const glowBottom = document.getElementById("glowBottom");
     const voiceoverText = document.getElementById("voiceoverText");
@@ -1265,6 +1325,7 @@
       safeZoneBottomText.textContent = isWide
         ? "YouTube 底部進度條與 CC 字幕安全區"
         : "Shorts / Reels 底部文案與字幕區";
+      updateChapterBarVisibility();
       syncUrlParams();
     }
     function toggleRatio() { applyRatio(currentRatio === "9x16" ? "16x9" : "9x16"); }
@@ -1364,6 +1425,46 @@
       timeIndicator.textContent = `${String(curSec).padStart(2, "0")}s / ${totSec}s`;
     }
 
+    function updateChapterBarVisibility() {
+      const hasChapters = SCENES.length > 1;
+      const shouldShow = hasChapters && (showChapterBar === null ? currentRatio === "16x9" : showChapterBar);
+      stageWrapper.classList.toggle("show-chapter-bar", shouldShow);
+      if (btnChapterBarToggle) {
+        btnChapterBarToggle.classList.toggle("active-toggle", shouldShow);
+        const modeTxt = showChapterBar === null ? "自動" : (showChapterBar ? "開" : "關");
+        btnChapterBarToggle.textContent = `🧭 章節列：${modeTxt} (B)`;
+      }
+    }
+
+    function toggleChapterBar() {
+      if (showChapterBar === null) showChapterBar = (currentRatio !== "16x9");
+      else if (showChapterBar === true) showChapterBar = false;
+      else showChapterBar = null;
+      updateChapterBarVisibility();
+    }
+
+    function renderChapterNavBar(activeIdx) {
+      if (!chapterNavBar || !SCENES.length) return;
+      const groups = [];
+      SCENES.forEach((sc, idx) => {
+        const lbl = sc.chapter || sc.navLabel || (sc.shortTitle || `鏡 ${idx + 1}`).replace(/^\d+\.\s*/, "").slice(0, 7);
+        if (!groups.length || groups[groups.length - 1].label !== lbl) {
+          groups.push({ label: lbl, startIdx: idx, endIdx: idx });
+        } else {
+          groups[groups.length - 1].endIdx = idx;
+        }
+      });
+      chapterNavBar.innerHTML = groups.map(g => {
+        const isActive = activeIdx >= g.startIdx && activeIdx <= g.endIdx;
+        const isDone = activeIdx > g.endIdx;
+        return `<div class="chapter-pill-item ${isActive ? "active" : ""} ${isDone ? "done" : ""}" data-jump="${g.startIdx}">${g.label}</div>`;
+      }).join("");
+      chapterNavBar.querySelectorAll(".chapter-pill-item").forEach(el => {
+        el.addEventListener("click", () => goToScene(parseInt(el.dataset.jump, 10)));
+      });
+      updateChapterBarVisibility();
+    }
+
     function renderPixelNavBar(activeIdx) {
       const tabs = SCENES.map((s, idx) => {
         const label = s.navLabel || (s.shortTitle || `鏡 ${idx + 1}`).replace(/^\d+\.\s*/, "").slice(0, 6);
@@ -1418,6 +1519,7 @@
       glowBottom.style.background = s.glowBottom || "#a78bfa";
 
       renderPixelNavBar(index);
+      renderChapterNavBar(index);
       editorialChapterPill.textContent = s.chapter || s.tag || `第 ${index + 1} 節`;
       editorialBrandCorner.textContent = CURRENT_META.brand || "地山教育";
 
@@ -1543,6 +1645,7 @@
     btnThemeToggle.addEventListener("click", cycleTheme);
     btnLoopToggle.addEventListener("click", cycleLoopMode);
     btnCaptionToggle.addEventListener("click", toggleCaptions);
+    if (btnChapterBarToggle) btnChapterBarToggle.addEventListener("click", toggleChapterBar);
     btnPlayPause.addEventListener("click", () => { if (!isAutoMode) toggleMode(); togglePlayPause(); });
     btnModeToggle.addEventListener("click", toggleMode);
     btnPrev.addEventListener("click", () => goToScene(currentIndex - 1));
@@ -1569,6 +1672,7 @@
       else if (e.key === "t" || e.key === "T") cycleTheme();
       else if (e.key === "l" || e.key === "L") cycleLoopMode();
       else if (e.key === "c" || e.key === "C") toggleCaptions();
+      else if (e.key === "b" || e.key === "B") toggleChapterBar();
     });
 
     async function loadEpisode(epId, opts = {}) {
