@@ -1435,6 +1435,7 @@
       currentTheme = THEMES.includes(theme) ? theme : "tech-dark";
       THEMES.forEach(t => stageWrapper.classList.remove("theme-" + t));
       stageWrapper.classList.add("theme-" + currentTheme);
+      stageWrapper.classList.toggle("is-light-stage", isLightStage());
       btnThemeToggle.textContent = (THEME_META[currentTheme] && THEME_META[currentTheme].label) || `🎨 主題：${currentTheme} (T)`;
       syncUrlParams();
       if (rerender && SCENES.length) renderScene(currentIndex, 0);
