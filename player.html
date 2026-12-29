@@ -1634,11 +1634,15 @@
         stageDisclaimer.classList.toggle("show", !!s.disclaimer);
       }
 
+      const rawTagCol = (s.tagColor || "").trim();
+      const isHexTag = rawTagCol.startsWith("#");
+      const tagClass = isHexTag ? "" : rawTagCol;
+      const tagStyle = isHexTag ? `style="color:${rawTagCol};border-color:${rawTagCol}66;background:${rawTagCol}1f;"` : "";
 
       const blocksHtml = (s.blocks || []).map((b, i) => renderBlock(b, i)).join("");
       sceneContainer.innerHTML = `
         <div class="scene-head-col">
-          ${s.tag ? `<div class="scene-tag ${s.tagColor || ""}">${s.tag}</div>` : ""}
+          ${s.tag ? `<div class="scene-tag ${tagClass}" ${tagStyle}>${s.tag}</div>` : ""}
           <h1 class="scene-title">${s.title || ""}</h1>
           <div class="head-accent-line"></div>
         </div>
