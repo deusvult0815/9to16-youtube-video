@@ -906,6 +906,34 @@
       color: #facc15;
     }
 
+    /* 右下角山峰頭像＋動態音軌膠囊 */
+    .avatar-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px 5px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+    .stage-wrapper.is-light-stage .avatar-capsule {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: #d6d1c4;
+    }
+    .avatar-peak-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f3d2e, #1b5e46);
+      border: 1.5px solid #d4af37;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .avatar-peak-badge svg { width: 15px; height: 15px; display: block; }
+    .stage-wrapper.is-interlude .stage-footer { opacity: 0.25; }
+
     @media (max-width: 980px) {
       body.ratio-16x9 .btn-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -950,7 +978,15 @@
     <div class="chapter-nav-bar" id="chapterNavBar"></div>
     <div class="stage-footer">
       <div class="brand-pill" id="brandPill">地山教育</div>
-      <div class="waveform" id="waveform"></div>
+      <div class="avatar-capsule" id="avatarCapsule">
+        <div class="avatar-peak-badge" aria-label="地山教育山峰徽章">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.5 18.5L9.2 7.5L13.2 13.8L16.2 9.8L21.5 18.5H2.5Z" fill="#d4af37" fill-opacity="0.22" stroke="#f3d57a" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9.2 7.5L11.4 11L9.2 12.2L7.2 10.8L9.2 7.5Z" fill="#f3d57a"/>
+          </svg>
+        </div>
+        <div class="waveform" id="waveform"></div>
+      </div>
     </div>
     <div class="safe-zone-overlay" id="safeZoneOverlay">
       <div class="sz-right">按鈕遮擋區</div>
