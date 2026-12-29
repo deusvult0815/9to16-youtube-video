@@ -1202,7 +1202,8 @@ function initFlipCompare(block, blockIdx) {
       if (!currentDiv) {
         currentDiv = document.createElement("div");
         currentDiv.className = "term-line";
-        currentDiv.style.color = lineObj.color || "#f8fafc";
+        const termPalette = { cyan: "#38bdf8", green: "#34d399", amber: "#fbbf24", red: "#fb7185", normal: "#e2e8f0" };
+        currentDiv.style.color = termPalette[lineObj.color] || lineObj.color || "#f8fafc";
         target.appendChild(currentDiv);
       }
       if (charIdx < lineObj.text.length) {
