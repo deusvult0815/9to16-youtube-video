@@ -18,6 +18,9 @@
   const activeTimeouts = { push: (id) => Engine.trackTimeout(id) };
   const activeIntervals = { push: (id) => Engine.trackInterval(id) };
   const activeBlockRafs = { push: (id) => Engine.trackRaf(id) };
+  /* v3.2-motion-patched */
+  if (Engine.injectCss) Engine.injectCss("core-motion-v32", '\n    /* ================= v3.2 智慧響應式對照卡（左舊右新 / 上舊下新自動判斷）＋電路流動 ================= */\n    .contrast-stack {\n      container-type: inline-size;\n      container-name: contrastBox;\n      display: flex;\n      flex-direction: column;\n      gap: 12px;\n      width: 100%;\n    }\n    .contrast-pair {\n      display: flex;\n      flex-direction: column;\n      align-items: stretch;\n      gap: 6px;\n      opacity: 0;\n      transform: translateY(12px);\n      animation: fadeSlideUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;\n    }\n    .contrast-box {\n      position: relative;\n      padding: 12px 14px;\n      border-radius: 13px;\n      display: flex;\n      flex-direction: column;\n      justify-content: center;\n      gap: 4px;\n      transition: opacity 0.55s ease, filter 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;\n    }\n    .contrast-old {\n      background: linear-gradient(90deg, rgba(251, 113, 133, 0.16), rgba(19, 25, 38, 0.94));\n      border: 1.5px solid rgba(251, 113, 133, 0.52);\n    }\n    .stage-wrapper.is-light-stage .contrast-old {\n      background: #fff5f5;\n      border-color: #fca5a5;\n      color: #18181b;\n    }\n    .contrast-pair.is-contrasted .contrast-old {\n      opacity: 0.46;\n      filter: saturate(0.32);\n      transform: scale(0.975);\n      border-style: dashed;\n    }\n    .contrast-new {\n      opacity: 0;\n      transform: translateY(10px) scale(0.96);\n      background: linear-gradient(90deg, rgba(52, 211, 153, 0.18), rgba(19, 25, 38, 0.96));\n      border: 1.8px solid rgba(52, 211, 153, 0.65);\n    }\n    .contrast-new.cyan {\n      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(19, 25, 38, 0.96));\n      border-color: rgba(56, 189, 248, 0.65);\n    }\n    .contrast-new.amber {\n      background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(19, 25, 38, 0.96));\n      border-color: rgba(251, 191, 36, 0.68);\n    }\n    .stage-wrapper.is-light-stage .contrast-new {\n      background: #ecfdf5;\n      border-color: #10b981;\n      color: #18181b;\n    }\n    .stage-wrapper.is-light-stage .contrast-new.cyan {\n      background: #eff6ff;\n      border-color: #0284c7;\n    }\n    .stage-wrapper.is-light-stage .contrast-new.amber {\n      background: #fefce8;\n      border-color: #d97706;\n    }\n    .contrast-pair.is-contrasted .contrast-new {\n      opacity: 1;\n      transform: translate(0, 0) scale(1);\n      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);\n    }\n    .contrast-badge {\n      font-size: 11px;\n      font-weight: 900;\n      letter-spacing: 0.04em;\n    }\n    .contrast-old .contrast-badge { color: var(--accent-red); }\n    .contrast-new .contrast-badge { color: var(--accent-green); }\n    .contrast-new.cyan .contrast-badge { color: var(--accent-cyan); }\n    .contrast-new.amber .contrast-badge { color: var(--accent-amber); }\n    .stage-wrapper.is-light-stage .contrast-old .contrast-badge { color: #dc2626; }\n    .stage-wrapper.is-light-stage .contrast-new .contrast-badge { color: #059669; }\n    .stage-wrapper.is-light-stage .contrast-new.amber .contrast-badge { color: #b45309; }\n    .contrast-text {\n      font-size: 13.5px;\n      font-weight: 800;\n      line-height: 1.45;\n      color: inherit;\n    }\n    body.ratio-16x9 .contrast-text { font-size: 14.5px; }\n\n    /* 中間電路流動連接器（預設垂直，寬度夠自動切換水平） */\n    .contrast-conn {\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      opacity: 0;\n      transition: opacity 0.45s ease 0.1s;\n    }\n    .contrast-pair.is-contrasted .contrast-conn { opacity: 1; }\n    .contrast-arrow-h { display: none; width: 40px; height: 22px; overflow: visible; }\n    .contrast-arrow-v { display: block; width: 24px; height: 26px; overflow: visible; }\n    .contrast-stream {\n      stroke-dasharray: 5 6;\n      animation: contrastFlow 0.85s linear infinite;\n    }\n    @keyframes contrastFlow {\n      from { stroke-dashoffset: 22; }\n      to { stroke-dashoffset: 0; }\n    }\n\n    /* 空間足夠時自動切為「左舊（壓暗）➔ 右新（亮框）」 */\n    @container contrastBox (min-width: 440px) {\n      .contrast-stack:not(.dense-text):not(.force-col) .contrast-pair {\n        display: grid;\n        grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);\n        align-items: stretch;\n        gap: 6px;\n      }\n      .contrast-stack:not(.dense-text):not(.force-col) .contrast-new {\n        transform: translateX(-12px) scale(0.96);\n      }\n      .contrast-stack:not(.dense-text):not(.force-col) .contrast-pair.is-contrasted .contrast-new {\n        transform: translateX(0) scale(1);\n      }\n      .contrast-stack:not(.dense-text):not(.force-col) .contrast-arrow-h { display: block; }\n      .contrast-stack:not(.dense-text):not(.force-col) .contrast-arrow-v { display: none; }\n    }\n    @container contrastBox (min-width: 540px) {\n      .contrast-stack.dense-text:not(.force-col) .contrast-pair {\n        display: grid;\n        grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);\n        align-items: stretch;\n        gap: 6px;\n      }\n      .contrast-stack.dense-text:not(.force-col) .contrast-new {\n        transform: translateX(-12px) scale(0.96);\n      }\n      .contrast-stack.dense-text:not(.force-col) .contrast-pair.is-contrasted .contrast-new {\n        transform: translateX(0) scale(1);\n      }\n      .contrast-stack.dense-text:not(.force-col) .contrast-arrow-h { display: block; }\n      .contrast-stack.dense-text:not(.force-col) .contrast-arrow-v { display: none; }\n    }\n    .contrast-stack.force-row .contrast-pair {\n      display: grid;\n      grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);\n      align-items: stretch;\n      gap: 6px;\n    }\n    .contrast-stack.force-row .contrast-arrow-h { display: block; }\n    .contrast-stack.force-row .contrast-arrow-v { display: none; }\n\n    /* flow_steps 箭頭持續流動電流＋亮起節點微幅呼吸 */\n    .flow-arrow-stream {\n      stroke: transparent;\n      stroke-width: 2.5;\n      stroke-dasharray: 4 6;\n      opacity: 0;\n      transition: opacity 0.35s ease;\n    }\n    .flow-arrow-svg.lit .flow-arrow-stream {\n      opacity: 0.95;\n      stroke: #fde047;\n      animation: contrastFlow 0.8s linear infinite;\n    }\n    .flow-arrow-svg.lit.bad .flow-arrow-stream { stroke: #fecaca; }\n    .flow-arrow-svg.lit.good .flow-arrow-stream { stroke: #a7f3d0; }\n    .flow-node.lit.bad {\n      animation: flowNodePulseBad 2.4s ease-in-out infinite;\n    }\n    .flow-node.lit.good {\n      animation: flowNodePulseGood 2.6s ease-in-out infinite;\n    }\n    @keyframes flowNodePulseBad {\n      0%, 100% { box-shadow: 0 0 14px rgba(251, 113, 133, 0.16); }\n      50% { box-shadow: 0 0 24px rgba(251, 113, 133, 0.36); }\n    }\n    @keyframes flowNodePulseGood {\n      0%, 100% { box-shadow: 0 0 14px rgba(52, 211, 153, 0.14); }\n      50% { box-shadow: 0 0 24px rgba(52, 211, 153, 0.32); }\n    }\n');
+
 
 function renderBlock(block, blockIdx) {
   // 1. mac_chat
@@ -109,13 +112,14 @@ function renderBlock(block, blockIdx) {
     );
   }
 
-  // 7. flow_steps（支援 mark: "strike"|"crack"）
+  // 7. flow_steps（v3.2：支援持續流動電流箭頭＋mark）
   if (block.type === "flow_steps") {
     const nodes = block.nodes || [];
     const html = nodes.map((n, i) => {
       const arrow = i < nodes.length - 1 ? `
         <svg class="flow-arrow-svg ${n.status || "info"}" id="flowArrow-${blockIdx}-${i}" viewBox="0 0 24 22">
           <line class="flow-arrow-line" x1="12" y1="0" x2="12" y2="17" stroke-linecap="round"/>
+          <line class="flow-arrow-stream" x1="12" y1="0" x2="12" y2="17" stroke-linecap="round"/>
           <polygon points="7,14 12,21 17,14" fill="rgba(148,163,184,0.4)" id="flowHead-${blockIdx}-${i}"/>
         </svg>` : "";
       const markHtml = n.mark ? buildMarkOverlayHtml(n.mark, `flowMark-${blockIdx}-${i}`) : "";
@@ -202,24 +206,60 @@ function renderBlock(block, blockIdx) {
     );
   }
 
-  // 14. flip_compare
+  // 14. flip_compare（v3.2：預設升級為「舊壓暗留底＋旁/下生對照」，自動偵測寬度切換左舊右新／上舊下新；設 mode:"flip" 仍相容原翻牌）
   if (block.type === "flip_compare") {
     const cards = (block.cards || []).slice(0, 3);
-    const html = cards.map((c, i) => `
-      <div class="flip-card" id="flipCard-${blockIdx}-${i}" style="animation-delay:${0.2 + i * 0.25}s">
-        <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div class="flip-badge">${c.frontBadge || "迷思 ✕"}</div>
-            <div class="flip-text">${c.frontTitle || ""}</div>
-          </div>
-          <div class="flip-face flip-back ${c.backColor || "green"}">
-            <div class="flip-badge">${c.backBadge || "真相 ✓"}</div>
-            <div class="flip-text">${c.backTitle || ""}</div>
+    if (block.mode === "flip") {
+      const html = cards.map((c, i) => `
+        <div class="flip-card" id="flipCard-${blockIdx}-${i}" style="animation-delay:${0.2 + i * 0.25}s">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-badge">${c.frontBadge || "迷思 ✕"}</div>
+              <div class="flip-text">${c.frontTitle || ""}</div>
+            </div>
+            <div class="flip-face flip-back ${c.backColor || "green"}">
+              <div class="flip-badge">${c.backBadge || "真相 ✓"}</div>
+              <div class="flip-text">${c.backTitle || ""}</div>
+            </div>
           </div>
         </div>
-      </div>
-    `).join("");
-    return `<div class="flip-stack">${html}</div>`;
+      `).join("");
+      return `<div class="flip-stack">${html}</div>`;
+    }
+
+    const maxLen = Math.max(0, ...cards.map(c => Math.max((c.frontTitle || "").length, (c.backTitle || "").length)));
+    const denseCls = maxLen > 32 ? "dense-text" : "";
+    const dirCls = block.direction === "row" ? "force-row" : (block.direction === "col" ? "force-col" : "");
+    const strokeByCol = { green: "#34d399", cyan: "#38bdf8", amber: "#fbbf24" };
+
+    const html = cards.map((c, i) => {
+      const colHex = strokeByCol[c.backColor] || "#34d399";
+      return `
+        <div class="contrast-pair" id="contrastPair-${blockIdx}-${i}" style="animation-delay:${0.18 + i * 0.22}s">
+          <div class="contrast-box contrast-old">
+            <div class="contrast-badge">${c.frontBadge || "舊觀點 ✕"}</div>
+            <div class="contrast-text">${c.frontTitle || ""}</div>
+          </div>
+          <div class="contrast-conn" aria-hidden="true">
+            <svg class="contrast-arrow-h" viewBox="0 0 40 22">
+              <line x1="2" y1="11" x2="31" y2="11" stroke="${colHex}" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
+              <line class="contrast-stream" x1="2" y1="11" x2="31" y2="11" stroke="${colHex}" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon points="29,6 38,11 29,16" fill="${colHex}"/>
+            </svg>
+            <svg class="contrast-arrow-v" viewBox="0 0 24 26">
+              <line x1="12" y1="2" x2="12" y2="18" stroke="${colHex}" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
+              <line class="contrast-stream" x1="12" y1="2" x2="12" y2="18" stroke="${colHex}" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon points="7,16 12,24 17,16" fill="${colHex}"/>
+            </svg>
+          </div>
+          <div class="contrast-box contrast-new ${c.backColor || "green"}">
+            <div class="contrast-badge">${c.backBadge || "新視角 ✓"}</div>
+            <div class="contrast-text">${c.backTitle || ""}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    return `<div class="contrast-stack ${denseCls} ${dirCls}">${html}</div>`;
   }
 
   // 15. svg_scene
@@ -793,38 +833,82 @@ function initPathRace(block, blockIdx) {
 
     const rawStop = lane.stopAt ?? (lane.mode === "deadend" ? 0.6 : 1.0);
     const stopAt = rawStop > 1 ? Math.min(1, rawStop / 100) : Math.max(0, rawStop);
+    let wallSpark = null;
     if (lane.mode === "deadend") {
       const wallPt = activeTrack.getPointAtLength(len * stopAt);
       svg.appendChild(createSvgEl("line", { x1: wallPt.x + 8, y1: wallPt.y - 11, x2: wallPt.x + 8, y2: wallPt.y + 11, stroke: "#ef4444", "stroke-width": 3, "stroke-linecap": "round" }));
+      wallSpark = createSvgEl("circle", { cx: wallPt.x + 4, cy: wallPt.y, r: 6, fill: "none", stroke: "#ef4444", "stroke-width": 2, opacity: 0 });
+      svg.appendChild(wallSpark);
     }
 
     const halo = createSvgEl("circle", { r: 12, fill: lane.color || "#38bdf8", opacity: 0.25 });
     const dot = createSvgEl("circle", { r: 6.5, fill: lane.color || "#38bdf8", stroke: "#ffffff", "stroke-width": 2 });
     svg.appendChild(halo); svg.appendChild(dot);
 
+    const loopOrb = createSvgEl("circle", { r: 4.5, fill: "#ffffff", stroke: lane.color || "#34d399", "stroke-width": 2, opacity: 0 });
+    svg.appendChild(loopOrb);
+
     const badge = createSvgEl("text", { x: 504, y: y + 4, "text-anchor": "end", fill: lane.color || "#38bdf8", "font-size": 12.5, "font-weight": 900, opacity: 0 });
     badge.textContent = lane.badge || "";
     svg.appendChild(badge);
 
-    runners.push({ path: activeTrack, dot, halo, badge, len, stopAt, speed: lane.mode === "slow" ? 0.22 : 0.42, progress: 0 });
+    runners.push({
+      path: activeTrack, dot, halo, loopOrb, wallSpark, badge, len, stopAt,
+      mode: lane.mode || "reach",
+      speed: lane.mode === "slow" ? 0.22 : 0.42,
+      progress: 0,
+      doneSec: null
+    });
   });
 
   let lastT = null;
+  let elapsedSec = 0;
   function animate(ts) {
     if (!document.body.contains(svg)) return;
     if (!lastT) lastT = ts;
     const dt = Math.min(0.05, (ts - lastT) / 1000);
     lastT = ts;
-    let anyMoving = false;
+    elapsedSec += dt;
+
     runners.forEach(r => {
-      if (r.progress < r.stopAt) { r.progress = Math.min(r.stopAt, r.progress + dt * r.speed); anyMoving = true; }
-      else r.badge.setAttribute("opacity", "1");
-      const pt = r.path.getPointAtLength(r.len * r.progress);
-      r.dot.setAttribute("cx", pt.x.toFixed(1)); r.dot.setAttribute("cy", pt.y.toFixed(1));
-      r.halo.setAttribute("cx", pt.x.toFixed(1)); r.halo.setAttribute("cy", pt.y.toFixed(1));
-      r.path.setAttribute("stroke-dashoffset", (r.len * (1 - r.progress)).toFixed(1));
+      if (r.progress < r.stopAt) {
+        r.progress = Math.min(r.stopAt, r.progress + dt * r.speed);
+        const pt = r.path.getPointAtLength(r.len * r.progress);
+        r.dot.setAttribute("cx", pt.x.toFixed(1)); r.dot.setAttribute("cy", pt.y.toFixed(1));
+        r.halo.setAttribute("cx", pt.x.toFixed(1)); r.halo.setAttribute("cy", pt.y.toFixed(1));
+        r.path.setAttribute("stroke-dashoffset", (r.len * (1 - r.progress)).toFixed(1));
+      } else {
+        if (r.doneSec === null) r.doneSec = elapsedSec;
+        r.badge.setAttribute("opacity", "1");
+        const localT = elapsedSec - r.doneSec;
+
+        if (r.mode === "deadend") {
+          const bumpP = (localT % 1.4) / 1.4;
+          const recoil = bumpP < 0.22 ? Math.sin((bumpP / 0.22) * Math.PI) * 0.032 : 0;
+          const pt = r.path.getPointAtLength(r.len * Math.max(0.05, r.stopAt - recoil));
+          r.dot.setAttribute("cx", pt.x.toFixed(1)); r.dot.setAttribute("cy", pt.y.toFixed(1));
+          r.halo.setAttribute("cx", pt.x.toFixed(1)); r.halo.setAttribute("cy", pt.y.toFixed(1));
+          if (r.wallSpark) {
+            if (bumpP < 0.4) {
+              const u = bumpP / 0.4;
+              r.wallSpark.setAttribute("r", (6 + u * 12).toFixed(1));
+              r.wallSpark.setAttribute("opacity", ((1 - u) * 0.85).toFixed(2));
+            } else {
+              r.wallSpark.setAttribute("opacity", "0");
+            }
+          }
+        } else {
+          const lp = (localT % 2.0) / 2.0;
+          const lpt = r.path.getPointAtLength(r.len * lp);
+          const lOp = lp < 0.08 ? lp / 0.08 : (lp > 0.9 ? (1 - lp) / 0.1 : 1);
+          r.loopOrb.setAttribute("cx", lpt.x.toFixed(1));
+          r.loopOrb.setAttribute("cy", lpt.y.toFixed(1));
+          r.loopOrb.setAttribute("opacity", lOp.toFixed(2));
+          r.halo.setAttribute("r", (11 + Math.sin(localT * 4) * 3).toFixed(1));
+        }
+      }
     });
-    if (anyMoving) activeBlockRafs.push(requestAnimationFrame(animate));
+    activeBlockRafs.push(requestAnimationFrame(animate));
   }
   activeBlockRafs.push(requestAnimationFrame(animate));
 }
@@ -1060,12 +1144,54 @@ function initNetworkGraph(block, blockIdx) {
     }, 1150 + spokeEdges.length * 220));
   }
 
+  // 鏡內持續流動訊號球（無斷鏈時循環中心↔衛星；有斷鏈時沿綠色備援繞路持續流動）
+  const flowOrb = createSvgEl("circle", { r: 5, fill: "#ffffff", stroke: "#34d399", "stroke-width": 2.4, opacity: 0 });
+  nodeGroup.appendChild(flowOrb);
+  let bypassReady = false;
+  let faultIdxRef = (typeof block.faultIndex === "number" && spokeEdges[block.faultIndex]) ? block.faultIndex : -1;
+  if (faultIdxRef >= 0) {
+    activeTimeouts.push(setTimeout(() => { bypassReady = true; }, 1250 + spokeEdges.length * 220));
+  }
+
   let t0 = null;
   function pulse(ts) {
     if (!document.body.contains(svg)) return;
     if (!t0) t0 = ts;
     const s = (ts - t0) / 1000;
     halo.setAttribute("r", (34 + Math.sin(s * 3) * 5).toFixed(1));
+
+    if (faultIdxRef >= 0 && bypassReady) {
+      const prevIdx = (faultIdxRef - 1 + pts.length) % pts.length;
+      const pMid = pts[prevIdx];
+      const pEnd = pts[faultIdxRef];
+      const u = (s % 2.1) / 2.1;
+      let ox, oy;
+      if (u < 0.5) {
+        const k = u * 2;
+        ox = cx + (pMid.x - cx) * k;
+        oy = cy + (pMid.y - cy) * k;
+      } else {
+        const k = (u - 0.5) * 2;
+        ox = pMid.x + (pEnd.x - pMid.x) * k;
+        oy = pMid.y + (pEnd.y - pMid.y) * k;
+      }
+      flowOrb.setAttribute("cx", ox.toFixed(1));
+      flowOrb.setAttribute("cy", oy.toFixed(1));
+      flowOrb.setAttribute("stroke", "#10b981");
+      flowOrb.setAttribute("opacity", (u < 0.08 ? u / 0.08 : (u > 0.9 ? (1 - u) / 0.1 : 1)).toFixed(2));
+    } else if (faultIdxRef < 0 && pts.length > 0 && s > 1.2) {
+      const segDur = 1.25;
+      const idx = Math.floor((s - 1.2) / segDur) % pts.length;
+      const k = ((s - 1.2) % segDur) / segDur;
+      const tgt = pts[idx];
+      const ox = cx + (tgt.x - cx) * k;
+      const oy = cy + (tgt.y - cy) * k;
+      flowOrb.setAttribute("cx", ox.toFixed(1));
+      flowOrb.setAttribute("cy", oy.toFixed(1));
+      flowOrb.setAttribute("stroke", tgt.color || "#38bdf8");
+      flowOrb.setAttribute("opacity", (k < 0.1 ? k / 0.1 : (k > 0.88 ? (1 - k) / 0.12 : 0.95)).toFixed(2));
+    }
+
     activeBlockRafs.push(requestAnimationFrame(pulse));
   }
   activeBlockRafs.push(requestAnimationFrame(pulse));
@@ -1177,13 +1303,22 @@ function initWordChunk(block, blockIdx) {
 
 function initFlipCompare(block, blockIdx) {
   const cards = (block.cards || []).slice(0, 3);
-  const baseDelay = block.flipDelayMs || 1600;
-  const stagger = block.staggerMs || 550;
+  const baseDelay = block.flipDelayMs || 1400;
+  const stagger = block.staggerMs || 900;
+  if (block.mode === "flip") {
+    cards.forEach((_, i) => {
+      activeTimeouts.push(setTimeout(() => {
+        const el = document.getElementById(`flipCard-${blockIdx}-${i}`);
+        if (el) el.classList.add("is-flipped");
+      }, baseDelay + i * stagger));
+    });
+    return;
+  }
   cards.forEach((_, i) => {
     activeTimeouts.push(setTimeout(() => {
-      const el = document.getElementById(`flipCard-${blockIdx}-${i}`);
-      if (el) el.classList.add("is-flipped");
-    }, baseDelay + i * stagger));
+      const el = document.getElementById(`contrastPair-${blockIdx}-${i}`);
+      if (el) el.classList.add("is-contrasted");
+    }, Math.min(baseDelay, 1600) + i * Math.min(stagger, 1000)));
   });
 }
 

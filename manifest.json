@@ -18,7 +18,6 @@
     "sceneCount": 10
   },
   {
-<<<<<<< HEAD
     "id": "navigation-vs-map",
     "title": "別把「導航指令」當成「真地圖」：為什麼看懂詳解，考題一變還是卡住？",
     "channel": "學習策略",
@@ -26,15 +25,6 @@
     "date": "2026-12-04",
     "accent": "#38bdf8",
     "sceneCount": 7
-=======
-    "id": "honeycomb-thinking-pixel",
-    "title": "別把分數全押在單線背誦：用「蜂巢思維」打造不斷鏈的知識網",
-    "channel": "思維框架",
-    "duration": "48s",
-    "date": "2026-12-04",
-    "accent": "#facc15",
-    "sceneCount": 6
->>>>>>> a364de21b86a88d9bc3c77472ebea404f91fff47
   },
   {
     "id": "knowing-vs-doing",
@@ -46,24 +36,9 @@
     "sceneCount": 11
   },
   {
-<<<<<<< HEAD
     "id": "honeycomb-thinking-pixel",
     "title": "別把分數全押在單線背誦：用「蜂巢思維」打造不斷鏈的知識網",
     "channel": "思維框架",
-=======
-    "id": "navigation-vs-map",
-    "title": "別把「導航指令」當成「真地圖」：為什麼看懂詳解，考題一變還是卡住？",
-    "channel": "學習策略",
-    "duration": "54s",
-    "date": "2026-12-04",
-    "accent": "#38bdf8",
-    "sceneCount": 7
-  },
-  {
-    "id": "50-minus-35",
-    "title": "當「50 減 35」變成無意義的字串",
-    "channel": "認知除錯",
->>>>>>> a364de21b86a88d9bc3c77472ebea404f91fff47
     "duration": "48s",
     "date": "2026-12-04",
     "accent": "#facc15",

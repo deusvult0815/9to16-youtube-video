@@ -1,7 +1,6 @@
 /* ============================================================================
- * blocks/asymmetric-loop.js — 單向順推容易 vs 逆向反推卡死（Asymmetric Trapdoor）
- * 對應參考動畫：上方公開圓形節點與下方核心六角節點；左側青綠弧線順推直達，
- * 右側警戒紅弧線試圖反推卻撞上大紅 ✕ ? 阻斷
+ * blocks/asymmetric-loop.js — 單向順推容易 vs 逆向反推卡死（v3.2 鏡內流光循環版）
+ * 左側青綠順推弧線持續循環輸送光球，右側警戒紅弧線持續試探反推並在紅叉處反彈消散
  * ============================================================================ */
 (function (Engine) {
   if (!Engine) return;
@@ -39,12 +38,10 @@
 
       const topCy = 56, botCy = 170, iconCx = 186;
 
-      // ===== 上方節點：圓形雙環（公開層） =====
       const topG = Engine.createSvgEl("g", { opacity: 0, style: "transition: opacity 0.45s ease;" });
       const topOrbit = Engine.createSvgEl("circle", { cx: iconCx, cy: topCy, r: 34, fill: "none", stroke: fwdCol, "stroke-width": 1.2, opacity: 0.35 });
       topG.appendChild(topOrbit);
       topG.appendChild(Engine.createSvgEl("circle", { cx: iconCx, cy: topCy, r: 24, fill: nodeFill, stroke: fwdCol, "stroke-width": 2 }));
-      // 經緯線向量球紋
       topG.appendChild(Engine.createSvgEl("ellipse", { cx: iconCx, cy: topCy, rx: 10, ry: 24, fill: "none", stroke: fwdCol, "stroke-width": 1.2, opacity: 0.7 }));
       topG.appendChild(Engine.createSvgEl("line", { x1: iconCx - 24, y1: topCy, x2: iconCx + 24, y2: topCy, stroke: fwdCol, "stroke-width": 1.2, opacity: 0.7 }));
 
@@ -55,7 +52,6 @@
       topG.appendChild(t1); topG.appendChild(t2);
       svg.appendChild(topG);
 
-      // ===== 下方節點：六角形（底層密鑰） =====
       const botG = Engine.createSvgEl("g", { opacity: 0, style: "transition: opacity 0.45s ease;" });
       const hexR = 26;
       const hexPts = Array.from({ length: 6 }, (_, i) => {
@@ -63,7 +59,6 @@
         return `${(iconCx + Math.cos(a) * hexR).toFixed(1)},${(botCy + Math.sin(a) * hexR).toFixed(1)}`;
       }).join(" ");
       botG.appendChild(Engine.createSvgEl("polygon", { points: hexPts, fill: nodeFill, stroke: goldCol, "stroke-width": 2.2 }));
-      // 鑰匙符號
       botG.appendChild(Engine.createSvgEl("circle", { cx: iconCx - 7, cy: botCy, r: 5.5, fill: "none", stroke: goldCol, "stroke-width": 2 }));
       botG.appendChild(Engine.createSvgEl("path", { d: `M ${iconCx - 1} ${botCy} L ${iconCx + 12} ${botCy} M ${iconCx + 6} ${botCy} L ${iconCx + 6} ${botCy + 5} M ${iconCx + 10} ${botCy} L ${iconCx + 10} ${botCy + 5}`, stroke: goldCol, "stroke-width": 2, "stroke-linecap": "round", fill: "none" }));
 
@@ -74,7 +69,6 @@
       botG.appendChild(b1); botG.appendChild(b2);
       svg.appendChild(botG);
 
-      // ===== 左側順推曲線（下 ➔ 上，通暢） =====
       const fwdPath = Engine.createSvgEl("path", {
         d: `M ${iconCx - 28} ${botCy - 6} C 88 156, 88 70, ${iconCx - 30} ${topCy + 6}`,
         fill: "none", stroke: fwdCol, "stroke-width": 3, "stroke-linecap": "round"
@@ -97,7 +91,6 @@
       fwdTxt.textContent = fwdLabel;
       svg.appendChild(fwdTxt);
 
-      // ===== 右側逆推曲線（上 ➔ 下，半路遭紅叉截斷） =====
       const revPath = Engine.createSvgEl("path", {
         d: `M 382 ${topCy + 8} C 438 82, 438 118, 412 138`,
         fill: "none", stroke: revCol, "stroke-width": 3, "stroke-linecap": "round"
@@ -114,7 +107,16 @@
       blockMarkG.appendChild(revTxt);
       svg.appendChild(blockMarkG);
 
-      // 依序觸發動畫
+      const fwdOrb = Engine.createSvgEl("circle", { r: 5.5, fill: "#ffffff", stroke: fwdCol, "stroke-width": 2.5, opacity: 0 });
+      const revOrb = Engine.createSvgEl("circle", { r: 5, fill: "#ffffff", stroke: revCol, "stroke-width": 2.5, opacity: 0 });
+      const hitRing = Engine.createSvgEl("circle", { cx: 411, cy: 141, r: 8, fill: "none", stroke: revCol, "stroke-width": 2, opacity: 0 });
+      svg.appendChild(fwdOrb);
+      svg.appendChild(revOrb);
+      svg.appendChild(hitRing);
+
+      let fwdReady = false;
+      let revReady = false;
+
       Engine.setTimeout(() => { if (document.body.contains(svg)) topG.setAttribute("opacity", "1"); }, 220);
       Engine.setTimeout(() => { if (document.body.contains(svg)) botG.setAttribute("opacity", "1"); }, 620);
 
@@ -126,6 +128,7 @@
           if (!document.body.contains(svg)) return;
           fwdHead.setAttribute("opacity", "1");
           fwdTxt.setAttribute("opacity", "1");
+          fwdReady = true;
         }, 560);
       }, 1100);
 
@@ -136,6 +139,7 @@
         Engine.setTimeout(() => {
           if (!document.body.contains(svg)) return;
           blockMarkG.setAttribute("opacity", "1");
+          revReady = true;
           if (capEl && block.endCaption) {
             capEl.textContent = block.endCaption;
             capEl.style.color = revCol;
@@ -143,13 +147,42 @@
         }, 500);
       }, 2050);
 
-      // 呼吸軌道光環
       let t0 = null;
       function pulse(ts) {
         if (!document.body.contains(svg)) return;
         if (!t0) t0 = ts;
         const s = (ts - t0) / 1000;
         topOrbit.setAttribute("r", (32 + Math.sin(s * 2.8) * 3.5).toFixed(1));
+
+        if (fwdReady) {
+          const fp = (s % 1.9) / 1.9;
+          const pt = fwdPath.getPointAtLength(fLen * fp);
+          const fOp = fp < 0.08 ? fp / 0.08 : (fp > 0.9 ? (1 - fp) / 0.1 : 1);
+          fwdOrb.setAttribute("cx", pt.x.toFixed(1));
+          fwdOrb.setAttribute("cy", pt.y.toFixed(1));
+          fwdOrb.setAttribute("opacity", fOp.toFixed(2));
+        }
+
+        if (revReady) {
+          const rp = (s % 2.3) / 2.3;
+          if (rp < 0.62) {
+            const u = rp / 0.62;
+            const pt = revPath.getPointAtLength(rLen * u);
+            revOrb.setAttribute("cx", pt.x.toFixed(1));
+            revOrb.setAttribute("cy", pt.y.toFixed(1));
+            revOrb.setAttribute("opacity", (u < 0.1 ? u / 0.1 : 1).toFixed(2));
+            hitRing.setAttribute("opacity", "0");
+          } else {
+            const u = (rp - 0.62) / 0.38;
+            const pt = revPath.getPointAtLength(rLen * Math.max(0.7, 1 - u * 0.25));
+            revOrb.setAttribute("cx", pt.x.toFixed(1));
+            revOrb.setAttribute("cy", pt.y.toFixed(1));
+            revOrb.setAttribute("opacity", Math.max(0, 1 - u * 1.4).toFixed(2));
+            hitRing.setAttribute("r", (8 + u * 20).toFixed(1));
+            hitRing.setAttribute("opacity", Math.max(0, (1 - u) * 0.85).toFixed(2));
+          }
+        }
+
         Engine.requestAnimationFrame(pulse);
       }
       Engine.requestAnimationFrame(pulse);
