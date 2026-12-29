@@ -1414,9 +1414,17 @@
       const fallback = {
         themes: [
           { id: "pixel-retro", label: "🕹️ 主題：像素復古 (T)", light: false, transition: "fade", file: "themes/pixel-retro.css" },
-          { id: "editorial-ppt", label: "📄 主題：暖紙 PPT (T)", light: true, transition: "slide", file: "themes/editorial-ppt.css" }
+          { id: "editorial-ppt", label: "📄 主題：暖紙 PPT (T)", light: true, transition: "slide", file: "themes/editorial-ppt.css" },
+          { id: "emerald-gold", label: "🏔️ 主題：深綠暖金 (T)", light: false, transition: "slide", file: "themes/emerald-gold.css" }
         ],
-        blocks: ["blocks/core-blocks.js", "blocks/custom-blocks.js"]
+        blocks: [
+          "blocks/core-blocks.js",
+          "blocks/reveal-cards.js",
+          "blocks/tabbed-points.js",
+          "blocks/interlude-card.js",
+          "blocks/cta-bubbles.js",
+          "blocks/custom-blocks.js"
+        ]
       };
 
       let manifest = fallback;
