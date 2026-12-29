@@ -1,0 +1,479 @@
+{
+  "meta": {
+    "title": "不會有蠢問題，只有還沒想通的斷點｜地山教育的教學理念與上課方式",
+    "channel": "教學理念",
+    "brand": "地山教育｜教學理念",
+    "theme": "emerald-gold",
+    "defaultRatio": "16x9",
+    "transition": "slide",
+    "duration": "140s",
+    "date": "2026-12-29",
+    "accent": "#d4af37"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "shortTitle": "1. 小一的「辭海」海洋館",
+      "chapter": "童年誤解",
+      "disclaimer": "創辦人童年真實經歷",
+      "transition": "slide",
+      "duration": 13500,
+      "glowTop": "#d4af37",
+      "glowBottom": "#34d399",
+      "tag": "童年誤解｜看似胡思亂想",
+      "tagColor": "amber",
+      "title": "小一以為「<span class=\"hl-amber\">辭海</span>」<br>是隔壁的<span class=\"hl-cyan\">文字海洋館</span>？",
+      "voiceover": "我讀國小一年級時，一直以為辭海是安親班隔壁的一座海洋館，裡面飄著各種中文字。因為我沒看過字典，只靠自己認得的辭跟海，把造詞跟南寮海邊硬拼在了一起。",
+      "blocks": [
+        {
+          "type": "word_chunk",
+          "windowTitle": "kid_mental_lexicon.sys",
+          "splitDelayMs": 1200,
+          "chunks": [
+            {
+              "text": "辭",
+              "sub": "平時造詞的文字",
+              "style": "focus"
+            },
+            {
+              "text": "＋",
+              "sub": "大腦連線",
+              "style": "normal"
+            },
+            {
+              "text": "海",
+              "sub": "海洋館＋南寮海邊",
+              "style": "trap"
+            },
+            {
+              "text": "➔",
+              "sub": "推論結果",
+              "style": "normal"
+            },
+            {
+              "text": "文字海洋館",
+              "sub": "自洽的推理",
+              "style": "good"
+            }
+          ],
+          "caption": "不是胡鬧，而是孩子拿自己僅有的生活詞彙做了一次認真連線"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "shortTitle": "2. 本集帶走 3 個重點",
+      "chapter": "童年誤解",
+      "layout": "full",
+      "transition": "slide",
+      "duration": 11500,
+      "glowTop": "#d4af37",
+      "glowBottom": "#10b981",
+      "tag": "這支影片你會帶走",
+      "tagColor": "amber",
+      "title": "從誤解出發：看懂地山教育的<span class=\"hl-amber\">理念、帶法與邊界</span>",
+      "voiceover": "這支影片我會分享三個重點：為什麼孩子看似怪異的回答其實有道理、我們怎麼依四個階段拆解課業，以及我先講白的互動邊界。",
+      "blocks": [
+        {
+          "type": "reveal_cards",
+          "noWindow": true,
+          "startDelayMs": 1200,
+          "stepMs": 2600,
+          "cards": [
+            {
+              "icon": "🧩",
+              "backLabel": "重點 01",
+              "title": "沒有蠢問題",
+              "sub": "先聽懂孩子的連線邏輯，再對齊詞義"
+            },
+            {
+              "icon": "🗺️",
+              "backLabel": "重點 02",
+              "title": "四階段帶法",
+              "sub": "不無效刷題，依卡關位置精準切入"
+            },
+            {
+              "icon": "🛡️",
+              "backLabel": "重點 03",
+              "title": "誠實互動邊界",
+              "sub": "不靠暖心安慰，但穩接每個認真提問"
+            }
+          ],
+          "caption": "先看懂教學邏輯與底線，再決定適不適合你的孩子"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "shortTitle": "3. 訂正借訂書機與小楷更正",
+      "chapter": "童年誤解",
+      "disclaimer": "創辦人與家人真實經歷",
+      "transition": "slide",
+      "duration": 13500,
+      "glowTop": "#f87171",
+      "glowBottom": "#d4af37",
+      "tag": "日常詞彙斷層",
+      "tagColor": "red",
+      "title": "老師叫我「<span class=\"hl-amber\">訂正</span>」<br>我立刻去借<span class=\"hl-red\">訂書機</span>",
+      "voiceover": "那時老師改完評量叫我訂正，我馬上跑去借訂書機，因為家裡說訂東西就是拿那台。我爸小時候寫書法，也曾納悶老師寫的更正，是不是小楷字體的另一個名字。",
+      "blocks": [
+        {
+          "type": "mac_chat",
+          "windowTitle": "misalignment_cases.log",
+          "rows": [
+            {
+              "label": "👩‍🏫 老師（改完評量）",
+              "text": "「這張考卷拿回去好好<span class=\"hl-amber\">訂正</span>！」",
+              "style": "normal",
+              "delay": 0.35
+            },
+            {
+              "label": "🧒 小一的我（認真執行）",
+              "text": "沒聽過訂正 ➔ 家裡訂東西用工具 ➔ <span class=\"hl-red\">馬上跑去借訂書機</span>",
+              "style": "wrong",
+              "badgeText": "✕",
+              "delay": 1.35
+            },
+            {
+              "label": "🖌️ 爸爸童年（書法罰抄）",
+              "text": "老師寫「更正」配五個小方格 ➔ <span class=\"hl-cyan\">「小楷字體為何改叫更正？」</span>",
+              "style": "normal",
+              "delay": 3.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "shortTitle": "4. 不會有蠢問題，只有斷點",
+      "chapter": "核心理念",
+      "transition": "slide",
+      "duration": 13500,
+      "glowTop": "#34d399",
+      "glowBottom": "#d4af37",
+      "tag": "教育初衷｜接住委屈",
+      "tagColor": "green",
+      "title": "不會有<span class=\"hl-red\">蠢問題</span><br>只有還沒想通的<span class=\"hl-green\">斷點</span>",
+      "voiceover": "這些事現在講起來好笑，但當年被罵真的很委屈，因為我不是在鬧。也因為自己踩過坑，我做教育一定先肯定孩子推得出來的道理，再把真實定義好好對齊。",
+      "blocks": [
+        {
+          "type": "flip_compare",
+          "flipDelayMs": 2200,
+          "staggerMs": 1200,
+          "cards": [
+            {
+              "frontBadge": "大人直覺反應 ✕",
+              "frontTitle": "「這怎麼會這樣想？是在胡鬧還是不專心？」",
+              "backBadge": "地山教育視角 ✓",
+              "backTitle": "先肯定孩子當下的連線邏輯，接住好奇心與創造力",
+              "backColor": "green"
+            },
+            {
+              "frontBadge": "直接否定責罵 ✕",
+              "frontTitle": "孩子滿腹委屈，從此怕說錯乾脆保持沉默",
+              "backBadge": "對齊真實詞義 ✓",
+              "backTitle": "拿出真正的辭海對照，把斷點轉成下一次策略思維",
+              "backColor": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "shortTitle": "5. 過場：上課到底怎麼帶",
+      "chapter": "上課方式",
+      "layout": "interlude",
+      "transition": "slide",
+      "duration": 5500,
+      "glowTop": "#d4af37",
+      "glowBottom": "#10b981",
+      "tag": "",
+      "tagColor": "",
+      "title": "",
+      "voiceover": "既然不是孩子笨，只是斷點還沒對齊，那實際上課我們怎麼看各科內容？",
+      "blocks": [
+        {
+          "type": "interlude_card",
+          "kicker": "PART 02 · TEACHING METHOD",
+          "svg": "<svg viewBox=\"0 0 480 150\" xmlns=\"http://www.w3.org/2000/svg\"><style>.il1-line { stroke-dasharray: 280; stroke-dashoffset: 280; animation: il1Draw 1.6s ease-out 0.3s forwards; }.il1-node { opacity: 0; animation: il1Pop 0.5s ease-out forwards; }@keyframes il1Draw { to { stroke-dashoffset: 0; } }@keyframes il1Pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }</style><rect x=\"6\" y=\"6\" width=\"468\" height=\"138\" rx=\"14\" fill=\"rgba(7,25,20,0.9)\" stroke=\"rgba(212,175,55,0.35)\" stroke-width=\"1.5\"/><path class=\"il1-line\" d=\"M 88 75 C 165 30, 315 120, 392 75\" fill=\"none\" stroke=\"#d4af37\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"il1-node\" style=\"animation-delay:0.2s\"><circle cx=\"88\" cy=\"75\" r=\"24\" fill=\"#0f3d2e\" stroke=\"#f3d57a\" stroke-width=\"2\"/><text x=\"88\" y=\"80\" text-anchor=\"middle\" fill=\"#f3d57a\" font-size=\"13\" font-weight=\"900\">斷點</text></g><g class=\"il1-node\" style=\"animation-delay:1.1s\"><circle cx=\"240\" cy=\"75\" r=\"26\" fill=\"#134e4a\" stroke=\"#6ee7b7\" stroke-width=\"2\"/><text x=\"240\" y=\"80\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"13\" font-weight=\"900\">對齊</text></g><g class=\"il1-node\" style=\"animation-delay:1.9s\"><circle cx=\"392\" cy=\"75\" r=\"24\" fill=\"#d4af37\" stroke=\"#fef08a\" stroke-width=\"2\"/><text x=\"392\" y=\"80\" text-anchor=\"middle\" fill=\"#071914\" font-size=\"13\" font-weight=\"900\">方法</text></g></svg>",
+          "question": "實際上課，我們怎麼看各科與決定帶法？",
+          "sub": "比起趕進度盯作業，更在意換了科目還用得上的思考習慣"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "shortTitle": "6. 工具與多媒體設備彈性",
+      "chapter": "上課方式",
+      "disclaimer": "設備依家庭需求彈性調整",
+      "transition": "slide",
+      "duration": 15500,
+      "glowTop": "#d4af37",
+      "glowBottom": "#38bdf8",
+      "tag": "視覺輔助｜降低抽象負擔",
+      "tagColor": "amber",
+      "title": "課本是檢驗工具<br>用<span class=\"hl-amber\">白板與多媒體</span>拆觀念",
+      "voiceover": "課本跟考題是用來檢驗思考的工具。我們不急著一開始就套卡牌，而是用電子白板畫出關聯，並示範怎麼問 AI、做互動圖解。推薦帶手寫平板或筆電，只想寫紙本我也能拍照上傳。",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "style": "info",
+              "badge": "01",
+              "title": "不急著搬自研卡牌，先客製規劃",
+              "desc": "先看孩子當下的能力與興趣，再決定導入哪些思考工具與策略。",
+              "delay": 0.3
+            },
+            {
+              "style": "good",
+              "badge": "02",
+              "title": "電子白板＋AI 協作＋視覺圖解",
+              "desc": "同時結合聲音、畫面與互動示意圖，大幅省去硬啃抽象文字的力氣。",
+              "delay": 1.1
+            },
+            {
+              "style": "info",
+              "badge": "03",
+              "title": "平板、筆電或純紙本都能上課",
+              "desc": "推薦平板支援同步手寫；若家長不希望用電子設備，手寫紙本由老師拍照上傳。",
+              "delay": 1.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "shortTitle": "7. 依卡關位置的四階段帶法",
+      "chapter": "四階帶法",
+      "transition": "slide",
+      "duration": 14500,
+      "glowTop": "#34d399",
+      "glowBottom": "#d4af37",
+      "tag": "分層診斷｜不無效重刷",
+      "tagColor": "green",
+      "title": "先定位卡在哪裡<br>再用<span class=\"hl-green\">四種對應帶法</span>",
+      "voiceover": "實際帶法看孩子卡在哪一階：沒基礎就先畫知識地圖配基礎練熟；有缺口只補沒打通的地方；方法錯就停下來拆解為何走不通；都到位則進階教用 AI、筆記與思辨自學。",
+      "blocks": [
+        {
+          "type": "tabbed_points",
+          "windowTitle": "four_stage_scaffolding.sys",
+          "mode": "tabs",
+          "stepMs": 3500,
+          "items": [
+            {
+              "tab": "1. 沒基礎",
+              "badge": "STAGE 01｜基礎幾乎還沒建立",
+              "title": "先理出單元知識地圖，再練熟基本步驟",
+              "desc": "先把整體重點架構畫清楚，再出有針對性的練習題實際演練，把基本動作打穩。"
+            },
+            {
+              "tab": "2. 有缺口",
+              "badge": "STAGE 02｜已經有部分基礎",
+              "title": "精準抓出沒打通的缺口，拒絕整章重刷",
+              "desc": "理清斷掉的架構再針對弱點練穩，不把已經會的地方浪費時間重頭刷一遍。"
+            },
+            {
+              "tab": "3. 方法錯",
+              "badge": "STAGE 03｜步驟套路走偏",
+              "title": "停下來檢驗做法本身，不再硬背步驟",
+              "desc": "一起對照為什麼這套做法行得通、換另一種做法卻卡死，建立條件判斷力。"
+            },
+            {
+              "tab": "4. 都到位",
+              "badge": "STAGE 04｜基礎與方法皆穩固",
+              "title": "講透原理並進階培養自主學習工具箱",
+              "desc": "讓孩子對做法更有把握，進一步學會獨立運用 AI、心智圖、做筆記與思辨。"
+            }
+          ],
+          "caption": "依學生真實落點分層切入，不把已經會的地方重頭刷一遍"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "shortTitle": "8. 興趣遷移：基地建造➔地理物流",
+      "chapter": "四階帶法",
+      "disclaimer": "課堂類比示意",
+      "transition": "slide",
+      "duration": 13000,
+      "glowTop": "#d4af37",
+      "glowBottom": "#34d399",
+      "tag": "遠遷移鷹架｜從熟悉切入",
+      "tagColor": "amber",
+      "title": "借用孩子的<span class=\"hl-amber\">興趣經驗</span><br>搭起新單元的<span class=\"hl-green\">理解骨架</span>",
+      "voiceover": "帶觀念時，我會借用孩子熟悉的興趣做聯想。像講地理的物流，若孩子玩過基地建造手遊，就先用收集資源跟排路線搭好骨架，再回課本對照真實世界的條件。",
+      "blocks": [
+        {
+          "type": "flow_handoff",
+          "windowTitle": "far_transfer_bridge.svg",
+          "topLabel": "孩子熟悉的經驗（基地建造類手遊）",
+          "bottomLabel": "課本新單元（地理科物流觀念）",
+          "connectorLabel": "骨架轉譯",
+          "topNodes": [
+            "收集資源",
+            "規劃倉儲",
+            "安排運輸線"
+          ],
+          "bottomNodes": [
+            "對應概念",
+            "補現實條件",
+            "讀懂課文 ✓"
+          ],
+          "caption": "先借用熟悉經驗建立骨架，降低面對陌生抽象名詞的阻力",
+          "endCaption": "骨架懂了再回課本補齊現實條件，理解更快也記得更牢 ✓"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "shortTitle": "9. 過場：互動原則先說白",
+      "chapter": "互動邊界",
+      "layout": "interlude",
+      "transition": "slide",
+      "duration": 5500,
+      "glowTop": "#f87171",
+      "glowBottom": "#d4af37",
+      "tag": "",
+      "tagColor": "",
+      "title": "",
+      "voiceover": "最後有一個很重要的互動原則，我想先誠實跟家長說明白。",
+      "blocks": [
+        {
+          "type": "interlude_card",
+          "kicker": "PART 03 · HONEST BOUNDARY",
+          "svg": "<svg viewBox=\"0 0 480 150\" xmlns=\"http://www.w3.org/2000/svg\"><style>.il2-shield { stroke-dasharray: 260; stroke-dashoffset: 260; animation: il2Draw 1.4s ease-out 0.3s forwards; }.il2-txt { opacity: 0; animation: il2Fade 0.6s ease-out 1.2s forwards; }@keyframes il2Draw { to { stroke-dashoffset: 0; } }@keyframes il2Fade { to { opacity: 1; } }</style><rect x=\"6\" y=\"6\" width=\"468\" height=\"138\" rx=\"14\" fill=\"rgba(7,25,20,0.9)\" stroke=\"rgba(212,175,55,0.35)\" stroke-width=\"1.5\"/><path class=\"il2-shield\" d=\"M 240 24 L 292 42 L 292 78 C 292 104 268 120 240 130 C 212 120 188 104 188 78 L 188 42 Z\" fill=\"rgba(212,175,55,0.12)\" stroke=\"#f3d57a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><g class=\"il2-txt\"><text x=\"240\" y=\"76\" text-anchor=\"middle\" fill=\"#f3d57a\" font-size=\"15\" font-weight=\"900\">先說清楚</text><text x=\"240\" y=\"96\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"12\" font-weight=\"800\">專業互動邊界</text></g></svg>",
+          "question": "這裡不怕亂問，只怕沒有回應",
+          "sub": "上課前先把風格與專業底線說清楚"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "shortTitle": "10. 不靠溫柔安慰，但穩接提問",
+      "chapter": "互動邊界",
+      "transition": "slide",
+      "duration": 14000,
+      "glowTop": "#34d399",
+      "glowBottom": "#f87171",
+      "tag": "雙面論證｜誠實邊界",
+      "tagColor": "green",
+      "title": "不擅長<span class=\"hl-amber\">溫柔安慰</span><br>但穩接每個<span class=\"hl-green\">求知提問</span>",
+      "voiceover": "我不是擅長講溫柔安慰話的老師，但我能穩穩接住直白、帶點吐槽甚至天馬行空的提問。只要不涉及傷害自己他人或觸法，我們都能拿科學結論一起把邊界推演清楚。",
+      "blocks": [
+        {
+          "type": "quadrant_matrix",
+          "windowTitle": "classroom_boundary.matrix",
+          "xLabel": "提問出發點（非求知 ➔ 求知與好奇）",
+          "yLabel": "安全與合規底線（越線 ➔ 安全合規）",
+          "quadrants": [
+            {
+              "pos": "tl",
+              "title": "情緒治療／哄勸安慰",
+              "sub": "非教學強項・嚴守非心理諮商邊界",
+              "color": "#94a3b8"
+            },
+            {
+              "pos": "tr",
+              "title": "直白吐槽・天馬行空 ✓",
+              "sub": "拿科學結論一起推演與討論",
+              "color": "#34d399"
+            },
+            {
+              "pos": "bl",
+              "title": "惡意傷人・危險觸法 ✕",
+              "sub": "明確排除・絕不討論",
+              "color": "#f87171"
+            },
+            {
+              "pos": "br",
+              "title": "怕被貼標籤而沉默",
+              "sub": "先建立安全感・鼓勵說出口",
+              "color": "#fbbf24"
+            }
+          ],
+          "highlightPos": "br",
+          "shiftToPos": "tr",
+          "caption": "不急著責怪語氣，而是把沉默與試探轉化成安心發問的科學討論"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "shortTitle": "11. 90 分鐘單次深度了解",
+      "chapter": "開始聊聊",
+      "transition": "slide",
+      "duration": 11500,
+      "glowTop": "#d4af37",
+      "glowBottom": "#34d399",
+      "tag": "第一步｜不綁正式課",
+      "tagColor": "amber",
+      "title": "想確認孩子卡在哪？<br>先約 <span class=\"hl-amber\">90 分鐘深度了解</span>",
+      "voiceover": "如果想確認孩子的學習狀態落在哪一階，可以先約九十分鐘的單次深度了解，不綁正式課。見面前傳兩到三題寫錯的題目跟做法詳解就行。",
+      "blocks": [
+        {
+          "type": "terminal",
+          "windowTitle": "first_step_checklist.sh",
+          "speedMs": 28,
+          "lines": [
+            {
+              "text": "$ step_1: 預約 90 分鐘單次深度了解（不綁正式課）",
+              "color": "amber"
+            },
+            {
+              "text": "$ step_2: 課前上傳 2–3 題最近寫錯或不懂的題目",
+              "color": "cyan"
+            },
+            {
+              "text": "$ step_3: 一併附上當時的做法與標準詳解",
+              "color": "cyan"
+            },
+            {
+              "text": "> 目的：直接從真實思考習慣開始觀察與討論 ✓",
+              "color": "green"
+            },
+            {
+              "text": "> 官方 LINE：lin.ee/WPYXesv",
+              "color": "normal"
+            },
+            {
+              "text": "> 講座／師資交流：dishanedu@outlook.com",
+              "color": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "shortTitle": "12. 結尾互動留言",
+      "chapter": "開始聊聊",
+      "layout": "center",
+      "transition": "slide",
+      "duration": 8500,
+      "glowTop": "#d4af37",
+      "glowBottom": "#34d399",
+      "tag": "歡迎留言分享",
+      "tagColor": "green",
+      "title": "你或孩子小時候<br>也<span class=\"hl-amber\">誤解過哪個詞</span>嗎？",
+      "voiceover": "你或孩子小時候，也曾誤解過哪個課本名詞嗎？歡迎在底下留言分享，想預約了解或交流也都在資訊欄。",
+      "blocks": [
+        {
+          "type": "cta_bubbles",
+          "examples": [
+            "「我小時候也誤解過課本名詞！」",
+            "「我家孩子最常卡在『方法錯』那一階」",
+            "「想了解 90 分鐘單次深度了解」"
+          ],
+          "prompt": "在底下留言分享你的故事，或留下最困擾的卡關科目：",
+          "keyword": "我小時候以為辭海真的是海！",
+          "buttonText": "留言",
+          "sentText": "✓ 已送出"
+        }
+      ]
+    }
+  ]
+}
